@@ -698,7 +698,7 @@ fn rows(
                 Kind::Item => item_row(ui, p, icons, inv, &row.id, st, prefs, facts, actions),
                 Kind::Group { index, open } => {
                     if let Some((name, count)) = st.plain.groups.get(index).cloned()
-                        && super::aurora::rows::group_header(ui, p, &name, count, open)
+                        && super::block::rows::group_header(ui, p, &name, count, open)
                     {
                         st.plain.toggle_group(&name);
                     }

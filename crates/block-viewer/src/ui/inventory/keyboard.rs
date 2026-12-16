@@ -130,7 +130,7 @@ pub(super) fn commands(
             // Shift+F10: the selection's menu at its row, else the menu of
             // the explorer's empty space (Windows' keyboard menu)
             shortcuts::Command::ContextMenu if st.aurora.is_some() => {
-                let explorer = st.aurora.is_some_and(|frame| frame.layout != aurora::Layout::Compact);
+                let explorer = st.aurora.is_some_and(|frame| frame.layout != super::block::Layout::Compact);
                 match st.selected.filter(|id| st.selection.contains(id)) {
                     Some(id) => {
                         let at = st.selected_rect.map_or_else(|| ui.max_rect().center(), |rect| rect.left_bottom());

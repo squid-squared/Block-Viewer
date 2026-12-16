@@ -243,7 +243,7 @@ pub(super) fn build(c: &mut Catalog, inv: &Inventory, id: Uuid, st: &InventoryUi
     // of "Show in a new window". Block's explorer (its medium and wide
     // widths) is that mode, the menus of its rows' buttons included.
     let explorer = st
-        .block
+        .aurora
         .is_some_and(|frame| frame.layout != super::super::block::Layout::Compact && !st.result_view());
     if folder && (st.lists_flat() || explorer) || all {
         c.add(

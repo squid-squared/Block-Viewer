@@ -250,7 +250,7 @@ pub(super) fn list_focus(ui: &mut egui::Ui, st: &mut InventoryUi, height: f32) {
     let response = ui.interact(rect, focus_id(st), egui::Sense::click());
     if ui.memory(|m| m.has_focus(focus_id(st))) {
         let now = ui.ctx().cumulative_frame_nr_for(egui::ViewportId::ROOT);
-        let explorer = st.block.is_some_and(|frame| frame.explorer);
+        let explorer = st.aurora.is_some_and(|frame| frame.explorer);
         ui.ctx().data_mut(|d| d.insert_temp(list_focused_id(), (now, explorer)));
     }
     // the explorer's right-click on its empty space: the menu of the folder shown (Windows Explorer's
@@ -260,7 +260,7 @@ pub(super) fn list_focus(ui: &mut egui::Ui, st: &mut InventoryUi, height: f32) {
     if response.secondary_clicked()
         && ui.input(|i| i.pointer.any_click())
         && st
-            .block
+            .aurora
             .is_some_and(|frame| frame.layout != super::block::Layout::Compact && (frame.explorer || st.tab != 0))
         && let Some(pos) = response.interact_pointer_pos()
     {

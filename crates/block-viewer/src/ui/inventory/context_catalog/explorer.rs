@@ -106,7 +106,7 @@ pub(super) fn build(
         }
         // pinning: a folder in the column's Quick access
         // only where the column shows Quick access (Block's window)
-        if all || (single && inv.folders.contains_key(&id) && st.block.is_some()) {
+        if all || (single && inv.folders.contains_key(&id) && st.aurora.is_some()) {
             let pinned = prefs.pinned.contains(&id);
             c.add(
                 "pin",
@@ -126,7 +126,7 @@ pub(super) fn build(
             || (single
                 && inv.folders.contains_key(&id)
                 && st
-                    .block
+                    .aurora
                     .is_some_and(|f| f.layout != super::super::block::Layout::Compact || st.other_pane.is_some()))
         {
             c.add(

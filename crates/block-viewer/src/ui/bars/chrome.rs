@@ -689,7 +689,7 @@ pub fn show(
             "bar_notifications" => {
                 let rect = Rect::from_center_size(slot.rect.center(), Vec2::splat(islands::SLOT));
                 let mut bell_ui = child.new_child(egui::UiBuilder::new().max_rect(rect));
-                let response = if bell.block {
+                let response = if bell.aurora {
                     crate::ui::notification_center::bell(&mut bell_ui, p, icons, &notif.center, bell.unread, notif.open, bell.dnd, true)
                 } else {
                     crate::ui::notifications::bell(&mut bell_ui, p, icons, bell.unread, notif.open, bell.dnd, true)

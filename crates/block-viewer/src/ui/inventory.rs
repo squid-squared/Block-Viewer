@@ -1628,7 +1628,7 @@ impl InventoryUi {
     /// place, and its menu has "Open" (LLFolderBridge::
     /// addOpenFolderMenuOptions, with `comb_single_folder_inv` active).
     pub(super) fn lists_flat(&self) -> bool {
-        match self.block {
+        match self.aurora {
             Some(frame) => frame.explorer,
             None => self.single_folder.is_some() && !self.result_view(),
         }

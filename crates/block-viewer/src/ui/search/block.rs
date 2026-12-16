@@ -890,7 +890,7 @@ impl SearchUi {
                 let parcel = if let Key::Id(id) = row.key {
                     let data = world.profiles.parcels.get(&id);
                     if data.is_none() {
-                        ask(&mut self.block.asked, id, SearchAction::WantParcel(id));
+                        ask(&mut self.aurora.asked, id, SearchAction::WantParcel(id));
                     }
                     data
                 } else {

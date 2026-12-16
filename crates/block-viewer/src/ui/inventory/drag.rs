@@ -592,7 +592,7 @@ pub(super) fn target(
     }
     // Block's window only: the Legacy-style window drops as the Legacy
     // Viewer does, a move with the left button
-    let block = st.block.is_some();
+    let block = st.aurora.is_some();
     let right = block && right_drag(ui.ctx());
     let mode = if block { current_mode(ui.ctx()) } else { DropMode::Move };
     let plan = plan(ui.ctx(), inv, cargo.ids(), to, mode, prefs, facts);

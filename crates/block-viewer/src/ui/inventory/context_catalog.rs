@@ -303,7 +303,7 @@ pub(super) fn build(inv: &Inventory, id: Uuid, st: &InventoryUi, prefs: &Invento
     // Block's window: New labelled at the head of every menu, into the
     // row's folder (a folder's own, an item's parent); the Legacy-style
     // window keeps the Legacy Viewer's place for it
-    if st.block.is_some() {
+    if st.aurora.is_some() {
         explorer::new_first(&mut c.entries);
     }
     c
@@ -1895,12 +1895,12 @@ mod tests {
         };
         assert!(!has_open(&searching), "its search results are a tree");
         let medium = InventoryUi {
-            block: block(super::super::block::Layout::Medium),
+            aurora: block(super::super::block::Layout::Medium),
             ..Default::default()
         };
         assert!(has_open(&medium), "Block's explorer");
         let compact = InventoryUi {
-            block: block(super::super::block::Layout::Compact),
+            aurora: block(super::super::block::Layout::Compact),
             ..Default::default()
         };
         assert!(!has_open(&compact), "Block's tree");

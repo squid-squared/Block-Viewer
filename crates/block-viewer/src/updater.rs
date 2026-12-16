@@ -603,7 +603,7 @@ impl Updater {
             return;
         }
         let refusal = self.blocked.or_else(|| {
-            (!block_updater::installs_here() || release.archive.is_none() || release.sha256.is_none()).then_some(Failure::Unsupported)
+            (!block_updater::installs_here() || release.archive.is_none() || release.checksum.is_none()).then_some(Failure::Unsupported)
         });
         if let Some(refusal) = refusal {
             if show {
@@ -824,7 +824,7 @@ mod tests {
             notes: String::new(),
             url: block_updater::feed::RELEASE_PAGE.into(),
             archive: None,
-            sha256: None,
+            checksum: None,
             required,
             minimum: required.then(|| tag.trim_start_matches('v').into()),
             // these tests are about the block itself
@@ -1073,7 +1073,7 @@ mod tests {
             browser_download_url: format!("http://127.0.0.1:9/{name}"),
         };
         r.archive = Some(asset("block.tar.zst"));
-        r.sha256 = Some([0; 32]);
+        r.checksum = Some(asset("block.tar.zst.sha256"));
         checked_blocked(&updater, Ok(Some(r.clone())), Some(Failure::Protected));
         updater.poll(&mut settings, &mut info, rt.handle());
         assert!(updater.open && matches!(updater.state, State::Offer));
