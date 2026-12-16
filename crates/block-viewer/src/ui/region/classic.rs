@@ -36,7 +36,7 @@ pub(super) const MIN_SIZE: Vec2 = Vec2::new(640.0, 470.0);
 pub enum Tab {
     #[default]
     Region,
-    /// Block-Sim based grids only (LLPanelRegionOpenSettingsInfo).
+    /// Aurora-Sim based grids only (LLPanelRegionOpenSettingsInfo).
     OpenSettings,
     Debug,
     Terrain,

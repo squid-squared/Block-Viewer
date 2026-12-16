@@ -81,7 +81,7 @@ pub struct Scenario {
     pub estate_wide: Option<EstateWideDialog>,
     /// The classic window (the Legacy Viewer's tabs).
     pub classic: bool,
-    /// The region is a Block-Sim one: DispatchOpenRegionSettings and
+    /// The region is a Aurora-Sim one: DispatchOpenRegionSettings and
     /// OpenRegionInfo ("Region settings").
     pub open_settings: bool,
 }
@@ -326,7 +326,7 @@ pub fn open_settings_caps() -> Vec<(String, String)> {
     }
 }
 
-/// `open-settings`: the OpenRegionInfo a Block-Sim region sends on
+/// `open-settings`: the OpenRegionInfo a Aurora-Sim region sends on
 /// arrival, a few values away from the defaults.
 pub fn open_settings_event(handle: block_net::RegionHandle) -> Option<NetEvent> {
     open_settings().then(|| NetEvent::OpenRegionSettings {

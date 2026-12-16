@@ -46,7 +46,7 @@ pub(super) enum Section {
     Experiences,
     Covenant,
     Interventions,
-    /// Block-Sim based grids only: "Region settings".
+    /// Aurora-Sim based grids only: "Region settings".
     OpenSettings,
 }
 

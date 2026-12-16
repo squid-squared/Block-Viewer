@@ -328,7 +328,7 @@ pub struct Region {
     /// GameControlData (LLViewerRegion::gameControlEnabled).
     pub game_control: bool,
     pub max_link_children: Option<u32>,
-    /// OpenRegionInfo (Block-Sim based grids): the Region / Estate
+    /// OpenRegionInfo (Aurora-Sim based grids): the Region / Estate
     /// window's "Region settings".
     pub open_settings: Option<block_net::open_region::OpenRegionSettings>,
     pub animated_object_max_tris: u32,

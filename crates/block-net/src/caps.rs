@@ -67,7 +67,7 @@ pub const REQUESTED_CAPS: &[&str] = &[
     // the General panel's "Apply", the estate lists, the Estate panel's
     // "Apply", the region's experiences and its restart schedule
     "DispatchRegionInfo",
-    // the "Region settings" tab of Block-Sim based grids
+    // the "Region settings" tab of Aurora-Sim based grids
     // (LLPanelRegionOpenSettingsInfo, buildCapabilityNames)
     "DispatchOpenRegionSettings",
     "EnvironmentSettings",
