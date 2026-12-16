@@ -1,3 +1,14 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   llaudio/llaudiodecodemgr.cpp, llaudio/llvorbisencode.h
+//     Copyright (C) 2010, Linden Research, Inc.
+//     originally LGPL 2.1 only
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! Compressed-audio decoding (symphonia): MP3, AAC (ADTS), Ogg Vorbis, WAV.
 
 use std::io::Cursor;
@@ -31,7 +42,8 @@ pub(crate) enum Layout {
     /// A sound asset of the grid, read as the Legacy Viewer reads it: every
     /// decoded sample in order, as one mono stream at 44.1 kHz, whatever
     /// the file declares. Port of LLVorbisDecodeState::initDecode and
-    /// decodeSection (indra/llaudio/llaudiodecodemgr.cpp): the WAV header
+    /// decodeSection (indra/llaudio/llaudiodecodemgr.cpp, originally LGPL 2.1):
+    /// the WAV header
     /// written for every sound says 1 channel at 44 100 Hz, and the samples
     /// of ov_read, left and right interleaved for a stereo file, follow it
     /// unchanged. The upload makes mono 44.1 kHz files, which play the same
@@ -413,6 +425,12 @@ impl SoundClip {
         std::time::Duration::from_secs_f64(self.samples.len() as f64 / 2.0 / f64::from(ENGINE_SAMPLE_RATE))
     }
 
+    /// How long a voice of it plays: from its start to its end.
+    pub fn played_duration(&self) -> std::time::Duration {
+        let samples = self.samples.len().saturating_sub(self.start);
+        std::time::Duration::from_secs_f64(samples as f64 / 2.0 / f64::from(ENGINE_SAMPLE_RATE))
+    }
+
     /// Memory held by the decoded samples.
     pub fn memory_bytes(&self) -> usize {
         std::mem::size_of_val(&*self.samples)
@@ -535,6 +553,19 @@ pub(crate) mod tests {
         assert_eq!(clip.samples[1000], clip.samples[1001]);
         let peak = clip.samples.iter().fold(0.0f32, |m, v| m.max(v.abs()));
         assert!((0.25..0.35).contains(&peak), "{peak}");
+    }
+
+    #[test]
+    fn played_duration_counts_from_the_voice_start() {
+        let rate = ENGINE_SAMPLE_RATE as usize;
+        let samples: Arc<[f32]> = vec![0.0; rate * 2 * 2].into();
+        let mut clip = SoundClip { samples, start: 0 };
+        assert_eq!(clip.played_duration(), clip.duration());
+        clip.start = rate * 2 / 2;
+        let secs = clip.played_duration().as_secs_f64();
+        assert!((secs - 1.5).abs() < 1e-9, "{secs}");
+        clip.start = usize::MAX;
+        assert_eq!(clip.played_duration(), std::time::Duration::ZERO);
     }
 
     #[test]

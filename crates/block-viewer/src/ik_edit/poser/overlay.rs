@@ -1,3 +1,15 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/fsfloaterposer.cpp, newview/fsfloaterposer.h,
+//   newview/fsjointpose.h, newview/fsposeranimator.cpp
+//     Copyright (c) 2024 Angeldark Raymaker @ Second Life
+//     originally LGPL 2.1 only
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! Real-joint selection and manipulation. No project, binding or virtual-node pass.
 use super::*;
 use crate::ik_edit::segments;
@@ -90,6 +102,11 @@ impl Editor {
             && !self.gizmo.dragging()
         {
             self.sync_pose_bone(bone, &frame);
+        }
+        // the poser opened: frame the whole avatar, once (a tab, a side or a
+        // drag only changes the selection and never asks)
+        if std::mem::take(&mut self.poser.open_frame_pending) {
+            self.request_poser_framing(rig.pelvis, crate::camera::PoserFraming::Open);
         }
         // Process tabs first: hidden groups must lose their handles this frame.
         self.poser_ui(ctx, p, world, &frame);

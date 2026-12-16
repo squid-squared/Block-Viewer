@@ -1,4 +1,16 @@
-//! BLOCK_DEMO_MUTED_CHAT=aurora|compact|bubbles|legacy|lines[:hidden|collapsed|greyed]:
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/fsfloaternearbychat.cpp
+//     Copyright (C) 2010, Linden Research, Inc.
+//     Copyright (C) 2012, Zi Ree @ Second Life
+//     originally LGPL 2.1 only
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
+//! BLOCK_DEMO_MUTED_CHAT=block|compact|bubbles|legacy|lines[:hidden|collapsed|greyed]:
 //! the demo's blocked resident (Violet Wolf, on the demo block list) talks
 //! in nearby chat among Nova's lines, three lines in a row then one more,
 //! and the blocked spam box says a line in between (FSShowMutedChatHistory,

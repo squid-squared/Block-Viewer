@@ -48,6 +48,7 @@ pub fn tabs(page: Page) -> Vec<&'static str> {
             block_i18n::tr!("common-image"),
             block_i18n::tr!("ui-options-smoothness"),
             block_i18n::tr!("region-parcels"),
+            block_i18n::tr!("ui-options-tab-ray-tracing"),
         ],
         Page::Camera => vec![
             block_i18n::tr!("common-viewpoint"),

@@ -1,3 +1,23 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/llfloatereditenvironmentbase.cpp,
+//   newview/llfloatereditenvironmentbase.h,
+//   newview/llfloaterfixedenvironment.cpp,
+//   newview/llfloaterfixedenvironment.h, newview/llinventorybridge.cpp,
+//   newview/llinventorybridge.h, llinventory/llinventorysettings.cpp,
+//   llinventory/llinventorysettings.h, newview/llsettingsvo.cpp,
+//   newview/llviewerinventory.cpp, newview/llviewerinventory.h
+//     Copyright (C) 2011-2026, Linden Research, Inc.
+//     originally LGPL 2.1 only
+//   newview/rlvhandler.cpp
+//     Copyright (c) 2009-2018, Kitty Barnett
+//     originally LGPL 2.1
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! The sky and water editors' work outside the window: opening on a
 //! snapshot or an item, loading its asset, saving to the inventory and
 //! applying (LLFloaterFixedEnvironment and LLFloaterEditEnvironmentBase,
@@ -25,6 +45,11 @@ impl App {
     }
 
     pub(super) fn open_env_editor_snapshot(&mut self, kind: SettingsKind) {
+        // env_fixed_environmentent_sky / _water are filtered under @setenv
+        // (RlvBehaviourToggleHandler<RLV_BHVR_SETENV>, rlvhandler.cpp)
+        if self.rlva_environment_windows_locked() {
+            return;
+        }
         let (sky, water) = self.world.eep.current();
         // an open editor of the same kind shows its own settings
         let source = match &self.env_editor.doc {
@@ -84,6 +109,9 @@ impl App {
 
     /// loadInventoryItem: the item's asset is fetched, then edited.
     pub(super) fn env_editor_load(&mut self, item: Uuid) {
+        if self.rlva_environment_windows_locked() {
+            return;
+        }
         let Some(it) = self.world.inventory.items.get(&item).cloned() else {
             self.env_editor.message = Some((block_i18n::tr!("ui-env-editor-item-not-found").into(), true));
             return;

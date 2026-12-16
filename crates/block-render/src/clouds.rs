@@ -1,3 +1,14 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/app_settings/shaders/class1/deferred/cloudsF.glsl
+//     Copyright (C) 2005, Linden Research, Inc.
+//     originally LGPL 2.1 only
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! Volumetric clouds: a sky-attached layer raymarched in compute and
 //! composited into the sky pass (shaders/clouds.wgsl), a Block choice
 //! beside the Legacy Viewer's flat cloud layer (the Legacy path is the one
@@ -80,6 +91,19 @@ pub fn still_origin(part: [f32; 4], photo: (u32, u32)) -> (u32, u32) {
     (at(part[0], photo.0), at(part[1], photo.1))
 }
 
+/// The Earth's radius (km): the layer's planet when the world is flat.
+const EARTH_KM: f32 = crate::curvature::EARTH_RADIUS / 1000.0;
+
+/// The layer's planet for planet curvature's radius (m): the same planet
+/// as the sea's, within the radii the setting allows.
+fn planet_km(radius: f32) -> f32 {
+    if radius.is_finite() {
+        radius.clamp(crate::curvature::RADIUS_MIN, crate::curvature::RADIUS_MAX) / 1000.0
+    } else {
+        EARTH_KM
+    }
+}
+
 #[repr(C)]
 #[derive(Clone, Copy, Pod, Zeroable)]
 struct CloudU {
@@ -96,6 +120,7 @@ struct CloudU {
     sizes: [u32; 4],
     misc: [u32; 4],
     gen_z: [u32; 4],
+    planet: [f32; 4],
 }
 
 /// What a frame gives the clouds, worked out from the sky ([`Params::new`]).
@@ -125,6 +150,14 @@ pub struct Params {
     pub extinction: f32,
     /// Hash of what the weather map is made of ([`weather_key`]).
     pub weather_key: u64,
+    /// The radius of the planet the layer lies around (km): planet
+    /// curvature's (curvature.rs), the Earth's when the world is flat.
+    pub planet_km: f32,
+    /// The camera's height above the sea (km), and whether the world is
+    /// drawn curved: then the clouds go on under eye level, where the sky
+    /// shows down to the sea's horizon.
+    pub sea_below_km: f32,
+    pub curved: bool,
 }
 
 impl Params {
@@ -158,6 +191,9 @@ impl Params {
             ],
             layer: layer_km(kind),
             kind,
+            planet_km: f.curvature.map_or(EARTH_KM, planet_km),
+            sea_below_km: ((cam.z - f.water_height) / 1000.0).max(0.0),
+            curved: f.curvature.is_some(),
             tile_km: tile,
             extinction: extinction(s.cloud_pos_density1.z),
             weather_key: weather_key(
@@ -442,7 +478,7 @@ pub(crate) struct Clouds {
     prev_camera_km: [f64; 2],
     frame: u32,
     layout: wgpu::BindGroupLayout,
-    composite: Vec<((u32, bool), wgpu::RenderPipeline)>,
+    composite: Vec<((u32, Option<wgpu::TextureFormat>, bool), wgpu::RenderPipeline)>,
     composite_group: Option<wgpu::BindGroup>,
 }
 
@@ -772,6 +808,7 @@ impl Clouds {
                 Some(s) => [step.base_z.unwrap_or(0), s.origin.0, s.origin.1, STILL_SAMPLES],
                 None => [step.base_z.unwrap_or(0), 0, 0, 0],
             },
+            planet: [p.planet_km, p.sea_below_km, f32::from(u8::from(p.curved)), 0.0],
         };
         queue.write_buffer(&self.uniform, 0, bytemuck::bytes_of(&u));
         let group = |pipeline: &wgpu::ComputePipeline, label: &str, entries: &[wgpu::BindGroupEntry<'_>]| {
@@ -927,18 +964,19 @@ impl Clouds {
         }
     }
 
-    /// Makes the composite pipeline for the scene pass's sample count and
-    /// G-buffer, if not made yet: before the pass begins.
+    /// Makes the composite pipeline for the scene pass's sample count,
+    /// G-buffer (`gbuf`: its format) and base colour (Ray Reconstruction's),
+    /// if not made yet: before the pass begins.
     pub fn prepare(
         &mut self,
         device: &wgpu::Device,
         samples: u32,
-        gbuf: bool,
+        gbuf: Option<wgpu::TextureFormat>,
+        albedo: bool,
         color: wgpu::TextureFormat,
-        gbuf_format: wgpu::TextureFormat,
         depth: wgpu::TextureFormat,
     ) {
-        if self.composite.iter().any(|(k, _)| *k == (samples, gbuf)) {
+        if self.composite.iter().any(|(k, _)| *k == (samples, gbuf, albedo)) {
             return;
         }
         let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
@@ -961,12 +999,19 @@ impl Clouds {
             blend: Some(blend),
             write_mask: wgpu::ColorWrites::COLOR,
         })];
-        if gbuf {
+        if let Some(format) = gbuf {
             targets.push(Some(wgpu::ColorTargetState {
-                format: gbuf_format,
+                format,
                 blend: None,
                 write_mask: wgpu::ColorWrites::empty(),
             }));
+            if albedo {
+                targets.push(Some(wgpu::ColorTargetState {
+                    format: crate::renderer::ALBEDO_FORMAT,
+                    blend: None,
+                    write_mask: wgpu::ColorWrites::empty(),
+                }));
+            }
         }
         let pipeline = device.create_render_pipeline_cached(&wgpu::RenderPipelineDescriptor {
             label: Some("clouds composite"),
@@ -992,20 +1037,21 @@ impl Clouds {
             },
             fragment: Some(wgpu::FragmentState {
                 module: &self.module,
-                entry_point: Some(if gbuf { "fs_clouds_g" } else { "fs_clouds" }),
+                entry_point: Some(if gbuf.is_some() { "fs_clouds_g" } else { "fs_clouds" }),
                 compilation_options: Default::default(),
                 targets: &targets,
             }),
             multiview_mask: None,
             cache: None,
         });
-        self.composite.push(((samples, gbuf), pipeline));
+        self.composite.push(((samples, gbuf, albedo), pipeline));
     }
 
     /// Draws the clouds over the sky in scene pass A, if [`Self::encode`]
     /// made them this frame. `prepare` has been called for these `samples`.
-    pub fn draw(&self, pass: &mut wgpu::RenderPass<'_>, samples: u32, gbuf: bool) {
-        let (Some(group), Some((_, pipeline))) = (&self.composite_group, self.composite.iter().find(|(k, _)| *k == (samples, gbuf))) else {
+    pub fn draw(&self, pass: &mut wgpu::RenderPass<'_>, samples: u32, gbuf: Option<wgpu::TextureFormat>, albedo: bool) {
+        let key = (samples, gbuf, albedo);
+        let (Some(group), Some((_, pipeline))) = (&self.composite_group, self.composite.iter().find(|(k, _)| *k == key)) else {
             return;
         };
         pass.set_pipeline(pipeline);
@@ -1088,10 +1134,10 @@ mod tests {
 
     #[test]
     fn the_uniform_matches_the_shader() {
-        // U in shaders/clouds.wgsl: 2 mat4x4 + 8 vec4 + 3 vec4<u32>
-        assert_eq!(std::mem::size_of::<CloudU>(), 2 * 64 + 8 * 16 + 3 * 16);
+        // U in shaders/clouds.wgsl: 2 mat4x4 + 8 vec4 + 3 vec4<u32> + 1 vec4
+        assert_eq!(std::mem::size_of::<CloudU>(), 2 * 64 + 8 * 16 + 3 * 16 + 16);
         let src = include_str!("shaders/clouds.wgsl");
-        assert!(src.contains("sizes: vec4u") && src.contains("gen: vec4u"));
+        assert!(src.contains("sizes: vec4u") && src.contains("gen: vec4u") && src.contains("planet: vec4f"));
     }
 
     #[test]
@@ -1344,6 +1390,9 @@ mod tests {
             tile_km: 26.25,
             extinction: 1.0,
             weather_key: 0,
+            planet_km: EARTH_KM,
+            sea_below_km: 0.0,
+            curved: false,
         };
         let [x, y] = p.offset_km();
         assert!((x - 3.5).abs() < 1e-3, "{x}");

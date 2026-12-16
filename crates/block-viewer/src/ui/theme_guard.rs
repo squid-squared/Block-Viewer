@@ -176,6 +176,11 @@ const ALLOWED: &[(&str, &str, &str)] = &[
         "brand: the painting of the block sky (stars, depths of the navy)",
     ),
     (
+        "ui/block_bg/snow.rs",
+        COLOR,
+        "brand: the white of the snow falling over the block sky in December",
+    ),
+    (
         "ui/voice_tag.rs",
         RADIUS,
         "voice ring around a name tag: a visual of the world, kept with the tag",

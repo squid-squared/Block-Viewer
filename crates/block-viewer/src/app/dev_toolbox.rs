@@ -266,6 +266,7 @@ impl App {
             "O4" => d.freeze_culling,
             "O5" => d.skeletons,
             "O6" => d.complexity_tags,
+            "O10" => d.avatar_hitboxes,
             "O9" => self.scene.sculpt_watch_target().is_some(),
             "P3" => self.scene.slow_sync().is_some(),
             "P4" => self.scene.still.is_some(),
@@ -305,6 +306,7 @@ impl App {
             "O4" => d.freeze_culling = on,
             "O5" => d.skeletons = on,
             "O6" => d.complexity_tags = on,
+            "O10" => d.avatar_hitboxes = on,
             "O9" => {
                 let target = on.then(|| self.target_avatar()).flatten();
                 if on && target.is_none() {
@@ -439,6 +441,7 @@ impl App {
             }),
             "N2" => Some(self.region_text()),
             "J10" => Some(self.contacts_text()),
+            "N4" => Some(self.world.inventory_loading_report()),
             "L1" => Some(self.cursor_text(renderer)),
             "L2" => Some(self.worn_text()),
             "L3" => Some(warnings_text(20, &AssetIds::diagnostics(&self.world))),
@@ -696,10 +699,7 @@ impl App {
         );
         let (w, h) = renderer.size();
         let _ = writeln!(out, "Screen: {w}×{h} at {:.0} Hz", self.screen_rate.hz());
-        let aa = ["none", "FXAA", "MSAA 2x", "MSAA 4x", "MSAA 8x", "TAA", "SMAA", "FSR 3.1"]
-            .get(self.settings.antialiasing as usize)
-            .copied()
-            .unwrap_or("?");
+        let aa = super::about::aa_name(self.settings.antialiasing, renderer.dlss_drawing());
         let _ = writeln!(
             out,
             "Graphics: shadows {}, AA {aa}, draw distance {:.0} m, texture budget {} MB",

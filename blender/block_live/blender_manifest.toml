@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "block_live_mesh"
-version = "0.14.10"
+version = "0.16.1"
 name = "Block Live Mesh"
 tagline = "Preview rigged and static mesh edits live in Block Viewer"
 maintainer = "Block Viewer contributors"

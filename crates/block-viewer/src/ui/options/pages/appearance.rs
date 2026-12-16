@@ -1,3 +1,14 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/skins/default/xui/en/panel_preferences_colors.xml
+//     Copyright (C) Linden Research, Inc. and The Phoenix Firestorm Project, Inc.
+//     originally the sources' LICENSE (LGPL 2.1)
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! Preferences › Appearance: the interface's font and the size of its text
 //! (bundled fonts or a font of the system), the colours of the chat and
 //! of the mini-map (the Legacy Viewer's Colors panel), the interface's own
@@ -261,7 +272,19 @@ fn font(cx: &mut Cx) {
             tr!("ui-options-system-font-help"),
             &Nothing,
             |ui, s, st, r| {
-                let list = st.system_fonts.get_or_insert_with(fonts::system_fonts);
+                if st.system_fonts.is_none() {
+                    st.system_fonts = fonts::system_fonts_ready().map(<[_]>::to_vec);
+                }
+                // the row is reached by any search that finds it: the list
+                // comes from a thread, or that key would stall the window
+                let Some(list) = &st.system_fonts else {
+                    let salt = ui.scope_id().with("system-font");
+                    ui.add_enabled_ui(false, |ui| {
+                        system_font_combo(salt, tr!("ui-options-system-fonts-searching").to_owned()).show_ui(ui, |_| {});
+                    });
+                    ui.ctx().request_repaint_after(std::time::Duration::from_millis(100));
+                    return false;
+                };
                 let shown = list
                     .iter()
                     .find(|f| s.font == format!("system:{}", f.path.display()))

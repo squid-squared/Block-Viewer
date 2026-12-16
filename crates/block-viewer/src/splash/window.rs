@@ -272,7 +272,7 @@ fn background(p: &Palette, ctx: &egui::Context, rect: egui::Rect) -> Vec<egui::e
         p.violet,
         0.22,
     )];
-    let mut shapes = block_bg::frosted_pane(p, rect, 12.0, rect, lights);
+    let mut shapes = block_bg::frosted_pane(p, rect, 12.0, rect, lights, 0.0);
     shapes.push(egui::Shape::rect_filled(
         egui::Rect::from_min_size(rect.min, Vec2::new(rect.width(), 2.0)),
         0.0,
@@ -386,6 +386,18 @@ impl ApplicationHandler<Input> for Splash {
                 }
             }
         }
+    }
+
+    /// As the viewer's own window and the crash window do: egui-winit's
+    /// state and the window go while the event loop, and with it the
+    /// Wayland connection, still lives. Dropped after `run_app`, the
+    /// clipboard's worker destroyed its objects on a closed connection and
+    /// the splash process ended in a segmentation fault on Wayland as it
+    /// closed (#3776).
+    fn exiting(&mut self, _event_loop: &ActiveEventLoop) {
+        self.input = None;
+        self.surface = None;
+        self.window = None;
     }
 
     fn about_to_wait(&mut self, event_loop: &ActiveEventLoop) {

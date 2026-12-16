@@ -1,6 +1,9 @@
 //! Block login / loading stage background: deep surface sky, modular
 //! drifting grid, stacked signal cubes, soft data blooms. No northern-light
-//! curtains. Drawn with egui meshes (no textures).
+//! curtains. Drawn with egui meshes (no textures). In December it snows
+//! over it (`snow`, from the Aurora 0.9.14 sync).
+
+pub mod snow;
 
 use crate::theme::Palette;
 use egui::epaint::{Mesh, Vertex, WHITE_UV};
@@ -49,20 +52,23 @@ fn quad(mesh: &mut Mesh, r: Rect, tl: Color32, tr: Color32, br: Color32, bl: Col
     mesh.add_triangle(i, i + 2, i + 3);
 }
 
-/// Paint the background over `rect`; `t` = time in seconds, `alpha` fades it.
-pub fn paint(painter: &egui::Painter, p: &Palette, rect: Rect, t: f32, alpha: f32) {
-    painter.extend(shapes(p, rect, t, alpha, false));
+/// Paint the background over `rect`; `t` = time in seconds, `alpha` fades it,
+/// `snow` (0–1, `snow::amount`) is how much it snows.
+pub fn paint(painter: &egui::Painter, p: &Palette, rect: Rect, t: f32, alpha: f32, snow: f32) {
+    painter.extend(shapes(p, rect, rect, t, alpha, false, snow));
 }
 
-/// Softened stage for login cards (no stars, softer grid).
-pub fn frosted(p: &Palette, rect: Rect, t: f32) -> Vec<Shape> {
-    shapes(p, rect, t, 1.0, true)
+/// Softened stage for login cards (no stars, softer grid). The snow shows
+/// through too, blurred; only the flakes that reach `visible` are drawn.
+pub fn frosted(p: &Palette, rect: Rect, visible: Rect, t: f32, snow: f32) -> Vec<Shape> {
+    shapes(p, rect, visible, t, 1.0, true, snow)
 }
 
 pub const LOGIN_TINT: f32 = 0.58;
 
-pub fn frosted_pane(p: &Palette, screen: Rect, t: f32, pane: Rect, lights: Vec<Shape>) -> Vec<Shape> {
-    let mut out = frosted(p, screen, t);
+/// The sky shown through a login card, with its own lights and panel tint.
+pub fn frosted_pane(p: &Palette, screen: Rect, t: f32, pane: Rect, lights: Vec<Shape>, snow: f32) -> Vec<Shape> {
+    let mut out = frosted(p, screen, pane, t, snow);
     out.extend(lights);
     let alpha = (f32::from(p.panel_alpha) * LOGIN_TINT) as u8;
     out.push(Shape::rect_filled(
@@ -73,7 +79,7 @@ pub fn frosted_pane(p: &Palette, screen: Rect, t: f32, pane: Rect, lights: Vec<S
     out
 }
 
-fn shapes(p: &Palette, rect: Rect, t: f32, alpha: f32, soft: bool) -> Vec<Shape> {
+fn shapes(p: &Palette, rect: Rect, visible: Rect, t: f32, alpha: f32, soft: bool, snow: f32) -> Vec<Shape> {
     let mut out = Vec::new();
     let a = alpha.clamp(0.0, 1.0);
     let (w, h) = (rect.width(), rect.height());
@@ -184,6 +190,11 @@ fn shapes(p: &Palette, rect: Rect, t: f32, alpha: f32, soft: bool) -> Vec<Shape>
         Color32::from_rgba_unmultiplied(p.navy.r(), p.navy.g(), p.navy.b(), (40.0 * a) as u8),
     );
     out.push(Shape::mesh(floor));
+
+    // December snow over the stage, far to near
+    for depth in [snow::Depth::Far, snow::Depth::Middle, snow::Depth::Near] {
+        out.extend(snow::flakes(p, rect, visible, t, snow, depth, soft));
+    }
     out
 }
 

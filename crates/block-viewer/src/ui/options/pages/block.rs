@@ -317,6 +317,14 @@ pub fn page(cx: &mut Cx, tab: usize) {
                 tr!("ui-options-block-pay-classic"),
                 &field!(classic_pay_window),
             );
+            let classic_pay = cx.s.classic_pay_window;
+            cx.subs(classic_pay, |cx| {
+                cx.toggle(
+                    tr!("ui-options-block-pay-contactless"),
+                    tr!("ui-options-block-pay-contactless-help"),
+                    &field!(pay_contactless),
+                );
+            });
             look(
                 cx,
                 tr!("money-tracker-title"),
@@ -333,6 +341,25 @@ pub fn page(cx: &mut Cx, tab: usize) {
                 tr!("ui-options-block-controls-classic"),
                 &field!(classic_controls),
             );
+            // the compact camera is both styles' (the Classic style's small
+            // camera window, the Legacy Viewer's FSUseSmallCameraFloater);
+            // the compact Movement tab is Block's: greyed in the Classic
+            // style, whose movement window is small already
+            let classic_controls = cx.s.classic_controls;
+            cx.subs(false, |cx| {
+                cx.toggle(
+                    tr!("ui-options-block-controls-compact"),
+                    tr!("ui-options-block-controls-compact-help"),
+                    &field!(compact_controls),
+                );
+                cx.greyed(classic_controls);
+                cx.toggle(
+                    tr!("ui-options-block-controls-compact-movement"),
+                    tr!("ui-options-block-controls-compact-movement-help"),
+                    &field!(compact_movement_controls),
+                );
+                cx.greyed(false);
+            });
         }),
         1 => {
             cx.group(tr!("ui-options-block-in-the-world"), |cx| {

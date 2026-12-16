@@ -1,3 +1,20 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/fsfloatercontacts.cpp, newview/fsfloatercontacts.h
+//     Copyright (C) 2013, The Phoenix Firestorm Project, Inc.
+//     originally LGPL 2.1 only
+//   newview/llvoavatar.cpp, newview/llvoavatar.h
+//     Copyright (C) 2010, Linden Research, Inc.
+//     originally LGPL 2.1 only
+//   newview/rlvactions.cpp, newview/rlvactions.h
+//     Copyright (c) 2009-2020, Kitty Barnett
+//     originally LGPL 2.1
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! The status of a resident and the color of its dot, shared by the name
 //! plates and the Conversations window so that both say the same thing.
 //! What the viewer really knows, in this order:
@@ -80,7 +97,11 @@ pub fn of_avatar(world: &World, id: &Uuid) -> Status {
 }
 
 pub fn known(world: &World, id: &Uuid) -> Known {
-    let nearby = world.coarse.values().any(|v| v.iter().any(|(a, _)| a == id));
+    // Under RLVa's @shownearby, being around tells nothing: who stands
+    // around is what RlvActions::canShowNearbyAgents (rlvactions.cpp) hides
+    // from the nearby list and the radar, and the Legacy Viewer's
+    // conversations and contacts take a status from the friend list alone.
+    let nearby = !world.rlva.has("shownearby") && world.coarse.values().any(|v| v.iter().any(|(a, _)| a == id));
     let (away, busy) = if nearby {
         match of_avatar(world, id) {
             Status::Busy => (false, true),
@@ -329,5 +350,43 @@ mod tests {
         // the cuts stay inside the mark
         const { assert!(Shape::BAR.0 < 2.0 && Shape::BAR.1 < 1.0 && Shape::RING < 1.0) };
         const { assert!(Shape::CUT_RADIUS < 1.0 && Shape::CUT_OFFSET < 0.0) };
+    }
+    /// Being around is nearby information: under @shownearby the status
+    /// comes from the friend list alone.
+    #[test]
+    fn being_around_tells_no_status_under_shownearby() {
+        let mut world = World::new(std::sync::Arc::new(crate::scene::avatar::AvatarLibrary::load()));
+        let stranger = Uuid::from_u128(8);
+        let friend = Uuid::from_u128(9);
+        world.social.friends.push(crate::world::social::Friend {
+            id: friend,
+            online: true,
+            rights_given: 0,
+            rights_has: rights::ONLINE_STATUS,
+        });
+        let region = world.coarse.entry(1).or_default();
+        region.push((stranger, glam::Vec3::ONE));
+        region.push((friend, glam::Vec3::ONE));
+        assert_eq!(of(&world, &stranger), Status::Online);
+        world.rlva.configure(true);
+        restrict(&mut world, "@shownearby=n");
+        assert!(!known(&world, &stranger).nearby);
+        assert_eq!(of(&world, &stranger), Status::Unknown, "a stranger around is not told online");
+        assert_eq!(of(&world, &friend), Status::Online, "a friend's granted status stays");
+        restrict(&mut world, "@shownearby=y");
+        assert_eq!(of(&world, &stranger), Status::Online);
+    }
+
+    fn restrict(world: &mut World, command: &str) {
+        assert!(world.rlva.receive(&block_net::ChatMessage {
+            from_name: "Privacy fixture".into(),
+            source_id: Uuid::from_u128(4),
+            owner_id: world.agent_id,
+            source_type: block_net::ChatSourceType::Object,
+            chat_type: block_net::ChatType::OwnerSay,
+            region: None,
+            position: glam::Vec3::ZERO,
+            message: command.into(),
+        }));
     }
 }

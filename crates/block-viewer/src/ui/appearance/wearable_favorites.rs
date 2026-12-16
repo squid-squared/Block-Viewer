@@ -1,3 +1,20 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/fsfloaterwearablefavorites.cpp,
+//   newview/fsfloaterwearablefavorites.h
+//     Copyright (c) 2018 Ansariel Hiller @ Second Life
+//     originally LGPL 2.1 only
+//   newview/llinspecttexture.cpp, newview/llstartup.cpp,
+//   newview/llthumbnailctrl.cpp, newview/llthumbnailctrl.h,
+//   newview/llwearableitemslist.cpp, newview/llwearableitemslist.h
+//     Copyright (C) 2010-2023, Linden Research, Inc.
+//     originally LGPL 2.1 only
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! The Favorite Wearables window. Port of FSFloaterWearableFavorites
 //! (indra/newview/fsfloaterwearablefavorites.cpp,
 //! floater_fs_wearable_favorites.xml, menu_fs_wearable_favorites.xml) and
@@ -558,7 +575,7 @@ fn list_area(
                 };
                 // the hovered row's Wear button takes the check's place
                 let toggle = (!layout.busy() && ui.rect_contains_pointer(at))
-                    .then(|| items::wear_toggle(world, it, is_worn))
+                    .then(|| items::wear_toggle(world, it, is_worn, None))
                     .flatten();
                 paint_row(ui, p, at, it, texture, is_worn, is_worn && toggle.is_none(), point.as_deref(), face);
                 if response.clicked() || response.secondary_clicked() {
@@ -574,7 +591,7 @@ fn list_area(
                         actions.push(Action::Gesture(vec![it.id], !world.active_gestures.contains(&it.id)));
                     }
                 } else {
-                    items::double_click(response, world, it, is_worn, actions);
+                    items::double_click(response, world, it, is_worn, None, actions);
                     // the same from a button on the hovered row, for those
                     // who would not guess the double click (Block's own)
                     if let Some(action) = toggle
@@ -591,7 +608,7 @@ fn list_area(
                 } else {
                     response
                         .clone()
-                        .on_hover_ui(|ui| tooltip(ui, p, inv, it, texture, worn, point.as_deref()))
+                        .on_hover_ui(|ui| tooltip(ui, p, inv, it, tooltip_picture(inv, texture), worn, point.as_deref()))
                 };
                 // the menu acts on the originals of the rows picked
                 let picked: Vec<Uuid> = if st.wearable_favorites.selection.contains(e.link) {
@@ -684,13 +701,17 @@ fn kind(it: &InvItem) -> String {
     }
 }
 
+/// The tooltip's larger picture: none under RLVa's @viewtexture
+/// (LLInspectTextureUtil::createInventoryToolTip, llinspecttexture.cpp).
+fn tooltip_picture<'a>(inv: &Inventory, texture: Option<&'a egui::TextureHandle>) -> Option<&'a egui::TextureHandle> {
+    texture.filter(|_| inv.can_preview(0))
+}
+
 /// The picture of a favorite: the original's own inventory picture, else
-/// the link's (LLViewerInventoryItem::getThumbnailUUID); none while RLVa
-/// forbids previews, as the inventory's picture tooltips.
+/// the link's (LLViewerInventoryItem::getThumbnailUUID). RLVa's @viewtexture
+/// leaves the row's, as it leaves the inventory's tiles (LLThumbnailCtrl asks
+/// nothing of RLVa), and takes the tooltip's (`tooltip_picture`).
 fn picture(inv: &Inventory, entry: &model::Entry) -> Option<Uuid> {
-    if !inv.can_preview(0) {
-        return None;
-    }
     [entry.target, entry.link]
         .into_iter()
         .filter_map(|id| inv.items.get(&id))
@@ -1255,5 +1276,34 @@ mod tests {
         // done or failed: the plan decides whether the button shows again
         st.import_settled(false);
         assert!(!st.import_hidden());
+    }
+
+    /// RLVa's @viewtexture leaves a favorite's row picture, as the inventory's
+    /// tiles (LLThumbnailCtrl), and takes the tooltip's
+    /// (LLInspectTextureUtil::createInventoryToolTip).
+    #[test]
+    fn rlva_viewtexture_leaves_the_row_picture_and_takes_the_tooltip_one() {
+        let mut inv = Inventory::default();
+        let (item, thumbnail) = (Uuid::from_u128(0x7401), Uuid::from_u128(0x7402));
+        inv.items.insert(
+            item,
+            InvItem {
+                id: item,
+                thumbnail,
+                ..Default::default()
+            },
+        );
+        let entry = model::Entry { link: item, target: item };
+        let ctx = egui::Context::default();
+        let image = ctx.load_texture(
+            "favorite",
+            egui::ColorImage::filled([4, 4], egui::Color32::GRAY),
+            Default::default(),
+        );
+        assert_eq!(picture(&inv, &entry), Some(thumbnail));
+        assert!(tooltip_picture(&inv, Some(&image)).is_some());
+        inv.rlva_preview_mask = 1;
+        assert_eq!(picture(&inv, &entry), Some(thumbnail), "the row keeps it");
+        assert!(tooltip_picture(&inv, Some(&image)).is_none(), "the tooltip loses it");
     }
 }

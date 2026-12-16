@@ -9,6 +9,9 @@ use crate::ui::{
 };
 use egui::{Context, Id, Rect, RichText, Vec2};
 
+const ACTION_TOP: f32 = 20.0;
+const ACTION_SIZE: f32 = 30.0;
+
 pub fn sidebar(
     ctx: &Context,
     p: &Palette,
@@ -121,9 +124,9 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
     // The preferences before login (Firestorm opens them from the menu bar of
     // its login screen, menu_login.xml): one cogwheel in the top right corner.
     egui::Area::new(Id::unique("login_settings"))
-        .anchor(egui::Align2::RIGHT_TOP, Vec2::new(-25.0, 20.0))
+        .anchor(egui::Align2::RIGHT_TOP, Vec2::new(-25.0, ACTION_TOP))
         .show(ctx, |ui| {
-            if widgets::action_button(ui, p, "settings-filled", "", ActionKind::Flat, Vec2::splat(30.0))
+            if widgets::action_button(ui, p, "settings-filled", "", ActionKind::Flat, Vec2::splat(ACTION_SIZE))
                 .on_hover_text(block_i18n::tr!("common-preferences"))
                 .clicked()
             {
@@ -133,9 +136,9 @@ pub fn footer(ctx: &Context, p: &Palette, icons: &Icons, info: &LoginInfo, sideb
     // Left of it, the way to a larger, more readable interface before the
     // first login: Preferences › Accessibility.
     egui::Area::new(Id::unique("login_accessibility"))
-        .anchor(egui::Align2::RIGHT_TOP, Vec2::new(-63.0, 20.0))
+        .anchor(egui::Align2::RIGHT_TOP, Vec2::new(-63.0, ACTION_TOP))
         .show(ctx, |ui| {
-            if widgets::action_button(ui, p, "accessible-filled", "", ActionKind::Flat, Vec2::splat(30.0))
+            if widgets::action_button(ui, p, "accessible-filled", "", ActionKind::Flat, Vec2::splat(ACTION_SIZE))
                 .on_hover_text(block_i18n::tr!("login-accessibility"))
                 .clicked()
             {

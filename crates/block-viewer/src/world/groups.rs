@@ -1,3 +1,34 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/exogroupmutelist.cpp
+//     Copyright (C) 2012 Katharine Berry
+//     originally LGPL 2.1 only
+//   newview/fscommon.cpp, newview/fscommon.h
+//     Copyright (c) 2012 Ansariel Hiller @ Second Life
+//     originally LGPL 2.1 only
+//   newview/fsfavoritegroups.cpp, newview/fsfavoritegroups.h
+//     Copyright (C) 2025, The Phoenix Firestorm Project, Inc.
+//     originally LGPL 2.1 only
+//   newview/fsfloaterim.cpp, newview/fsfloaterim.h, newview/llagent.cpp,
+//   newview/llagent.h, newview/llgroupactions.cpp, newview/llgroupactions.h,
+//   newview/llgrouplist.cpp, newview/llgrouplist.h,
+//   newview/llimprocessing.cpp, newview/llimview.cpp,
+//   llmessage/llinstantmessage.h, newview/llnotificationgrouphandler.cpp,
+//   newview/llnotificationhandlerutil.cpp, newview/llspeakers.cpp,
+//   newview/lltooldraganddrop.cpp, newview/lltooldraganddrop.h,
+//   newview/lltoolplacer.cpp, newview/lltoolplacer.h, llui/lltrans.cpp,
+//   llui/lltrans.h
+//     Copyright (C) 2010-2018, Linden Research, Inc.
+//     originally LGPL 2.1 only
+//   newview/skins/default/xui/en/strings.xml
+//     Copyright (C) Linden Research, Inc. and The Phoenix Firestorm Project, Inc.
+//     originally the sources' LICENSE (LGPL 2.1)
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 //! Groups and multi-agent chat sessions (group chat, ad-hoc conferences),
 //! after Firestorm's LLIMMgr / LLIMModel (llimview.cpp, llimprocessing.cpp)
 //! and exoGroupMuteList (originally LGPL 2.1):
@@ -93,6 +124,9 @@ pub struct GroupChats {
     /// Our active group (AgentDataUpdate; nil = none) and its title.
     pub active: Uuid,
     pub active_title: String,
+    /// The active group's name as AgentDataUpdate gave it
+    /// (LLAgent::mGroupName), cleared when that group is left.
+    pub active_name: String,
     /// The group list (AgentGroupDataUpdate) and the active group
     /// (AgentDataUpdate) arrived this session.
     pub list_received: bool,
@@ -275,6 +309,7 @@ fn line(from: String, text: String, kind: ChatKind, source: Uuid, time: SystemTi
         blocked: false,
         beyond_range: false,
         speaker: Default::default(),
+        private_history: false,
     }
 }
 
@@ -479,7 +514,25 @@ impl World {
             self.session_system(session, block_i18n::tr!("world-groups-message-not-sent"));
             return;
         }
-        let text = self.rlva_outgoing_im_text(session, true, text).into_owned();
+        // A conference we started and whose start reply has not come yet has
+        // no speaker yet in the Legacy Viewer: LLIMModel::LLIMSession starts
+        // with an empty LLIMSpeakerMgr (llimview.cpp, llspeakers.cpp) that
+        // only sessionInitReplyReceived, agent list updates and arriving
+        // chatters fill. FSFloaterIM::sendMsg (fsfloaterim.cpp) checks
+        // @sendim against that list for an ad-hoc session, so a line queued
+        // before init finds no one to refuse and leaves unchanged.
+        let text = if self.calls.conferences.contains_key(&session) {
+            text.to_owned()
+        } else {
+            self.rlva_outgoing_im_text(session, true, text).into_owned()
+        };
+        self.send_session_text(session, text, false);
+    }
+
+    /// A line of a session, its RLVa text already chosen; `decided`: it was
+    /// queued before the conference started and leaves as it was decided
+    /// then (`rlva_send_as_decided`).
+    pub(super) fn send_session_text(&mut self, session: Uuid, text: String, decided: bool) {
         if self.calls.conferences.contains_key(&session) {
             if let Some(info) = self.groups.sessions.get_mut(&session) {
                 info.pending_messages.push(text);
@@ -489,6 +542,9 @@ impl World {
         let me = self.own_name();
         // longer than one IM: several in a row (block_net::message_split)
         for part in block_net::message_split::message_parts(&text) {
+            if decided {
+                self.rlva_send_as_decided(session, dialog::SESSION_SEND, part);
+            }
             self.groups.im(session, dialog::SESSION_SEND, session, part.to_owned());
         }
         let l = line(me, text, ChatKind::OWN, Uuid::nil(), SystemTime::now());
@@ -693,6 +749,8 @@ impl World {
                 log::info!("active group: {}", if id.is_nil() { "none" } else { &name });
                 self.groups.active = id;
                 self.groups.active_title = title.clone();
+                // LLAgent::processAgentDataUpdate: no name without a group
+                self.groups.active_name = if id.is_nil() { String::new() } else { name.clone() };
                 self.groups.active_received = true;
                 // A blank worn title leaves the name tag without a title.
                 // The Group titles window still lists that role (#3147).
@@ -704,6 +762,10 @@ impl World {
                 }
             }
             NetEvent::GroupDropped(id) => {
+                // LLAgent::processAgentDropGroup: the active group's name goes
+                if id == self.groups.active {
+                    self.groups.active_name.clear();
+                }
                 self.cancel_saved_im(id);
                 self.discard_restoring_group(id);
                 self.groups.groups.retain(|g| g.id != id);
@@ -932,6 +994,7 @@ impl World {
                 return;
             }
         }
+        let mut opener = None;
         if !self.mutes.text_muted(&inv.from, &inv.from_name) {
             let new = !self.groups.sessions.contains_key(&session);
             // an invitation opens the chat even when snoozed, as in the
@@ -945,19 +1008,30 @@ impl World {
             let text = saved_prefix(inv.offline, inv.timestamp) + &inv.message;
             // FSOpenIMContainerOnOfflineMessage (`Social::offline_ims`)
             self.social.offline_ims |= inv.offline;
-            let l = line(inv.from_name.clone(), text, ChatKind::Im, inv.from, SystemTime::now());
+            let now = SystemTime::now();
+            let l = line(inv.from_name.clone(), text, ChatKind::Im, inv.from, now);
             self.session_push(session, l, true);
             // sessionAdded with has_offline_msg
             if inv.offline && new {
                 self.log_conversation(session, true);
             }
+            // where the server's history stops: the invitation's timestamp,
+            // else the server's own copy of this message
+            // (LLIMSession::addMessagesFromServerHistory never uses the
+            // local clock)
+            opener = Some(if inv.timestamp != 0 {
+                super::transcripts::Opener::At(inv.timestamp)
+            } else {
+                super::transcripts::Opener::Message(inv.from, inv.message.trim().to_owned())
+            });
         }
         self.groups.restoring.remove(&session);
         self.groups.out.push(NetCommand::ChatSession {
             method: SessionMethod::AcceptInvitation,
             session,
         });
-        // recent messages of a session we did not have yet (FetchGroupChatHistory)
+        // recent messages of a session we did not have yet (FetchGroupChatHistory),
+        // merged up to the message that opened it
         if let Some(s) = self.groups.sessions.get_mut(&session)
             && !s.history_fetched
         {
@@ -966,6 +1040,9 @@ impl World {
                 method: SessionMethod::FetchHistory,
                 session,
             });
+            if let Some(opener) = opener {
+                self.session_lines(session).log.opened_by(opener);
+            }
         }
     }
 

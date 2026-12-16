@@ -1,3 +1,53 @@
+// Original copyright notices of the code this file ports or follows, from the
+// Second Life viewer and Firestorm sources (indra/):
+//   newview/app_settings/shaders/class1/deferred/deferredUtil.glsl
+//     Copyright (C) 2007, Linden Research, Inc.
+//     Copyright (c) 2018 Sascha Willems
+//     originally LGPL 2.1 only, with parts under the MIT licence
+//   newview/app_settings/shaders/class2/deferred/alphaF.glsl,
+//   newview/app_settings/shaders/class1/deferred/avatarAlphaShadowF.glsl,
+//   newview/app_settings/shaders/class1/deferred/emissiveF.glsl,
+//   newview/app_settings/shaders/class1/deferred/fullbrightF.glsl,
+//   newview/app_settings/shaders/class1/interface/highlightF.glsl,
+//   newview/lldrawpool.cpp, newview/lldrawpoolalpha.cpp,
+//   newview/lldrawpoolalpha.h, newview/lldrawpoolavatar.cpp,
+//   newview/lldrawpoolavatar.h, newview/llface.cpp, newview/llface.h,
+//   newview/llfetchedgltfmaterial.cpp, newview/llfetchedgltfmaterial.h,
+//   llrender/llglstates.h, newview/llheroprobemanager.cpp,
+//   newview/llheroprobemanager.h, llrender/llimagegl.cpp,
+//   llrender/llimagegl.h, llprimitive/llmaterial.cpp,
+//   llprimitive/llmaterial.h, newview/llskinningutil.cpp,
+//   newview/llskinningutil.h, newview/lltoolfocus.cpp, newview/lltoolfocus.h,
+//   newview/lltoolpie.cpp, newview/lltoolpie.h, newview/llviewerdisplay.cpp,
+//   newview/llviewerdisplay.h, newview/llviewerparceloverlay.cpp,
+//   newview/llviewerparceloverlay.h, newview/llviewertextureanim.cpp,
+//   newview/llviewertextureanim.h, newview/llviewerwindow.cpp,
+//   newview/llviewerwindow.h, newview/llvoavatar.cpp, newview/llvoavatar.h,
+//   llmath/llvolume.cpp, llmath/llvolume.h, newview/llvopartgroup.cpp,
+//   newview/llvopartgroup.h, newview/llvovolume.cpp, newview/llvovolume.h,
+//   newview/app_settings/shaders/class3/deferred/materialF.glsl,
+//   newview/app_settings/shaders/class1/deferred/materialV.glsl,
+//   newview/app_settings/shaders/class3/deferred/multiPointLightF.glsl,
+//   newview/app_settings/shaders/class2/deferred/pbralphaF.glsl,
+//   newview/app_settings/shaders/class1/deferred/pbrglowF.glsl,
+//   newview/app_settings/shaders/class1/deferred/pbropaqueF.glsl,
+//   newview/app_settings/shaders/class1/deferred/pbropaqueV.glsl,
+//   newview/app_settings/shaders/class1/deferred/pbrShadowAlphaBlendF.glsl,
+//   newview/pipeline.cpp,
+//   newview/app_settings/shaders/class3/deferred/reflectionProbeF.glsl,
+//   newview/app_settings/shaders/class1/deferred/shadowAlphaMaskF.glsl,
+//   newview/app_settings/shaders/class1/deferred/shadowUtil.glsl,
+//   newview/app_settings/shaders/class3/deferred/softenLightF.glsl,
+//   newview/app_settings/shaders/class3/deferred/spotLightF.glsl,
+//   newview/app_settings/shaders/class1/deferred/textureUtilV.glsl
+//     Copyright (C) 2005-2023, Linden Research, Inc.
+//     originally LGPL 2.1 only
+// Firestorm's changes to these sources: Copyright (C) The Phoenix Firestorm
+// Project, Inc. Translated to Rust and modified by the Block Viewer
+// contributors from October 2026 on (dates in the Git history). LGPL 2.1 code
+// is distributed here under GPL-3.0-or-later.
+// See NOTICE.md.
+
 // Object (prim / mesh / avatar) shading. Concatenated after common.wgsl.
 
 // Alpha-masked faces use alpha-to-coverage with MSAA, an alpha test otherwise.
@@ -267,7 +317,10 @@ fn prev_placed_model(rec: DrawRecord, in: VsIn, eye: vec3<f32>) -> mat4x4<f32> {
 // their motion is left out.
 fn motion_clips(rec: DrawRecord, in: VsIn, ep: vec4<f32>) -> mat2x4<f32> {
     let prev = prev_placed_model(rec, in, frame.eye.xyz) * vec4<f32>(vertex_position(rec, in), 1.0);
-    return mat2x4<f32>(frame.motion_vp * ep, frame.motion_prev_vp * prev);
+    // both on this frame's curved planet: its centre moves with the camera,
+    // which changes the drop by d·Δ/R (a camera moving a metre a frame: a
+    // fifth of a millimetre at 1 km on the Earth), no motion to show
+    return mat2x4<f32>(frame.motion_vp * curve_eye(ep), frame.motion_prev_vp * curve_eye(prev));
 }
 
 // World matrix of a vertex.
@@ -290,8 +343,11 @@ fn eye_model(rec: DrawRecord, in: VsIn) -> mat4x4<f32> {
 // worn layer lying exactly on the body wins on every face whatever the order
 // of the draw records. Rank 0 leaves the depth untouched. Every pass that
 // tests depth against another goes through it (prepasses and scene pass).
+// The planet's curvature bends it here (curve_eye), and only here: the
+// prepasses and the scene pass keep the same operations, and `ep` stays
+// the flat position the rest of the vertex uses.
 fn eye_clip(rec: DrawRecord, ep: vec4<f32>) -> vec4<f32> {
-    let clip = frame.eye_view_proj * ep;
+    let clip = frame.eye_view_proj * curve_eye(ep);
     let rank = (rec.flags.w >> LAYER_RANK_SHIFT) & LAYER_RANK_MAX;
     // reverse Z: a greater depth is nearer
     return vec4<f32>(clip.xy, clip.z * (1.0 + f32(rank) * LAYER_DEPTH_STEP), clip.w);
@@ -559,7 +615,7 @@ fn vs_land_overlay(in: VsIn) -> VsOut {
         out.world_pos.z = max(out.world_pos.z, rec.params.y);
     }
     out.world_pos.z += 0.025;
-    out.clip = frame.eye_view_proj * vec4<f32>(out.world_pos - frame.eye.xyz, 1.0);
+    out.clip = frame.eye_view_proj * curve_eye(vec4<f32>(out.world_pos - frame.eye.xyz, 1.0));
     return out;
 }
 
@@ -871,6 +927,21 @@ fn fs_depth_contact_normal(in: DepthMaskOut, @builtin(front_facing) front: bool)
     if (!front && (records[in.record].flags.x & FLAG_DOUBLE_SIDED) == 0u) { discard; }
     _ = depth_contact(in.record, in.uv, in.world_pos);
     return depth_normal(in.normal, front, in.motion_cur, in.motion_prev, normal_composition(records[in.record]));
+}
+
+// What a blended face opaque to the eye adds to the encoded normal's y in
+// Ray Reconstruction's copy of the motion (dlss_guides.wgsl holds the same
+// value): the encoded normal itself lies within 0 and 1.
+const NORMAL_RR_FACE: f32 = 2.0;
+
+// fs_depth_contact_normal with the normal marked (renderer.rs `RrInputs`,
+// `rr_blend`): the guides take this face's normal there.
+@fragment
+fn fs_depth_rr_face(in: DepthMaskOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
+    if (!front && (records[in.record].flags.x & FLAG_DOUBLE_SIDED) == 0u) { discard; }
+    _ = depth_contact(in.record, in.uv, in.world_pos);
+    let n = depth_normal(in.normal, front, in.motion_cur, in.motion_prev, normal_composition(records[in.record]));
+    return n + vec4<f32>(0.0, NORMAL_RR_FACE, 0.0, 0.0);
 }
 
 // Within how far of the solid surface behind it a fading blended texel
@@ -1222,7 +1293,9 @@ fn legacy_light(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>,
         return mix(col, base, unlit);
     }
     let r = reflect(-v, n);
-    let sky = sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))) * sky_scale * (0.35 + 0.65 * shadow);
+    // (and the traced probes' sight of the sky where no reflection probe
+    // gives the place's reflection, common.wgsl `screen_sky`)
+    let sky = sky_color(vec3<f32>(r.x, r.y, max(r.z, -0.2))) * sky_scale * (0.35 + 0.65 * shadow) * screen_sky(frag);
     // sampleReflectionProbesLegacy: glossy environment at the glossiness mip,
     // legacy environment at the sharpest one
     var gloss_sky = sky;
@@ -1230,7 +1303,7 @@ fn legacy_light(col_in: vec3<f32>, base: vec3<f32>, unlit: f32, spec: vec4<f32>,
     if (probes_on()) {
         // (both in one walk of the probes)
         let both = sample_probes_pair(
-            world_pos,
+            probe_point(world_pos, n),
             frag,
             ProbeLookup(r, (1.0 - spec.a) * probe_max_lod(), false),
             ProbeLookup(r, 0.0, false),
@@ -1324,8 +1397,9 @@ fn legacy_local_spec(spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>, worl
     var lights = light_walk(world_pos, frag);
     var spots = projector_walk(lights);
     if (spec.a > 0.0) {
+        let share = local_share(frag);
         for (var i = next_light(&lights); i >= 0; i = next_light(&lights)) {
-            let lt = frame.lights[i];
+            let lt = shared_light(i, share);
             let to_l = lt.pos_radius.xyz - world_pos;
             let dist = length(to_l);
             let radius = lt.pos_radius.w;
@@ -1339,7 +1413,7 @@ fn legacy_local_spec(spec: vec4<f32>, env: f32, n: vec3<f32>, v: vec3<f32>, worl
         }
     }
     for (var i = next_light(&spots); i >= 0; i = next_light(&spots)) {
-        let at = projector_at(i, world_pos, n);
+        let at = projector_at(i, world_pos, n, frag);
         if (at.atten <= 0.0) {
             continue;
         }
@@ -1675,6 +1749,9 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         }
         screen_share = select(0.0, max(share, on), in_depth);
         contact_share = max(select(0.0, share, frame.contact.y > 0.5), select(0.0, on, contact));
+        // the depth holds the texel from SCREEN_BLEND_ALPHA: under it, the
+        // traced surface is what the layer lies on
+        contact_glass = in_depth && share > 0.0;
     }
     // Share this calculation across both lighting branches: duplicating its
     // wave/shadow code crashes Apple's Metal pipeline compiler.
@@ -1683,6 +1760,9 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         caustic_light = m.color.rgb * (1.0-m.unlit) * water_caustics(in.world_pos,m.n);
     }
     var col: vec3<f32>;
+    // the share of `col` from the local lights and the emissive, which the
+    // depth under the water does not dim (water_scene_lit)
+    var own = m.emissive;
     let classic = is_classic_sky();
     var hazed = false;
     if ((rec.flags.x & FLAG_FULLBRIGHT) != 0u) {
@@ -1696,16 +1776,19 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         let a = ll_atmos(in.world_pos - frame.camera_pos.xyz);
         // softenLightF: (sun + sky + specular + environment + emissive) x
         // final_scale, then the local lights pass, then hazeF
+        var local: vec3<f32>;
         if ((rec.flags.x & FLAG_PBR) != 0u) {
             col = ll_classic_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, a);
-            col = (col + m.emissive) * ll_final_scale()
-                + ll_classic_pbr_local(m.color.rgb, m.metallic, m.roughness, m.n, v, in.world_pos, in.clip.xy);
+            local = ll_classic_pbr_local(m.color.rgb, m.metallic, m.roughness, m.n, v, in.world_pos, in.clip.xy);
         } else {
             col = ll_classic_sun_ambient(m.color.rgb, m.n, sh, in.clip.xy, a);
-            col = legacy_light(col, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, sh, ll_sun_linear(a), 1.0);
-            col = (col + m.emissive) * ll_final_scale() + ll_local_diffuse(m.color.rgb, m.n, in.world_pos, in.clip.xy)
+            col = legacy_light(col, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, shadow_lift(sh), ll_sun_linear(a), 1.0);
+            local = ll_local_diffuse(m.color.rgb, m.n, in.world_pos, in.clip.xy)
                 + legacy_local_spec(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy) * ll_local_scale();
         }
+        col = (col + m.emissive) * ll_final_scale() + local;
+        // (ll_haze scales what it is given by a.atten, then adds its glow)
+        own = (local + m.emissive * ll_final_scale()) * a.atten;
         col = ll_haze(col + caustic_light, a);
         hazed = true;
     } else {
@@ -1715,24 +1798,34 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
         // face without a PBR material lit as a legacy one
         let legacy = (rec.flags.x & FLAG_PBR) == 0u;
         col = shade_pbr(m.color.rgb, m.metallic, m.roughness, m.ao, m.n, v, in.world_pos, sh, in.clip.xy, legacy) + m.emissive;
+        own += shade_pbr_local;
         if (m.legacy_spec.a > 0.0 || m.legacy_env > 0.0 || m.unlit > 0.0) {
+            // legacy_light mixes the local lights' share toward the
+            // emissive mask and the environment as the rest
             // its highlights in the sunlight (sunlit_linear) and its
-            // environment at the probes' radiance
+            // environment at the probes' radiance (legacy_light first: both
+            // add to legacy_glare, whose sum depends on the order)
             col = legacy_light(col - m.emissive, m.color.rgb, m.unlit, m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy, sh,
-                               frame.sun_color.rgb / 3.0, 1.0)
-                + legacy_local_spec(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy) + m.emissive;
+                               frame.sun_color.rgb * sun_glass / 3.0, 1.0);
+            let local_spec = legacy_local_spec(m.legacy_spec, m.legacy_env, m.n, v, in.world_pos, in.clip.xy);
+            col += local_spec + m.emissive;
+            own = m.emissive + shade_pbr_local * (1.0 - clamp(m.unlit, 0.0, 1.0)) * (1.0 - clamp(m.legacy_env, 0.0, 1.0)) + local_spec;
         }
         col += caustic_light;
     }
     if ((rec.flags.x & FLAG_HIGHLIGHT) != 0u) {
         col = mix(col, vec3<f32>(0.55, 0.36, 0.96), 0.35);
+        own *= 0.65;
     }
     if(water_fx_on(256u) && in.world_pos.z<frame.params.y && (rec.flags.x & FLAG_FULLBRIGHT) == 0u) {
-        col = max(col-m.emissive,vec3<f32>(0.0))*water_scene_light(in.world_pos)+m.emissive;
+        col = water_scene_lit(col, own, in.world_pos);
     }
     col = rez_apply(rec, in, m.n, col);
     if (!hazed || water_fogs_source(in.world_pos)) {
         col = apply_fog(col, in.world_pos);
+    } else {
+        // a classic sky's haze is ll_haze's: the weather's fog over it
+        col = weather_fog(col, in.world_pos);
     }
     var s: Shaded;
     col = debug_view(col, in.world_pos, shadow_normal(m), in.view_depth, in.clip.xy);
@@ -1767,6 +1860,7 @@ fn shade_material(in: VsOut, m: Material) -> Shaded {
     }
     s.roughness = mix(s.roughness, 1.0, white);
     s.metallic *= 1.0 - white;
+    g_albedo = mix(m.color.rgb, vec3<f32>(1.0), white);
     return s;
 }
 
@@ -1799,8 +1893,10 @@ fn mask_color(rec: DrawRecord, c: vec4<f32>) -> vec4<f32> {
         }
         return vec4<f32>(c.rgb, 1.0);
     }
-    // sharpen alpha around the cutoff for alpha-to-coverage
-    let a = clamp((c.a - cutoff) / max(fwidth(c.a), 1e-4) + 0.5, 0.0, 1.0);
+    // The Legacy Viewer's alphaMask compares at half an 8-bit step below
+    // the cutoff. A flat texel equal to the cutoff covers every sample.
+    let edge = cutoff - 1.0 / 512.0;
+    let a = clamp((c.a - edge) / max(fwidth(c.a), 1e-4) + 0.5, 0.0, 1.0);
     return vec4<f32>(c.rgb, a);
 }
 
@@ -1824,7 +1920,13 @@ fn fs_mask(in: VsOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f
 struct GOut {
     @location(0) color: vec4<f32>,
     @location(1) gbuf: vec4<f32>,
+    // the base colour, for DLSS Ray Reconstruction's albedo guides: its
+    // target is there only when that asks for it (BLOCK_DLSS_RR)
+    @location(2) albedo: vec4<f32>,
 };
+
+// The base colour the shading took, kept for GOut.albedo.
+var<private> g_albedo: vec3<f32> = vec3<f32>(0.0);
 
 // Variants writing normal / roughness / metallic for screen-space reflections.
 @fragment
@@ -1833,6 +1935,7 @@ fn fs_opaque_g(in: VsOut, @builtin(front_facing) front: bool) -> GOut {
     var o: GOut;
     o.color = vec4<f32>(s.color.rgb, 1.0);
     o.gbuf = gbuffer(s);
+    o.albedo = vec4<f32>(g_albedo, 1.0);
     return o;
 }
 
@@ -1846,6 +1949,7 @@ fn fs_mask_g(in: VsOut, @builtin(front_facing) front: bool) -> GOut {
     var o: GOut;
     o.color = vec4<f32>(s.color.rgb, alpha);
     o.gbuf = gbuffer(s);
+    o.albedo = vec4<f32>(g_albedo, 1.0);
     return o;
 }
 
@@ -3377,6 +3481,24 @@ fn fs_part_mask(in: PoserPartOut, @builtin(front_facing) front: bool) -> @locati
     return vec4<f32>(smoothstep(0.15, 0.85, in.part), 1.0, 0.0, 1.0);
 }
 
+// LiveMesh's Fit lab (fit_clip.rs), on vs_part_mask's posed vertices: the
+// garment's outer surface (the front faces of a single-sided material, both
+// sides of a double-sided one) as a depth of its own, and the
+// body's visible pixels as a mask.
+@fragment
+fn fs_fit_garment(in: PoserPartOut, @builtin(front_facing) front: bool) {
+    portal_clip(records[in.record], in.world_pos);
+    // (a double-sided garment keeps both sides: its normals may face in)
+    if (!poser_part_texel_shown(records[in.record], in.uv, front)) { discard; }
+}
+
+@fragment
+fn fs_fit_body(in: PoserPartOut, @builtin(front_facing) front: bool) -> @location(0) vec4<f32> {
+    portal_clip(records[in.record], in.world_pos);
+    if (!poser_part_texel_shown(records[in.record], in.uv, front)) { discard; }
+    return vec4<f32>(1.0, 0.0, 0.0, 1.0);
+}
+
 // The pick interpolates each part's summed skinning weights, as the mask
 // interpolates its share. A flat joint ID makes the first vertex decide
 // for the entire triangle and changes when a mesh reorders its indices.
@@ -3485,12 +3607,20 @@ fn vs_pick(in: VsIn) -> PickOut {
     return out;
 }
 
+// Only fragments covering the 2 x 2 pick target need this test.
+fn pick_clip(rec: DrawRecord, world_pos: vec3<f32>) {
+    if (frame.soft.w != 0.0 && (rec.flags.w & FLAG_IGNORE_OBJECT_PICK) != 0u) {
+        discard;
+    }
+    portal_clip(rec, world_pos);
+}
+
 // The transparency overlay shows full triangles, independent of alpha.
 // LLViewerWindow::pickAsync / pickImmediate include them while debug alpha
 // is shown, so camera focus must stop at that displayed surface too.
 @fragment
 fn fs_pick_overlay(in: PickOut) -> @location(0) vec4<u32> {
-    portal_clip(records[in.record], in.world_pos);
+    pick_clip(records[in.record], in.world_pos);
     return vec4<u32>(in.record + 1u, bitcast<u32>(in.clip.z), bitcast<u32>(in.st.x), bitcast<u32>(in.st.y));
 }
 
@@ -3503,7 +3633,7 @@ fn fs_pick_mask(in: PickOut) -> @location(0) vec4<u32> {
     if ((rec.flags.w & FLAG_OBJECT_MASK_PICK) == 0u) {
         discard;
     }
-    portal_clip(rec, in.world_pos);
+    pick_clip(rec, in.world_pos);
     return vec4<u32>(in.record + 1u, bitcast<u32>(in.clip.z), bitcast<u32>(in.st.x), bitcast<u32>(in.st.y));
 }
 
@@ -3515,7 +3645,7 @@ const PICK_ALPHA_CUTOFF: f32 = 32.0 / 255.0;
 @fragment
 fn fs_pick(in: PickOut) -> @location(0) vec4<u32> {
     let rec = records[in.record];
-    portal_clip(rec, in.world_pos);
+    pick_clip(rec, in.world_pos);
     let world_left = WORLD_LEFT_PICK && (rec.flags.w & FLAG_WORLD_BLEND_PICK) != 0u;
     if (world_left && sample_tex(rec.tex.x, in.uv).a <= PICK_ALPHA_CUTOFF) {
         discard;
@@ -3538,11 +3668,13 @@ fn fs_pick(in: PickOut) -> @location(0) vec4<u32> {
 @fragment
 fn fs_pick_visible(in: PickOut) -> @location(0) vec4<u32> {
     let rec = records[in.record];
-    portal_clip(rec, in.world_pos);
-    // An emissive mask uses texture alpha for lighting, not opacity
-    // (eval_material): its visible surface must remain a camera target.
+    pick_clip(rec, in.world_pos);
+    // A legacy material in emissive mask mode stays a camera target on its
+    // clear texels, whatever the face's alpha: LLVOVolume::
+    // lineSegmentIntersect ignores texture alpha there, even on a
+    // transparent face that is drawn blended (types.rs PICK_IGNORES_ALPHA).
     let terrain_pbr = (rec.flags.x & (FLAG_TERRAIN | FLAG_PBR)) == (FLAG_TERRAIN | FLAG_PBR);
-    let hidden_texel = (rec.flags.x & FLAG_EMISSIVE_MASK) == 0u && sample_tex(select(rec.tex.x, 0u, terrain_pbr), in.uv).a <= PICK_ALPHA_CUTOFF;
+    let hidden_texel = (rec.flags.w & FLAG_PICK_IGNORES_ALPHA) == 0u && sample_tex(select(rec.tex.x, 0u, terrain_pbr), in.uv).a <= PICK_ALPHA_CUTOFF;
     // An opaque glTF material ignores its base color alpha (FaceDraw::
     // fully_transparent): drawn, it stays a target.
     let gltf_opaque = (rec.flags.x & FLAG_PBR) != 0u && (rec.flags.x & (FLAG_ALPHA_MASK | FLAG_ALPHA_BLEND)) == 0u;
@@ -3633,6 +3765,39 @@ fn fs_shadow(in: ShadowOut, @builtin(front_facing) front: bool) {
     }
 }
 
+// ------------------------------------------------------ the fog's walls
+// Block Weather's fog flows (fog.rs `Flow`): the solid cells of a grid
+// around the camera, drawn with `vs_shadow` from above and from two sides
+// (each face is seen edge on from one of them at most): every texel of a
+// face marks its cell with this drawing's stamp (times two, plus 1 for an
+// opaque face: what stops the local lights' light in the fog too), so that
+// no clear is needed between two of them. A texel transparent enough to let
+// the light through lets the fog through; glass does not, but lets the
+// light through.
+struct FogVoxelGrid {
+    origin: vec4<f32>,  // xyz the grid's corner (m), w a cell's side (m)
+    dims: vec4<u32>,    // cells x, y, z; w this drawing's stamp
+};
+
+@group(3) @binding(2) var fog_voxels: texture_storage_3d<r32uint, write>;
+@group(3) @binding(3) var<uniform> fog_voxel_grid: FogVoxelGrid;
+
+@fragment
+fn fs_fog_voxel(in: ShadowOut) -> @location(0) vec4<f32> {
+    let rec = records[in.record];
+    portal_clip(rec, in.world_pos);
+    let alpha = sample_tex_unbiased(rec.tex.x, in.uv).a * rec.base_color.a;
+    if ((rec.flags.x & FLAG_ALPHA_BLEND) != 0u && alpha < 0.02) { discard; }
+    if ((rec.flags.x & FLAG_ALPHA_MASK) != 0u && alpha < rec.params.w) { discard; }
+    let c = (in.world_pos - fog_voxel_grid.origin.xyz) / fog_voxel_grid.origin.w;
+    let dims = vec3<f32>(fog_voxel_grid.dims.xyz);
+    if (any(c < vec3<f32>(0.0)) || any(c >= dims)) { discard; }
+    let opaque = (rec.flags.x & FLAG_ALPHA_BLEND) == 0u || alpha >= 0.9;
+    textureStore(fog_voxels, vec3<i32>(floor(c)), vec4<u32>(fog_voxel_grid.dims.w * 2u + select(0u, 1u, opaque), 0u, 0u, 0u));
+    // (the target is a stand-in, discarded with the pass)
+    return vec4<f32>(0.0);
+}
+
 // --------------------------------------------------------------- particles
 
 const PART_EMISSIVE: u32 = 1u;
@@ -3640,6 +3805,7 @@ const PART_ADDITIVE: u32 = 2u;
 const PART_AXIS: u32 = 4u;
 const PART_FOLLOW_VELOCITY: u32 = 8u;
 const PART_LINE: u32 = 16u;
+const PART_RIBBON: u32 = 32u;
 
 struct PartIn {
     @location(0) pos: vec3<f32>,
@@ -3649,6 +3815,11 @@ struct PartIn {
     @location(4) color: vec4<f32>,
     @location(5) axis: vec3<f32>,
     @location(6) glow: f32,
+    // PART_RIBBON: the parent's end of the segment
+    @location(7) prev_pos: vec3<f32>,
+    @location(8) prev_glow: f32,
+    @location(9) prev_axis: vec3<f32>,
+    @location(10) prev_color: vec4<f32>,
     @builtin(vertex_index) vi: u32,
 };
 
@@ -3671,7 +3842,26 @@ fn vs_particle(in: PartIn) -> PartOut {
     var up = frame.cam_up.xyz;
     var offset: vec3<f32>;
     var uv = vec2<f32>(c.x * 0.5 + 0.5, 0.5 - c.y * 0.5);
-    if ((in.flags & PART_FOLLOW_VELOCITY) != 0u) {
+    var color = in.color;
+    var glow = in.glow;
+    if ((in.flags & PART_RIBBON) != 0u) {
+        // LLVOPartGroup::getGeometry: a ribbon's segment is flat in the
+        // world, from its particle (c.y = -1) to the parent (c.y = 1), each
+        // end as wide as its own axis says, with its own colour and glow. It
+        // does not turn to the camera: skid marks lie on the road, a blade's
+        // trail follows the blade. The corners are mirrored across the width
+        // so that the two triangles share the diagonal LL's do (the parent's
+        // - corner to the particle's + corner), which shows on a twisted
+        // segment. The texture runs along the segment as in LL: u from the
+        // parent's end to the particle's, v across the width (#1924).
+        let parent = c.y > 0.0;
+        let side = -c.x;
+        offset = select(vec3<f32>(0.0), in.prev_pos - in.pos, parent)
+               + select(in.axis, in.prev_axis, parent) * side * 0.5;
+        uv = vec2<f32>(select(1.0, 0.0, parent), 0.5 - side * 0.5);
+        color = select(in.color, in.prev_color, parent);
+        glow = select(in.glow, in.prev_glow, parent);
+    } else if ((in.flags & PART_FOLLOW_VELOCITY) != 0u) {
         // LLVOPartGroup::getGeometry projects velocity into the billboard
         // plane, then rotates it without shortening the requested scale.
         // A world-space velocity axis can otherwise turn a long, thin
@@ -3691,27 +3881,24 @@ fn vs_particle(in: PartIn) -> PartOut {
         }
         offset = right * c.x * in.size.x * 0.5 + up * c.y * in.size.y * 0.5;
     } else if ((in.flags & PART_AXIS) != 0u && dot(in.axis, in.axis) > 1e-8) {
-        // Ribbon segments retain their world-space endpoints.
+        // A line's segment retains its world-space endpoints, and turns
+        // its width to the camera.
         let to_cam = normalize(frame.camera_pos.xyz - in.pos);
         up = in.axis * 0.5;
         let side = cross(to_cam, normalize(in.axis));
         right = select(frame.cam_right.xyz, normalize(side), dot(side, side) > 1e-6);
         offset = right * c.x * in.size.x * 0.5 + up * c.y;
-        // LLVOPartGroup lays the texture along the segment: u from the
-        // parent end (c.y = 1) to this particle, v across the width. With
-        // the billboard mapping a leash's lengthwise texture turned into a
-        // crossbar on every link, a dashed line (#1924).
         uv = vec2<f32>(0.5 - c.y * 0.5, 0.5 - c.x * 0.5);
     } else {
         offset = right * c.x * in.size.x * 0.5 + up * c.y * in.size.y * 0.5;
     }
     let wp = in.pos + offset;
     var out: PartOut;
-    out.clip = frame.view_proj * vec4<f32>(wp, 1.0);
+    out.clip = world_clip(wp);
     out.uv = uv;
-    out.color = vec4<f32>(srgb_to_linear(in.color.rgb), in.color.a);
+    out.color = vec4<f32>(srgb_to_linear(color.rgb), color.a);
     // glow brightens the particle (no bloom pass)
-    out.color = vec4<f32>(out.color.rgb * (1.0 + in.glow * 2.0), out.color.a);
+    out.color = vec4<f32>(out.color.rgb * (1.0 + glow * 2.0), out.color.a);
     out.texture = in.texture;
     out.flags = in.flags;
     out.world_pos = wp;
@@ -3740,18 +3927,25 @@ fn fs_particle(in: PartOut) -> @location(0) vec4<f32> {
                   + frame.sun_color.rgb * max(frame.sun_dir.z, 0.0) * 0.25;
         col *= light;
     }
-    // soft particles: fade where they cut into the scene
+    // soft particles: fade where they cut into the scene. Not a ribbon: it
+    // is laid in the world where its script wants it, on a road as skid
+    // marks or along a wall, and would fade out whole there.
     let d = scene_depth_at(screen_uv(in.clip.xy));
-    if (d > 0.0) {
+    if (d > 0.0 && (in.flags & PART_RIBBON) == 0u) {
         let sp = world_from_depth(screen_uv(in.clip.xy), d);
         let gap = distance(sp, frame.camera_pos.xyz) - distance(in.world_pos, frame.camera_pos.xyz);
         alpha *= clamp(gap / max(frame.cam_right.w, 0.01), 0.0, 1.0);
     }
-    col = apply_fog(col, in.world_pos);
+    let additive = (in.flags & PART_ADDITIVE) != 0u;
+    if (additive) {
+        col = apply_fog_additive(col, in.world_pos);
+    } else {
+        col = apply_fog(col, in.world_pos);
+    }
     if (alpha < 0.002) {
         discard;
     }
-    if ((in.flags & PART_ADDITIVE) != 0u) {
+    if (additive) {
         // premultiplied blend with zero alpha = additive
         return vec4<f32>(col * alpha, 0.0);
     }
@@ -3802,7 +3996,7 @@ fn vs_impostor(in: SpriteIn) -> SpriteOut {
     let tile = (in.tile & ~(IMPOSTOR_FULLBRIGHT | IMPOSTOR_PENDING)) % (per * per);
     let origin = vec2<f32>(f32(tile % per), f32(tile / per));
     var out: SpriteOut;
-    out.clip = frame.view_proj * vec4<f32>(p, 1.0);
+    out.clip = world_clip(p);
     out.uv = (origin + vec2<f32>(c.x * 0.5 + 0.5, 0.5 - c.y * 0.5)) / impostor_tiles_per_row;
     out.world_pos = p;
     out.normal = normalize(cross(in.right, in.up));
@@ -3840,8 +4034,11 @@ fn impostor_color(in: SpriteOut) -> vec4<f32> {
             col = ll_haze(col, ll_atmos(in.world_pos - frame.camera_pos.xyz));
         }
     }
+    // (the picture's own local lights cannot be told from its sunlight:
+    // the whole card takes the depth's dimming)
     col*=select(vec3<f32>(1.0),water_scene_light(in.world_pos),in.fullbright==0u);
     if(!is_classic_sky() || water_fogs_source(in.world_pos)){col=apply_fog(col,in.world_pos);}
+    else{col=weather_fog(col,in.world_pos);}
     return vec4<f32>(col, 1.0);
 }
 
@@ -3851,6 +4048,18 @@ fn fs_impostor_depth(in: SpriteOut) {
     if (impostor_sample(in).a < 0.5) {
         discard;
     }
+}
+
+// No motion and no normal of its own where the card is drawn (Ray
+// Reconstruction's copy of the motion): the pixel reads as one the prepass
+// left, which is moved by the camera through the card's depth
+// (dlss_motion.wgsl), not by the motion of what lies behind the card.
+@fragment
+fn fs_impostor_still(in: SpriteOut) -> @location(0) vec4<f32> {
+    if (impostor_sample(in).a < 0.5) {
+        discard;
+    }
+    return vec4<f32>(0.0);
 }
 
 @fragment
@@ -3864,6 +4073,8 @@ fn fs_impostor_g(in: SpriteOut) -> GOut {
     o.color = impostor_color(in);
     // matte, not metallic: no screen-space reflection on the card
     o.gbuf = vec4<f32>(oct_encode(in.normal), 1.0, 0.0);
+    // (the picture was taken lit: its colour stands for the albedo)
+    o.albedo = vec4<f32>(min(o.color.rgb, vec3<f32>(1.0)), 1.0);
     return o;
 }
 
