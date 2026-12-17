@@ -3,13 +3,13 @@
 //! the same Discord and website links: change them there too.
 
 /// Source code repository (GitHub page).
-pub const GITHUB: &str = "https://github.com/ape-squared/Block-Viewer";
+pub const GITHUB: &str = "https://github.com/squid-squared/Block-Viewer";
 /// Issue template chooser, opened in the browser by "Report a bug" (login
 /// screen, top bar, Help menu) and by the crash window.
-pub const NEW_ISSUE: &str = "https://github.com/ape-squared/Block-Viewer/issues/new/choose";
+pub const NEW_ISSUE: &str = "https://github.com/squid-squared/Block-Viewer/issues/new/choose";
 /// The project's wiki, generated from the guides of `docs/`
 /// (`scripts/build-wiki.ps1`): Help › Block Viewer wiki.
-pub const WIKI: &str = "https://github.com/ape-squared/Block-Viewer/wiki";
+pub const WIKI: &str = "https://github.com/squid-squared/Block-Viewer/wiki";
 /// Community Discord invite.
 pub const DISCORD: &str = "https://discord.gg/GrvBu5V985";
 /// Project website.
@@ -20,11 +20,11 @@ pub const PRIVACY_POLICY: &str = "https://blockviewer.org/privacy/";
 /// `<language>.md` per UI language (`news/` at the repository root). The
 /// viewer keeps what it read in its cache as a JSON array of
 /// `{"date", "title", "summary", "url"}`.
-pub const NEWS_FEED: &str = "https://raw.githubusercontent.com/ape-squared/Block-Viewer/main/news/";
+pub const NEWS_FEED: &str = "https://raw.githubusercontent.com/squid-squared/Block-Viewer/main/news/";
 /// Agent UUIDs / usernames known to run Block Viewer (`peers/block-peers.json`).
-pub const BLOCK_PEERS: &str = "https://raw.githubusercontent.com/ape-squared/Block-Viewer/main/peers/block-peers.json";
+pub const BLOCK_PEERS: &str = "https://raw.githubusercontent.com/squid-squared/Block-Viewer/main/peers/block-peers.json";
 /// Staff / manager / tester nameplate roster (`peers/block-staff.json`).
-pub const BLOCK_STAFF: &str = "https://raw.githubusercontent.com/ape-squared/Block-Viewer/main/peers/block-staff.json";
+pub const BLOCK_STAFF: &str = "https://raw.githubusercontent.com/squid-squared/Block-Viewer/main/peers/block-staff.json";
 /// Files of the source repository as GitHub serves them unrendered; a branch
 /// name and a path follow.
-pub const RAW_FILES: &str = "https://raw.githubusercontent.com/ape-squared/Block-Viewer/";
+pub const RAW_FILES: &str = "https://raw.githubusercontent.com/squid-squared/Block-Viewer/";

@@ -6,8 +6,8 @@ use crossbeam_channel::{Receiver, Sender};
 use serde_json::Value;
 use std::time::{Duration, Instant};
 
-pub const ISSUES: &str = "https://github.com/ape-squared/Block-Viewer/issues";
-const API: &str = "https://api.github.com/repos/ape-squared/Block-Viewer/issues";
+pub const ISSUES: &str = "https://github.com/squid-squared/Block-Viewer/issues";
+const API: &str = "https://api.github.com/repos/squid-squared/Block-Viewer/issues";
 pub const VERIFY: &str = "https://github.com/login/device";
 // Public identifier, supplied by the project's GitHub App registration.
 pub const CLIENT_ID: &str = "Iv23liT7PLWClMLztI1W";
