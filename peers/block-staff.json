@@ -6,12 +6,8 @@
     "ids": []
   },
   "managers": {
-    "usernames": [
-      "fr3sh3r"
-    ],
-    "ids": [
-      "4250c4e6-4819-4b0e-a20e-44a3509bc4c5"
-    ]
+    "usernames": [],
+    "ids": []
   },
   "testers": {
     "usernames": [
@@ -21,8 +17,11 @@
       "datgyal",
       "suckmyblick",
       "digitalbrat",
-      "forevermirr"
+      "forevermirr",
+      "fr3sh3r"
     ],
-    "ids": []
+    "ids": [
+      "4250c4e6-4819-4b0e-a20e-44a3509bc4c5"
+    ]
   }
 }

@@ -190,10 +190,12 @@ mod tests {
     fn builtin_staff_parse() {
         let roster = parse(BUILTIN).expect("builtin staff");
         assert!(roster.staff.names.contains("heard"));
-        assert!(roster.managers.names.contains("fr3sh3r"));
-        assert!(roster.managers.ids.contains(&uuid::uuid!("4250c4e6-4819-4b0e-a20e-44a3509bc4c5")));
+        assert!(!roster.managers.names.contains("fr3sh3r"));
+        assert!(!roster.managers.ids.contains(&uuid::uuid!("4250c4e6-4819-4b0e-a20e-44a3509bc4c5")));
         assert!(roster.testers.names.contains("r1sk1kutta"));
         assert!(roster.testers.names.contains("jr.alpha"));
+        assert!(roster.testers.names.contains("fr3sh3r"));
+        assert!(roster.testers.ids.contains(&uuid::uuid!("4250c4e6-4819-4b0e-a20e-44a3509bc4c5")));
     }
 
     #[test]

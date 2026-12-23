@@ -13,8 +13,8 @@ Edit them on GitHub — **no viewer rebuild** for new peers or nameplates.
 ```json
 {
   "staff": { "usernames": ["heard"], "ids": [] },
-  "managers": { "usernames": ["fr3sh3r"], "ids": ["…"] },
-  "testers": { "usernames": ["r1sk1kutta", "jr.alpha"], "ids": [] }
+  "managers": { "usernames": [], "ids": [] },
+  "testers": { "usernames": ["r1sk1kutta", "jr.alpha", "fr3sh3r"], "ids": ["…"] }
 }
 ```
 

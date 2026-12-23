@@ -55,8 +55,8 @@ function normalizeUsername(raw) {
 function validateUsername(raw) {
   const n = normalizeUsername(raw);
   if (!n || !USERNAME_RE.test(n)) return { error: "invalid username" };
-  if (n === "heard" || n === "fr3sh3r") {
-    return { error: "that name is staff/manager, not a tester signup" };
+  if (n === "heard") {
+    return { error: "that name is staff, not a tester signup" };
   }
   return { name: n };
 }

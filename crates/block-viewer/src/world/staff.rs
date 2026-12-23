@@ -23,13 +23,13 @@ pub fn set_second_life(on: bool) {
 const TEAM_IDS: &[Uuid] = &[];
 
 /// Block managers recognised by agent key (nameplate "Block Manager").
-const MANAGER_IDS: &[Uuid] = &[
+const MANAGER_IDS: &[Uuid] = &[];
+
+/// Block testers recognised by agent key (nameplate "Block Tester").
+const TESTER_IDS: &[Uuid] = &[
     // Fr3sh3r
     uuid::uuid!("4250c4e6-4819-4b0e-a20e-44a3509bc4c5"),
 ];
-
-/// Block testers recognised by agent key (nameplate "Block Tester").
-const TESTER_IDS: &[Uuid] = &[];
 
 /// Whose staff a resident is.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -81,10 +81,10 @@ pub fn normalize_username(raw: &str) -> String {
 const DEV_USERNAMES: &[&str] = &["heard"];
 
 /// Block managers recognised by username.
-const MANAGER_USERNAMES: &[&str] = &["fr3sh3r"];
+const MANAGER_USERNAMES: &[&str] = &[];
 
 /// Block testers recognised by username (seed; also in `peers/block-staff.json`).
-const TESTER_USERNAMES: &[&str] = &["r1sk1kutta", "jr.alpha"];
+const TESTER_USERNAMES: &[&str] = &["r1sk1kutta", "jr.alpha", "fr3sh3r"];
 
 /// Whether `raw` is a known Block developer username.
 pub fn is_block_dev_name(raw: &str) -> bool {
@@ -181,13 +181,15 @@ mod tests {
     }
 
     #[test]
-    fn fr3sh3r_is_block_manager() {
+    fn fr3sh3r_is_block_tester() {
         let id = uuid::uuid!("4250c4e6-4819-4b0e-a20e-44a3509bc4c5");
-        assert!(is_manager(&id));
-        assert_eq!(mark_named(&id, "Someone Else"), Some(Mark::Manager));
+        assert!(is_tester(&id));
+        assert!(!is_manager(&id));
+        assert_eq!(mark_named(&id, "Someone Else"), Some(Mark::Tester));
         for name in ["fr3sh3r", "Fr3sh3r", "fr3sh3r.resident", "Fr3sh3r Resident"] {
-            assert!(is_block_manager_name(name), "{name}");
-            assert_eq!(mark_named(&Uuid::from_u128(9), name), Some(Mark::Manager));
+            assert!(is_block_tester_name(name), "{name}");
+            assert!(!is_block_manager_name(name), "{name}");
+            assert_eq!(mark_named(&Uuid::from_u128(9), name), Some(Mark::Tester));
         }
     }
 
