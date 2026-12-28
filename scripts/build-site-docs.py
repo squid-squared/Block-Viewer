@@ -96,7 +96,7 @@ def rewrite_md_links(source: str, text: str) -> str:
 def chrome(title: str, active: str, body: str, *, hub: bool = False) -> str:
     # Hub lives at website/docs/; guides live one folder deeper.
     root = ".." if hub else "../.."
-    css = f"{root}/site.css?v=14"
+    css = f"{root}/site.css?v=21"
     js = f"{root}/app.js?v=11"
     mark = f"{root}/assets/mark.svg"
     home = f"{root}/"
@@ -135,7 +135,7 @@ def chrome(title: str, active: str, body: str, *, hub: bool = False) -> str:
   <meta name="twitter:image" content="{og_image}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{css}">
 </head>
 <body>

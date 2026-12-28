@@ -69,8 +69,8 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css?v=21">
 </head>
 <body class="page-home">
   <a class="skip" href="#top">Skip to content</a>
@@ -98,22 +98,10 @@
   </header>
 
   <main id="top">
-    <section class="hero hero-viewer" aria-label="Block Viewer">
-      <div class="hero-media" aria-hidden="true">
-        <img
-          class="hero-media-shot"
-          src="assets/shots/landscape-05.webp"
-          width="2400"
-          height="642"
-          alt=""
-          decoding="async"
-          fetchpriority="high">
-        <div class="hero-media-scrim"></div>
-        <div class="hero-media-grain"></div>
-      </div>
-      <div class="hero-stage">
-        <p class="brand-line">BLOCK VIEWER</p>
-        <h1 class="hero-title">Build your look,<br>block by block.</h1>
+    <section class="hero hero-home" aria-label="Block Viewer">
+      <p class="hero-kicker">Early 0.x · open source · GPLv3</p>
+      <h1 class="hero-title">Build your look,<br>block by block<span class="stop">.</span></h1>
+      <div class="hero-row">
         <p class="lede">
           A Windows Second Life® client with a Vulkan renderer.
           Open source under GPLv3 — early 0.x for friends and testers.
@@ -126,6 +114,22 @@
           <a class="btn btn-ghost" href="#features">What’s inside</a>
         </div>
       </div>
+      <figure class="hero-frame">
+        <div class="hero-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Block Viewer</span></div>
+        <img
+          src="assets/shots/landscape-05.webp"
+          width="2400"
+          height="642"
+          alt=""
+          decoding="async"
+          fetchpriority="high">
+        <ul class="hero-facts">
+          <li><span>Renderer</span><strong>Vulkan</strong></li>
+          <li><span>Platform</span><strong>Windows 10 / 11</strong></li>
+          <li><span>Licence</span><strong>GPLv3</strong></li>
+          <li><span>Interface</span><strong>Six languages</strong></li>
+        </ul>
+      </figure>
     </section>
 
     <section id="features" class="section">
