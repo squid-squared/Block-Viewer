@@ -7,6 +7,7 @@
   <meta name="description" content="Installing on Linux — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/linux/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/linux/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Installing on Linux — Block Viewer">
   <meta name="twitter:description" content="Installing on Linux — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -72,11 +72,9 @@
       <article class="prose docs-article">
         <p class="eyebrow">For testers</p>
         <h1>Installing on Linux</h1>
-        <p>Block’s published releases today are <strong>Windows</strong>. When a Linux archive is
-attached to a <a href="https://github.com/ape-squared/Block-Viewer/releases">release</a>,
-it is a portable tarball: extract and run, nothing to install as root. You
-can also <a href="#building-from-source">build from source</a>. The notes below match the
-upstream Linux packaging; tell us what breaks on your distro.</p>
+        <p>Every release of Block Viewer comes with a Linux build: an archive to
+extract and run, with nothing to install as root. It is tested on Arch Linux
+and CachyOS; other recent distributions work the same way.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>A 64-bit PC (x86-64) and a graphics card with a <strong>Vulkan</strong> driver.</li>
@@ -156,10 +154,13 @@ would show, and the same row shows the progress. They go to
   root and has the setuid bit.</li>
 </ul>
 <h2 id="updates">Updates</h2>
-<p>The viewer tells you when a new version is out, but it cannot replace
-itself on Linux yet: its &ldquo;Open the release page&rdquo; button leads to the new
-archive. Extract it as in step 2, in place of the old folder or next to it.
-Your settings, cache and logs are kept: they are not in the viewer&rsquo;s folder.</p>
+<p>The viewer tells you when a new version is out and installs it in place, as
+on Windows: &ldquo;Install and restart Block&rdquo; downloads the release&rsquo;s archive,
+checks its published SHA-256, then replaces the viewer&rsquo;s folder while the
+old instance closes. The previous version is kept until the new one has
+drawn a frame; if it stops before that, the old one is restored and
+restarted. Your settings, cache and logs are kept: they are not in the
+viewer&rsquo;s folder.</p>
 <table>
 <thead>
 <tr>
@@ -182,6 +183,48 @@ Your settings, cache and logs are kept: they are not in the viewer&rsquo;s folde
 </tr>
 </tbody>
 </table>
+<p>The viewer must own its folder: it replaces it from the folder above, and
+only the package&rsquo;s own entries are moved, so your own files beside it stay
+where they are. A folder it cannot write to (a system-wide installation made
+by root) or a sandbox that mounts the package read-only (Flatpak, Snap,
+AppImage) is refused rather than forced: the update window says so as soon as
+it offers the new version, with no &ldquo;Update&rdquo; button, and links the release
+page, for the package manager or the bundle to update. The Automatic mode
+downloads nothing there. Block asks for no elevation, and an installation
+updated by such a tool keeps working: the viewer only offers the new version.</p>
+<p><strong>For packagers.</strong> A distribution package whose package manager installs
+Block&rsquo;s updates can say so: its launcher sets <code>BLOCK_PACKAGED=1</code>. Block
+then opens no update window for an ordinary release and checks no more while
+it runs, except once when the user changes the update channel; the sign-in screen still shows that a newer version exists. At
+launch it still checks for a release it needs to sign in (below the minimum
+supported version); the update window then says to update through the
+package manager, without a link to the release download. Once the release&rsquo;s
+grace period to sign in anyway is over, it offers only Quit until the
+package is updated. A <strong>Check for updates</strong> the user asks for still opens the
+window, with the same advice. The update channel stays in the Preferences:
+the launch check reads the minimum version from that channel&rsquo;s latest
+release. A link opened while Block is closed keeps the setting, when the
+user lets Block open them: the entry it registers passes <code>--packaged</code> to
+the viewer (on Windows, the link command too), an entry registered before
+the launcher set the variable gets it at the next launch, the rest of its
+line kept, and Restart in VR keeps it. A launch without the variable never
+removes it: turning the links off and on again in the Preferences does.</p>
+<p>These checks need the release&rsquo;s own version number: build with
+<code>--release</code> from the release&rsquo;s Git tag (<code>vX.Y.Z</code>), or, from a source archive
+without Git, set <code>BLOCK_VERSION_TAG=vX.Y.Z</code> at build time. A build that
+identifies itself otherwise (<code>0.0.0+0.gunknown</code>, or a number with commits
+after the tag) checks nothing.</p>
+<h2 id="saved-passwords">Saved passwords</h2>
+<p>&ldquo;Remember password&rdquo; and the 30-day two-factor choice keep what they save in
+your desktop&rsquo;s wallet, through the Secret Service: KWallet, GNOME Keyring,
+KeePassXC with its Secret Service integration on, or any other provider of
+<code>org.freedesktop.secrets</code>. If none answers the first time the viewer reaches
+the wallet, which can be at the login itself, nothing is saved, in a file or
+anywhere else, until the viewer restarts.</p>
+<p>For a password, the chat says so after the login and &ldquo;Remember password&rdquo;
+turns itself off: start a wallet, restart the viewer and turn it on again.
+The two-factor choice gives no such message: the viewer asks for the code
+again at the next login.</p>
 <h2 id="second-life-links">Second Life links</h2>
 <p>Preferences › Language and updates › &ldquo;Open SLURL and Hypergrid links in
 Block&rdquo; makes Block the handler of <code>secondlife://</code>, <code>hop://</code> and
@@ -201,7 +244,6 @@ another viewer. Keep the viewer&rsquo;s folder path plain, or open links through
 your desktop (GNOME, KDE and other GLib desktops read such paths).</p>
 <h2 id="not-on-linux-yet">Not on Linux yet</h2>
 <ul>
-<li>Automatic installation of updates (above).</li>
 <li>The crash window right after a crash: it opens at the next launch
   instead, and a native crash (a signal) leaves no trace in it.</li>
 <li>Preferences › Sound and voice › &ldquo;Mute when minimised&rdquo; on Wayland: the
@@ -220,6 +262,24 @@ cargo build --release -p block-viewer
 <p>On Debian and Ubuntu, the build packages are <code>build-essential cmake clang
 pkg-config libasound2-dev libudev-dev libxkbcommon-dev libwayland-dev</code>, with
 Rust from <a href="https://rustup.rs">rustup.rs</a>.</p>
+<p>To work on the code with an AI agent, also install the search tools the
+agents are told to use (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/AGENTS.md">AGENTS.md</a>, section 5, &ldquo;Tools&rdquo;):
+ripgrep (<code>rg</code>), <code>fd</code>, <code>jq</code> and <code>ast-grep</code>. They are optional; the Block
+tools&rsquo; Repair installs them (below), or by hand:</p>
+<pre><code class="language-bash">sudo pacman -S --needed ripgrep fd jq ast-grep
+</code></pre>
+<p>On Debian and Ubuntu: <code>sudo apt install ripgrep fd-find jq</code> (<code>fd</code> is named
+<code>fdfind</code> there), and <code>cargo install ast-grep --locked</code>; Repair installs
+all but ast-grep there.</p>
+<h3 id="development-environment">Development environment</h3>
+<p>The Block tools run on Linux with PowerShell 7 (<code>pwsh</code>, needed first): the
+same menus as <code>block-tools.cmd</code>, explained in
+<a href="../HUMANS.md#the-block-tools-block-toolscmd">the guide for humans</a>. Clone the
+repository into a folder for the project, then run <code>block-tools.sh</code>:</p>
+<pre><code class="language-bash">git clone https://github.com/Aurora-Viewer/Aurora-Viewer block-viewer
+./block-viewer/block-tools.sh
+</code></pre>
+<p>Repair installs what is missing with <code>pacman</code> or <code>apt</code>, through <code>sudo</code>.</p>
 <h2 id="reporting-a-problem">Reporting a problem</h2>
 <p>See <a href="../reporting-bugs/">Reporting bugs</a>, and say that you are on Linux, with
 your distribution and graphics card.</p>
@@ -238,7 +298,8 @@ viewing-only limitations, plus Windows and experimental macOS setup.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

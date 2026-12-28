@@ -7,6 +7,7 @@
   <meta name="description" content="Updates — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/updates/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/updates/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Updates — Block Viewer">
   <meta name="twitter:description" content="Updates — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a class="is-active" href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -86,6 +86,17 @@ releases. The manual check shows its result and bypasses the skipped tag.</p>
 a grey veil. A required offer shows only Quit and Update; neither Esc nor a
 click outside can close it. The login button stays disabled as long as this
 update is required.</p>
+<p><strong>Grace period</strong> (<a href="https://github.com/Aurora-Viewer/Aurora-Viewer/issues/3014">#3014</a>).
+Below a new minimum version, the viewer may still log in for the release&rsquo;s
+grace period: 12 hours unless the policy says otherwise (<code>grace_hours</code>).
+It counts from the first time this installation sees that minimum (saved in
+the settings, <code>update_grace</code>), so a relaunch or a later release with the
+same minimum does not start it again, and a clock set back does not stretch
+it. During it, the offer shows &ldquo;Sign in anyway (N h left)&rdquo; and Update, with
+no &ldquo;Skip this version&rdquo;; it comes back at each launch. Once it is over, the
+offer is the required one above. A session already in the world is never
+cut. The Legacy Viewer blocks at once, as a release with <code>grace_hours: 0</code>
+does.</p>
 <p>The modes take up the choices of the Legacy Viewer&rsquo;s <code>UpdaterServiceSetting</code>:
 required only, ask, download automatically. Block chooses &ldquo;Ask before
 downloading&rdquo; by default, to meet the request for an offer at launch;
@@ -130,16 +141,19 @@ main a few days before a stable version, to catch crashes before everyone.</p>
   no downgrade, since a beta may already have migrated the settings or the
   cache in a way the older stable does not read. Switching channel checks
   again at once.</li>
-<li><strong>Signing.</strong> Betas are not signed: code signing (SignPath, not set up
-  yet) asks for a manual approval of every release, which a build every
-  12 hours cannot wait for. Its step must skip the tags with a pre-release
-  part (<code>-</code>). Beta testers are told to expect an unknown-publisher warning.</li>
+<li><strong>Signing.</strong> Betas are not signed: code signing (&ldquo;Code signing&rdquo; below)
+  asks for a manual approval of every release, which a build every 12 hours
+  cannot wait for, so the Release workflow skips the tags with a
+  pre-release part (<code>-</code>). Beta testers are told to expect an
+  unknown-publisher warning.</li>
 </ul>
 <p><code>scripts/test-nightly.ps1</code> holds the fixture tests of the versions, the
 next tag, the pruning and the policy line; the Nightly workflow runs them on
 the pull requests that change these files. <code>./scripts/nightly-tag.ps1
 -DryRun</code> prints the tag the next nightly would create. A beta update is
-tried locally with <code>scripts/test-update.ps1 -Beta</code>.</p>
+tried locally with <code>scripts/test-update.ps1 -Beta</code> (<code>--beta</code> for
+<code>scripts/test-update-linux.py</code>), in an isolated installation
+(<a href="https://github.com/ape-squared/Block-Viewer/blob/main/docs/TESTING.md#interface">TESTING.md</a>).</p>
 <h2 id="package-and-release-policy">Package and release policy</h2>
 <p>The Release workflow publishes together:</p>
 <ul>
@@ -147,18 +161,22 @@ tried locally with <code>scripts/test-update.ps1 -Beta</code>.</p>
 <li>its <code>.zip.sha256</code> file, in the format <code>hash  zip-name</code>;</li>
 <li><code>block-update-policy.json</code>: <code>schema: 1</code>, <code>version: X.Y.Z</code>,
   <code>minimum_supported_version</code>, <code>cache_invalidation_before</code> and
-  <code>settings_reset_before</code>: <code>null</code> or a stable SemVer version ≤ X.Y.Z;</li>
+  <code>settings_reset_before</code>: <code>null</code> or a stable SemVer version ≤ X.Y.Z;
+  optionally <code>grace_hours</code>, 0 to 72 (absent: 12, above);</li>
 <li><code>Block-Viewer-vX.Y.Z-windows-x64-symbols.zip</code> and its <code>.zip.sha256</code>: the
   exe&rsquo;s crash symbols (<a href="../reporting-bugs/#crash-symbols">crash reports</a>),
   never downloaded by the viewer, which looks for the package&rsquo;s exact name;</li>
 <li>then <code>Block-Viewer-vX.Y.Z-linux-x64.tar.gz</code> and its <code>.tar.gz.sha256</code>,
-  built on Ubuntu 24.04 by a second job once the release exists: a failed
-  Linux build leaves the Windows release published.</li>
+  built on Ubuntu 24.04 by a second job and added once the release exists:
+  a failed Linux build leaves the Windows release published. The tarball&rsquo;s
+  single root folder, of that name, holds the viewer (<code>block-viewer</code>), its
+  desktop entry and icon, with the executable bit kept.</li>
 </ul>
-<p>On Linux the viewer checks the releases the same way, with the same policy
-(a required update still blocks the login), but does not install them: its
-&ldquo;Open the release page&rdquo; button leads to the archive, extracted by hand
-(<a href="../linux/#updates">Installing on Linux</a>).</p>
+<p>The viewer installs the package of its system, named after the release tag:
+the ZIP on Windows, the tar.gz on Linux. The format is read from the asset&rsquo;s
+name, and each one names its own root folder and executable. macOS installs
+its signed application by hand: the offer links the release page
+(<a href="../macos/#updates">Installing on macOS</a>).</p>
 <p><code>scripts/package.ps1</code> adds <code>block-install.json</code> (<code>schema: 1</code>, version read
 by <code>--version</code>). The exe, the assets and the licence are mandatory in the
 package. The default thresholds come from <code>update-policy.json</code> at the root.
@@ -172,7 +190,11 @@ version, Cache and Settings choices come before the confirmation. The
 minimum keeps the current one by default (the higher of <code>update-policy.json</code>
 and the last stable tag), can require the release&rsquo;s own version (every
 earlier installation must update) or take an earlier X.Y.Z typed by hand,
-never below the current minimum. A pre-release is never offered its own
+never below the current minimum. A new minimum then asks for its <strong>grace
+period</strong>: 12 hours (the usual choice, written as no <code>grace_hours</code>), 24, 72
+or 6 hours, or none (<code>grace_hours: 0</code>, login blocked at once, for a release
+that cannot wait). A release, or a beta, that keeps the minimum keeps its
+grace period without asking. A pre-release is never offered its own
 number: <code>0.9.2-beta.1</code> comes before <code>0.9.2</code>, so its users would be refused
 it, and an inherited minimum it does not reach is left out, as in the
 nightly. Keeping the cache and the
@@ -190,44 +212,136 @@ tag with this line (or copy the thresholds into the versioned file).
 The interface announces separately what happens to the cache and to the
 settings, both before the download and before &ldquo;Install and restart Block&rdquo;.</p>
 <p>Old releases without a hash or a manifest go through their page for a manual
-installation. Platforms other than Windows remain out of scope. The current
-ZIP is kept: Velopack was studied, but its chain of packages and installers
-is not that of the Block releases.</p>
+installation. macOS remains out of scope: its application bundle is signed
+and replaced as a whole. The current ZIP is kept: Velopack was studied, but
+its chain of packages and installers is not that of the Block releases.</p>
+<h2 id="code-signing">Code signing</h2>
+<p>The Windows exe can be signed by <a href="https://signpath.io">SignPath</a>, with the
+certificate of the <a href="https://signpath.org">SignPath Foundation</a>, free for
+open source projects. A signed exe is what antivirus software (Norton,
+Defender) and SmartScreen trust; an unsigned one may be blocked or
+quarantined. The publisher Windows shows is &ldquo;SignPath Foundation&rdquo;. The
+policy page is <a href="https://block-viewer.org/code-signing/">https://block-viewer.org/code-signing/</a> (website
+repository, <code>code-signing/</code>).</p>
+<p>Two workflows sign, both through the composite action
+<code>.github/actions/signpath-sign</code> (the SignPath project <code>Block-Viewer</code>, the
+artifact configuration <code>initial</code> of
+<a href="../.signpath/artifact-configuration.xml"><code>.signpath/artifact-configuration.xml</code></a>):</p>
+<ul>
+<li><strong>Sign test</strong> (<code>sign-test.yml</code>), run by hand from the Actions tab on any
+  branch: it builds the release exe, has it signed with the project&rsquo;s
+  <strong>test certificate</strong> (signing policy <code>test-signing</code>, no approval), checks
+  that the exe carries a signature and keeps it as the run&rsquo;s artifact
+  <code>block-viewer-test-signed</code> for three days. It publishes nothing. The
+  test certificate chains to no trusted root: Windows shows that signature
+  as not trusted, which is expected. It needs the variable and the secret
+  below, not <code>SIGNPATH_SIGN_RELEASES</code>.</li>
+<li><strong>Release</strong> (<code>release.yml</code>), for a stable tag once the repository has the
+  variable <code>SIGNPATH_SIGN_RELEASES</code> set to <code>true</code>; without it, releases ship
+  unsigned as before. After the build and the symbols:
+  1. the exe alone is uploaded as an artifact of the run;
+  2. <code>signpath/github-action-submit-signing-request</code> sends it to SignPath
+     under the signing policy <code>release-signing</code>, with the version (the tag
+     without its <code>v</code>) that the artifact configuration checks against the
+     exe, and waits up to an hour: <strong>an approver of the project accepts
+     each release by hand in SignPath</strong> (link in the step&rsquo;s log);
+  3. the signed exe replaces the built one: its signature must be one
+     Windows trusts, and <code>scripts/verify-version.ps1</code> runs again on it;
+  4. the package, its <code>.sha256</code> and the release are made from the signed
+     exe, and the release notes start with the code signing line and the
+     policy link (the SignPath Foundation&rsquo;s terms ask for it on the
+     download pages).</li>
+</ul>
+<p>A refused or expired request fails the run before anything is published:
+  tag again after fixing it. Betas (tags with a pre-release part, the
+  nightly&rsquo;s) are never signed, see &ldquo;Beta channel&rdquo; above.</p>
+<p>Signing only adds a certificate to the file: its code and debug id do not
+change, so the symbols zip, made before, still matches the published exe.
+The media plugins pack (separate <code>media-plugins-&lt;n&gt;</code> releases) is not
+signed: its binaries are built from, or are, upstream projects&rsquo; code, which
+SignPath leaves to their own maintainers.</p>
+<h3 id="setting-it-up">Setting it up</h3>
+<p>What only a maintainer can do, never an agent (accounts, tokens):</p>
+<ol>
+<li>In SignPath (the open source subscription is granted): the project
+   <code>Block-Viewer</code> linked to the trusted build system <strong>GitHub.com</strong>, the
+   artifact configuration <code>initial</code> replaced by the content of
+   <code>.signpath/artifact-configuration.xml</code> (a zip with the exe at its root:
+   GitHub hands its artifacts over as zips), and the CI user as a
+   submitter of <code>test-signing</code> and <code>release-signing</code>. Both policies
+   require the trusted build system; <code>release-signing</code> also uses the
+   approval process, with the approvers of the policy page.</li>
+<li>In GitHub, Settings › Secrets and variables › Actions:
+   - secret <code>SIGNPATH_API_TOKEN</code>: the CI user&rsquo;s API token (Regenerate token
+     in SignPath, pasted straight into GitHub);
+   - variable <code>SIGNPATH_ORGANIZATION_ID</code>: the organization id, shown in the
+     CI Integration tab of a signing policy.</li>
+<li>Run <strong>Sign test</strong>, download its artifact and check Properties › Digital
+   Signatures of the exe: a signature by the test certificate.</li>
+<li>Once the SignPath Foundation has reviewed the setup and imported the
+   production certificate (<code>release-signing</code> turns valid): the variable
+   <code>SIGNPATH_SIGN_RELEASES</code> = <code>true</code>. The next stable tag waits at &ldquo;Sign
+   (SignPath)&rdquo; for an approver; Properties › Digital Signatures of the
+   published exe then shows &ldquo;SignPath Foundation&rdquo;.</li>
+<li>Optionally, the SignPath GitHub App on the repository (origin checks:
+   branch, tag, build definition) and the origin verification of
+   <code>release-signing</code>.</li>
+</ol>
 <h2 id="replacement-and-rollback">Replacement and rollback</h2>
 <p>Download, hash and extraction run in the background. Extraction refuses
 path traversals, links, Windows duplicates, reserved files and archives
-exceeding the size limits. The staging is done next to the installation, on
-the same volume. The installation refuses repositories, build trees, folder
-links and folders containing files foreign to the package.</p>
+exceeding the size limits, in the ZIP as in the tar.gz; the tar.gz accepts
+only regular files and folders, never a link, a device node or a sparse
+file, and keeps the permission bits of the archive without setuid. The
+staging is done next to the installation, on the same volume. Only the
+package&rsquo;s own entries are replaced (the viewer, <code>assets</code>, the notices,
+<code>block-install.json</code>): whatever else the folder holds, a shortcut or the
+user&rsquo;s notes, stays where it is. A folder without <code>block-install.json</code>
+(the viewer copied alone, onto the Desktop for example) has only the
+viewer&rsquo;s executable replaced. Links among those entries, and a folder at the
+root of a drive, are refused, as is a viewer without its executable bit.
+Development builds never update.</p>
 <p>After the agreement to restart, a copy of the viewer acts as a helper
-outside the installed folder. It waits for the end of the parent with a
-Windows handle, takes a lock, backs up the old folder and puts the new one
-in place. The arguments are kept. The new instance signals a presented
-frame; the backup is then deleted. If it exits or shows nothing for
-90 seconds, the old version is restored and restarted with a message. The
-errors offer the release page.</p>
+outside the installed folder. It waits for the end of the parent (a Windows
+handle, or the parent&rsquo;s <code>/proc</code> entry on Linux, with its start time so that a
+reused PID is not taken for it), takes a lock, moves the old package entries
+into the backup and puts the new ones in place. The arguments are kept. The
+new instance signals a presented frame; the backup is then deleted. While
+it starts, it also signals each step (a pipeline compiled, the next phase):
+if it exits, goes 90 seconds without a step, or shows no frame after 15
+minutes, the old version is restored and restarted with a message. A new
+version that does not signal its steps gets 90 seconds in all, as before.
+The rule is the helper&rsquo;s, a copy of the version being updated: it applies
+from the updates made by a version that has it. The errors offer the
+release page.</p>
+<p>Where the folder cannot be replaced, the viewer does not try: a sandbox owns
+it as a read-only package (Flatpak, Snap, AppImage), or the account cannot
+write beside it (a system package installed by root). The window then says
+so and links the release page, for the package manager or the bundle to
+update.</p>
 <p>Settings, layout, accounts and cache are outside the replaced folder. If the
 policy requires it, the helper moves the cache and/or <code>settings.json</code> to a
-sibling backup <code>*.block-before-update-&lt;UUID&gt;</code>, after the parent has closed.
+sibling backup <code>*.aurora-before-update-&lt;UUID&gt;</code>, after the parent has closed.
 This also works if the profile and the installation are on different disks.
 The new viewer recreates its cache and its default settings; the other files
 of the profile are kept. If the first start fails, the newly created data
 is removed and the backups are restored. On success, these backups are
 deleted; a clean-up error keeps them for recovery and does not trigger a
 rollback. A sudden interruption of the PC can prevent the automatic
-rollback; <code>.block-update-&lt;UUID&gt;/backup</code>, next to the installation, keeps
+rollback; <code>.aurora-update-&lt;UUID&gt;/backup</code>, next to the installation, keeps
 the old version. Do not delete it before having restored the installed
 folder. Failed transactions are kept for diagnosis; the new instance cleans
 up the successful transactions after the helper has finished.</p>
 <h2 id="validation">Validation</h2>
-<p><code>cargo test -p block-updater</code>: loopback HTTP server and throwaway packages
+<p>The workspace tests: loopback HTTP server and throwaway packages
 for SemVer, required update, tampered hash, incomplete transfer,
-cancellation, dangerous ZIP, lock, backup and rollback of the package and of
-the data. <code>scripts/test-update-policy.ps1</code> checks the release choices (minimum
+cancellation, dangerous archives (ZIP and tar.gz, with their permission
+bits), lock, backup and rollback of the package and of the data.
+<code>scripts/test-update-policy.ps1</code> checks the release choices (minimum
 version included, typed or refused), their carry-over into an annotated tag and the refusal of an invalid threshold,
 without touching the current repository. The visual demo downloads nothing
-(<code>BLOCK_DEMO_UPDATE</code>). For a human check, run two real executables and
-confirm the update prompt, download, and restart behave as expected.</p>
+(<code>BLOCK_DEMO_UPDATE</code>). The human test with two real packages is
+described in <a href="https://github.com/ape-squared/Block-Viewer/blob/main/docs/TESTING.md#interface">TESTING.md</a>.</p>
       </article>
     </div>
   </main>
@@ -237,7 +351,8 @@ confirm the update prompt, download, and restart behave as expected.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

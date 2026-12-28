@@ -7,6 +7,7 @@
   <meta name="description" content="LiveMesh — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/livemesh/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/livemesh/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="LiveMesh — Block Viewer">
   <meta name="twitter:description" content="LiveMesh — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a class="is-active" href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -73,7 +73,7 @@
         <p class="eyebrow">For testers</p>
         <h1>LiveMesh</h1>
         <p>LiveMesh sends rigged mesh edits to your own animated avatar and static
-mesh edits to local world objects or attachments in Block Viewer. You can sculpt,
+mesh edits to local world objects or attachments in Block. You can sculpt,
 move vertices, paint weights, edit UVs, adjust shape keys and geometry modifiers,
 and see the result without saving or uploading. The preview is local: other
 residents do not see it, and it does not create inventory items or charge an
@@ -104,7 +104,7 @@ save/load, renaming, list reordering and Undo/Redo.</p>
 <p>Existing entries without an explicit group still follow Blender parenting:
 the highest synchronized static mesh parent is the root, including through
 intermediate empties. Explicit grouping overrides this hierarchy; Ungroup also
-keeps parented meshes independent in the viewer. The source list groups the prims under one
+keeps parented meshes independent in Block. The source list groups the prims under one
 root, numbered #1, #2 and onward, with an object/prim counter matching the build
 tools. Clicking Edit uses the whole linkset by default. Enable <strong>Edit linked parts</strong>
 in the normal build tools or object context menu to select a child alone.
@@ -115,12 +115,17 @@ requested from a child. Unparenting inherited groups or using Ungroup creates
 independent previews and preserves their current placement. Paused or absent
 roots are not referenced. Linksets require the viewer&rsquo;s <code>object-links</code> capability.</p>
 <p>Static objects initially appear on the floor two metres in front of your
-avatar. Select the source in Block&rsquo;s <strong>LiveMesh</strong> window to <strong>Edit</strong>, <strong>Drop
+avatar. Select the source in Block&rsquo;s <strong>LiveMesh</strong> window, then open its
+<strong>Place</strong> tab (or <strong>Place</strong> in the card&rsquo;s <strong>…</strong> menu) to <strong>Edit</strong>, <strong>Drop
 to ground</strong>, <strong>Derez</strong>, <strong>Attach to</strong> a body point or <strong>Attach to HUD</strong>. <strong>Detach</strong>
 removes a worn preview; <strong>Rez</strong> brings it back. Derez/detach keep the source in
-the list and subsequent Blender edits never rez it automatically. The visible
-checkbox remains independent. <strong>Stop</strong> clears all session previews and placement.</p>
-<p><strong>Edit</strong> uses the normal Block Viewer translation, rotation and size tools, with the
+the list and subsequent Blender edits never rez it automatically. A Derez,
+Detach, Drop or Attach happens at once and shows a toast under the status
+line for 8 seconds, whose <strong>Undo</strong> puts the object and its prims back where
+they were. Made from the world&rsquo;s menu while the window is closed or
+minimized, the same toast shows over the world, above the toolbar. The card&rsquo;s
+eye remains independent. <strong>Stop</strong> clears all session previews and placement.</p>
+<p><strong>Edit</strong> uses the normal Block translation, rotation and size tools, with the
 same controls for body attachments and HUDs. Right-clicking any prim opens the
 ordinary object context menu, with Edit, Edit linked parts, Inspect and supported
 local attachment/removal actions.
@@ -136,29 +141,29 @@ updates. Size edits act as a multiplier over subsequent Blender dimensions.
 Render batches for extra materials stay part of one local source. Import/LOD
 preparation also accepts static sources, through the existing explicit importer.
 The optional <code>static-meshes</code> handshake feature protects older viewers: update
-Block Viewer if the plug-in reports it cannot preview non-rigged meshes.</p>
+Block if the plug-in reports it cannot preview non-rigged meshes.</p>
 <p>These objects remain local previews visible only in your viewer. They are not
 uploaded, saved in grid inventory or simulated by the server; no physics or
 script is started. Rigged sources continue to follow the avatar as before.</p>
 <h2 id="install-and-connect">Install and connect</h2>
 <ol>
-<li>In Block Viewer, open <strong>Build → LiveMesh</strong>. In the <strong>Plugins</strong> tab, click <strong>Install in Blender…</strong>
-   and select Blender&rsquo;s executable (<code>blender.exe</code> on Windows). The viewer checks only
+<li>In Block, open <strong>Build → LiveMesh</strong>. In the <strong>Plugins</strong> tab, click <strong>Install in Blender…</strong>
+   and select Blender&rsquo;s executable (<code>blender.exe</code> on Windows). Block checks only
    this executable, installs and enables the matching bundled plug-in, and shows
    the current step followed by a completion message with the Blender version.
    To list all installations instead, click <strong>Search for Blender</strong>. It shows
-   each executable&rsquo;s version, path and installed Block LiveMesh plug-in version. Click <strong>Install</strong>, <strong>Update</strong> or
-   <strong>Enable</strong> on the desired row. The viewer chooses the compatible bundled package,
+   each executable&rsquo;s version, path and installed Block plug-in version. Click <strong>Install</strong>, <strong>Update</strong> or
+   <strong>Enable</strong> on the desired row. Block chooses the compatible bundled package,
    installs it and saves its enabled state in that Blender profile.</li>
 <li>If Blender is already open, restart it when convenient to load the updated
-   plug-in. The viewer never closes its windows or changes your scene. <strong>Search for Blender</strong>
+   plug-in. Block never closes its windows or changes your scene. <strong>Search for Blender</strong>
    rescans installations. <strong>Install in Blender…</strong> also supports custom or portable
    locations and remembers the selected executable for later searches. It never
    searches or launches other Blender executables. Standard application folders,
    common portable folders, PATH and Windows application registrations are
    searched without recursively scanning your disks. Removable drives are added
    through <strong>Install in Blender…</strong>, avoiding empty card readers during
-   detection. Prior LiveMesh package files and <code>userpref.blend</code> are preserved under the selected profile&rsquo;s
+   detection. Prior Block package files and <code>userpref.blend</code> are preserved under the selected profile&rsquo;s
    <code>block-backups</code> directory; failed installation restores these files. Newer
    plug-in versions are never downgraded. Multiple executables of the same
    Blender major/minor version can share one profile.</li>
@@ -167,22 +172,23 @@ script is started. Rigged sources continue to follow the avatar as before.</p>
    <strong>Manual installation (ZIP)</strong> and click <strong>Save Blender plug-in…</strong>. The viewer
    bundles both matching formats; no source checkout, download or external Python
    installation is needed. Install the ZIP matching your Blender version:
-   - <strong>Blender 4.2 or later:</strong> choose the <strong>extension</strong> package in the viewer.
+   - <strong>Blender 4.2 or later:</strong> choose the <strong>extension</strong> package in Block.
      In Blender, open Preferences → Get Extensions → the top-right menu →
      Install from Disk, choose that ZIP, and enable it. Allow its network
      permission: it communicates with <code>127.0.0.1</code> only.
-   - <strong>Blender 2.93–4.1:</strong> choose the <strong>classic add-on</strong> package in the viewer.
+   - <strong>Blender 2.93–4.1:</strong> choose the <strong>classic add-on</strong> package in Block.
      In Blender, open Preferences → Add-ons → Install, select the ZIP,
      then enable <strong>3D View: Block LiveMesh</strong>. Keep the ZIP intact.
-3. In Block&rsquo;s <strong>LiveMesh</strong> window, open the <strong>Connection</strong> tab and click <strong>Enable preview</strong>.
+3. In Block&rsquo;s <strong>LiveMesh</strong> window, click <strong>Enable preview</strong> on the status line above the tabs.
+   The plug-in finds the preview&rsquo;s key by itself (see &ldquo;Wire protocol v1&rdquo;).
    The default port is <strong>17655</strong>. Change it in both applications if another
    program is already using that port, or to preview in another viewer.
 4. In Blender, open the 3D view sidebar (<code>N</code>) → <strong>Block</strong> → <strong>Live</strong>, then
-   <strong>Connect to Block Viewer</strong>. No object selection or rigged mesh is required.
+   <strong>Connect to Block</strong>. No object selection or rigged mesh is required.
    To preview meshes, select them and click <strong>Add selected meshes</strong> at any time.
 5. Edit your mesh. <strong>Automatic updates</strong> is enabled by default, with an
    <strong>Interval (seconds)</strong> of <strong>2</strong>. Larger meshes can take longer to capture
-   and prepare. The viewer supplies the
+   and prepare. Block supplies the
    animation and avatar shape, independently of Blender&rsquo;s current pose.</p>
 <p>Automatic captures wait for a short 150 ms pause during mesh editing, sculpting
 or painting, so a continuous editing gesture is not interrupted by capture.
@@ -203,7 +209,12 @@ all details to the clipboard. Object errors do not fill the top of the sidebar.
 The other valid objects continue to update. Fix the reported problem and use
 <strong>Update now</strong>, or wait for the next automatic capture, to retry. The entry stays
 in Blender&rsquo;s list; failed sources are omitted from that preview snapshot. Import
-and LOD preparation still require the complete requested source to be valid.</p>
+and LOD preparation still require the complete requested source to be valid.
+With plug-in 0.16.0 or later, Block&rsquo;s <strong>Objects</strong> tab shows the same warnings:
+an object whose textures Blender could not read keeps its card, with an amber
+&ldquo;Textures skipped, plain color shown&rdquo; line and Blender&rsquo;s reason; an object
+Blender could not send has a card of its own, &ldquo;Not in the preview&rdquo;, with the
+reason (an export error, or over the transfer limit).</p>
 <p>The four navigation buttons keep the sidebar focused on one task:</p>
 <ul>
 <li><strong>Live</strong>: connection, automatic/manual update controls and the synchronized-object
@@ -220,7 +231,7 @@ and defaults to Live on a fresh session.</p>
 <strong>Coordinates → Automatic (Avastar / SL)</strong> is the default. It detects each
 armature&rsquo;s rest orientation and converts its mesh, normals and joint binds to
 Second Life&rsquo;s +X axes together. Imported compatible Avastar rigs do not need
-Block-specific bone properties. Older +X LiveMesh rigs and -Y rigs can share one
+Block-specific bone properties. Older Block +X rigs and -Y rigs can share one
 live list without rotating the Blender objects or editing their weights.
 The explicit <strong>SL / Z up</strong> and <strong>Blender -Y forward</strong> choices remain available
 and retain their saved values. If an older scene explicitly selected native
@@ -245,18 +256,18 @@ The interval is expressed in seconds independently of Blender&rsquo;s frame rate
 Uncheck this option to work in <strong>manual mode</strong>: edits remain pending until
 you click <strong>Update now</strong>. This button captures immediately while connected,
 bypassing the interval and resending even unchanged content. During the
-connection handshake, its request waits until the viewer is ready. Connecting
+connection handshake, its request waits until Block is ready. Connecting
 always sends an initial preview, including in manual mode. The interval and
 automatic/manual choice are saved per scene in the <code>.blend</code> file.</p>
 <p>The <strong>Synchronized objects</strong> list is saved with each scene in the <code>.blend</code>
 file. <strong>Add selected meshes</strong> appends mesh objects without duplicates, keeping
 existing entries and their enabled/paused state. You can prepare the list before
-connecting. If it is empty, <strong>Connect to Block Viewer</strong> adds the current mesh selection
+connecting. If it is empty, <strong>Connect to Block</strong> adds the current mesh selection
 for convenience; an existing list is used independently of the current selection.</p>
 <p>Each row has a selectable name, a synchronization chain toggle and a remove
 button. Selected names are highlighted; the counter below the list shows the
 selection size. Turning synchronization off removes the object from the
-viewer preview while retaining its list entry. Turning it back on sends its
+Block preview while retaining its list entry. Turning it back on sends its
 latest geometry, weights and materials. Clicking a name only selects entries
 for the list actions; it does not change the preview or the scene&rsquo;s 3D selection.
 Paused entries can also be selected and grouped. The remove button
@@ -270,30 +281,99 @@ scenes schedules the new scene&rsquo;s enabled entries according to its update s
 <strong>Update now</strong> also retries the current enabled objects after an error. List
 changes respect the update mode and interval; in manual mode, click <strong>Update now</strong>
 to publish additions, pauses, resumptions, removals or grouping changes.</p>
-<p>The add-on reconnects automatically when the viewer becomes available again,
+<p>The add-on reconnects automatically when Block becomes available again,
 resending its latest snapshot. Disconnecting Blender leaves the last good
 preview visible. Block&rsquo;s <strong>Stop and remove</strong> closes the listener and removes
-the preview; <strong>Remove meshes</strong> withdraws all current objects until restored.
+the preview; <strong>Remove meshes</strong> (in the folded <strong>Connection</strong> section of the
+<strong>Objects</strong> tab) withdraws all current objects until restored.
 Closing the window keeps the bridge active. The listener is
 off on each viewer launch, and changing accounts stops it.</p>
-<h2 id="manage-objects-and-upload-in-block-viewer">Manage objects and upload in Block Viewer</h2>
-<p>Block&rsquo;s <strong>Build → LiveMesh</strong> lists each source object by its Blender
-name, even if it spans several render batches. The window separates
-<strong>Connection</strong>, <strong>Objects</strong> and <strong>Plugins</strong> with horizontal lines and plain headings.
-Connection status appears beside the section title; port, loopback address and
-the start/stop button share a single line below it.
-Uncheck an object to hide it
-temporarily; rechecking displays its latest geometry and materials.
+<h2 id="manage-objects-and-upload-in-block">Manage objects and upload in Block</h2>
+<p>Block&rsquo;s <strong>Build → LiveMesh</strong> window follows the Director&rsquo;s layout: a status
+line (link, revision, time since the last snapshot, <strong>Enable preview</strong> or
+<strong>Stop and remove</strong>) above five tabs.</p>
+<ul>
+<li><strong>Objects</strong>: one card per source object, by its Blender name, even if it
+  spans several render batches. A small live thumbnail shows the object as
+  Blender last sent it, in its rest pose; it is rebuilt in the background
+  once an object stops changing for 0.4 s, so a drag in Blender does not
+  rebuild it at each revision. While a change is on its way (sent by
+  Blender, not yet in the picture), a light sweeps over the thumbnail; with
+  <strong>Reduce animations</strong>, the thumbnail is tinted instead. Click it for <strong>Quick look</strong>, a larger view
+  under the cards: drag to turn it, double-click to face it again. A rigged
+  object bends there at the elbows and knees as the <strong>Avatar</strong> tab sets them. The line under the name says whether it is
+  static or rigged (a <strong>Rigged</strong> tag), its prims and its triangles. A linkset&rsquo;s
+  card unfolds to its prims (<code>#2 · Frame</code>). On the right, the time since
+  Blender last changed that object (teal for the first five seconds): a
+  revision that leaves an object as it was does not reset its time.
+  Clicking a name selects the object; the <strong>…</strong> menu imports it or opens
+  <strong>Place</strong>. <strong>Show all</strong> and <strong>Hide all</strong> act on every object not removed. The folded
+  <strong>Connection</strong> section holds the port, the loopback address and <strong>Remove
+  meshes</strong>.</li>
+<li><strong>Place</strong>: where the selected static object is, its placement actions, and
+  its position, rotation and size.</li>
+<li><strong>Avatar</strong>: <strong>Check the weights</strong> bends your avatar&rsquo;s <strong>Elbows</strong> and
+  <strong>Knees</strong> (0–150°) on top of what it plays, or of its rest pose with
+  <strong>Hold this pose instead of my animations</strong>, to see how a rigged mesh in
+  progress deforms. The bend is drawn for you only, while the preview runs:
+  nothing is sent, and your animations, other residents&rsquo; view and the import
+  are unchanged. The axes are those of the mesh importer&rsquo;s test bend.
+  <strong>Fit lab</strong> stands mannequins 2.2 m in front of you, facing you: each is a
+  copy of your avatar with everything you wear (mesh body, head, hands,
+  Bake on Mesh skin, the body&rsquo;s current alpha cuts, the LiveMesh preview) in
+  another shape: <strong>Me</strong> (yours), <strong>Slim</strong>, <strong>Curvy</strong>, <strong>Full figure</strong>,
+  <strong>Athletic</strong>, <strong>Tall</strong> or <strong>Petite</strong>, your shape with its body, torso and
+  leg sliders changed. Fitted mesh follows each shape as it would on a
+  resident with it. They <strong>Stand</strong>, <strong>Walk</strong> in place, <strong>Sit</strong>, or play what
+  you play (<strong>Like me</strong>: your AO, a pose, a dance), and the elbow and knee
+  bend shows on them too (and on you, while they stand, even with the
+  preview stopped). <strong>Range of motion</strong> takes them to the ends of
+  what a body does, where a garment stretches or lets the body through:
+  <strong>Arms up</strong>, <strong>Reach forward</strong>, <strong>Arms crossed</strong>, <strong>Squat</strong>, <strong>Kneel</strong>,
+  <strong>Knee raised</strong>, <strong>Twist</strong> and <strong>Bend forward</strong>, held, or <strong>All, in
+  turn</strong> (each reached in 0.8 s and held 1.4 s). These poses are made by
+  Block for the mannequins alone and are never sent. What you wear or change, a new revision from
+  Blender, an alpha cut from your body&rsquo;s HUD, a shape edit, reaches them on
+  the next frame. <strong>Bring them here</strong> places the row in front of you again.
+  <strong>Show where the body comes through</strong> paints, on your avatar and the
+  mannequins, the skin or body mesh that pokes out of the LiveMesh garment:
+  red where the body stands out of it by up to 3 cm, amber where body and
+  garment meet (within 3 mm). It is worked out on the graphics card every
+  frame, as the camera sees it, so it follows the animations, the bend and
+  each shape; turn the camera to check the back. Only the garment&rsquo;s outer
+  surface counts (both sides of a double-sided material): an arm before the
+  chest, farther than 3 cm, is not marked. Everything else rigged you wear
+  counts as body, hair and a jacket over the garment included: take them
+  off for the check. At an opening (neckline, cuff, hem) of a double-sided
+  garment, thin marks can show along the edge of the skin: its far side
+  lies close behind there. The map is drawn in the window only: not in photos,
+  while the Director plays or films, with the interface hidden, nor in VR.
+  A texture or a mesh tried on a worn item locally shows on you, not on
+  the mannequins.
+  After a teleport or a region crossing they stand in front of you again,
+  once you have arrived. They are drawn as you are: the complexity limit
+  and Render Friends Only leave them alone. The maximum number of avatars
+  drawn in full counts them: past it, some are impostors.
+  Only you see them: nothing is sent or saved, and they go when you remove
+  them or log out. To test another mesh body, wear it.
+  Then the shape transfer (below).</li>
+<li><strong>Import</strong>: the selected object frozen into the mesh importer, with the
+  triangles of its four levels of detail once Blender has prepared them.</li>
+<li><strong>Plugins</strong>: the plug-in in each Blender found, and the manual ZIP.</li>
+</ul>
+<p>Click an object&rsquo;s eye to hide it temporarily; showing it again displays its
+latest geometry and materials.
 <strong>Remove meshes</strong> withdraws all sources from the list and avatar preview.
 Subsequent live revisions keep them removed. To bring them back, restart the
-preview and use <strong>Update now</strong> in Blender. These controls affect the viewer&rsquo;s
+preview and use <strong>Update now</strong> in Blender. These controls affect Block&rsquo;s
 local preview and do not
 change the synchronization list or scene in Blender.</p>
 <p>Visibility and removal survive source renames with plug-in 0.8.6+ and list
 reordering. Settings reset when a source stops being sent (for example, when
 disabled/removed in Blender), when stopping the bridge or changing accounts.
 Older plug-ins use names as their identity, so renaming starts a new entry.</p>
-<p>Each object has its own <strong>Import</strong> button on its row, with no selection required.
+<p><strong>Import</strong> (the <strong>Import</strong> tab&rsquo;s button, or the card&rsquo;s <strong>…</strong> menu) takes the
+selected object.
 With plug-in 0.11.0+, it asks Blender to prepare the current object and all
 three lower LODs, then opens them in the normal mesh importer. All four levels
 are assigned automatically. All parts, weights, inverse binds, UVs, colors and
@@ -322,14 +402,17 @@ Incompatible or ambiguous slots are rejected. All levels share one validated
 joint/bind palette. Generation bakes current shape keys and geometry modifiers
 on copies at rest, retaining interpolated weights, UVs and material assignments.
 Original meshes, modifiers, keys, pose, selection and list flags stay intact.</p>
-<p>In Block Viewer, select each LOD row to inspect its geometry and triangle count. The
+<p>In Block, select each LOD row to inspect its geometry and triangle count. The
 skinned preview&rsquo;s <strong>Test bend (°)</strong> slider bends elbows and knees to inspect
 deformations; it changes only the preview pose. Review the reductions visually,
 especially seams and small details, before confirming an import. Automatic
 triangle counts are approximate and may require adjusting the target.</p>
 <p>Preparation waits for Blender&rsquo;s Object Mode, with an actionable error after
-30 seconds; the viewer abandons an unanswered request after 180 seconds or a
-disconnect. Each bundle is bounded to 600,000 exported corners and 64 MiB.
+30 seconds; Block abandons an unanswered request after 180 seconds or a
+disconnect. Each bundle is bounded to 600,000 exported corners and 64 MiB
+on the wire; with a viewer that offers <code>compressed-lods</code>, the plug-in deflates
+it first, so prepared LODs of up to 256 MiB fit when they deflate under 64 MiB
+(#3519).
 Older plug-ins can still synchronize live, but must be updated for this import
 workflow. A paused source can be imported without enabling its live preview.</p>
 <p>The existing mesh upload format includes base colors and diffuse/base-color
@@ -355,7 +438,7 @@ then expand <strong>Create an SL avatar</strong>. Click
 the option for the armature alone. Use Object Mode to create a starter.
 The operator supports Undo and never replaces existing scene objects.</p>
 <p>The rig contains <strong>all 133 Second Life Bento bones and 26 Fitted Mesh
-collision bones</strong>, using the same <code>avatar_skeleton.xml</code> as Block Viewer. Original
+collision bones</strong>, using the same <code>avatar_skeleton.xml</code> as Block. Original
 joint names, parents and rest positions are preserved. Bone collections
 separate the body, hands, face, wings, tail and other extensions in Blender
 4.0+. Blender 2.93–3.x uses matching named pose groups and one armature layer
@@ -366,9 +449,9 @@ meshes. Classic layer indices are recorded in the rig&rsquo;s
 <p>The optional T-shirt has editable quad topology, open neck/hem/cuffs, a UV
 map, a fabric material, an Armature modifier and normalized vertex weights
 (up to four influences). It is selected when created: click <strong>Connect to
-Block Viewer</strong> to preview it. Creating a T-shirt adds it to the synchronization list,
+Block</strong> to preview it. Creating a T-shirt adds it to the synchronization list,
 keeping existing entries, whether or not a connection is active. Pose the
-armature to inspect its weights in Blender; the viewer still receives the rest
+armature to inspect its weights in Blender; Block still receives the rest
 mesh and uses its own animations.</p>
 <p>The starter respects the current <strong>Coordinates</strong> choice and scene unit
 scale. Its proportions are the standard SL rest skeleton, independent of
@@ -416,7 +499,7 @@ keeps the classic avatar&rsquo;s proportions, as described in the
 Custom rigs can deliberately reposition and animate them.
 <a href="https://avalab.org/avastar/300/help/n-panel/avastar/rig-display/">Avastar&rsquo;s display documentation</a>
 similarly separates torso visibility from the advanced folded spine.</p>
-<p>The viewer changes visibility only: it keeps all 159 deform bones, their parents,
+<p>Block changes visibility only: it keeps all 159 deform bones, their parents,
 rest matrices, animation and existing weights. Hidden spine weights still
 transfer, normalize and export. This display action does not unfold or
 reparent joints. Custom joint-position overrides and Blender animation
@@ -425,7 +508,7 @@ streaming remain outside the live bridge&rsquo;s current scope.</p>
 <p>In <strong>Controls</strong>, <strong>Create IK controls</strong> adds eight non-deforming target/pole bones
 and four independent two-bone IK chains. The 159 SL deformation bones retain
 their rest matrices and canonical joint names. The controls are optional,
-excluded from live export, and kept in a <strong>Block Viewer IK</strong> collection (layer 32
+excluded from live export, and kept in an <strong>Block IK</strong> collection (layer 32
 in Blender 2.93–3.x). Creating controls again is idempotent. Use a simple,
 editable SL armature; limbs already constrained by another rigging tool are
 rejected before adding controls.</p>
@@ -438,7 +521,7 @@ native wire width; earlier versions use Blender&rsquo;s native custom-shape line
 Shape size follows limb proportions, independent of the tiny underlying
 helper bone&rsquo;s length. All eight outlines remain directly selectable.
 Hand frames lie flat in the palm&rsquo;s plane, with their long side pointing
-toward the fingers, and follow wrist rotation. Earlier vertical LiveMesh hand
+toward the fingers, and follow wrist rotation. Earlier vertical Block hand
 frames migrate automatically without rotating bones or changing a pose.</p>
 <p>In <strong>Controls</strong>, adjust <strong>Handle size</strong> (0.4–3 times normal) for the current
 rig. <strong>In front</strong> keeps handles visible through the garment. The refresh icon
@@ -477,7 +560,7 @@ and <a href="https://avalab.org/avastar/300/help/n-panel/avastar/posing/pose-mod
 describe the same distinction between endpoint targets and elbow/knee poles.
 The native <a href="https://docs.blender.org/manual/en/4.2/animation/armatures/bones/properties/display.html">Blender custom-shape display system</a>
 keeps these shapes outside rendered geometry.</p>
-<p>Existing LiveMesh rigs receive missing/older Block widgets on plug-in enable
+<p>Existing Block rigs receive missing/older Block widgets on plug-in enable
 or file load. Hand-authored custom shapes are preserved during automatic
 migration and size changes; the explicit refresh action replaces them.
 Widget templates are unlinked datablocks, never scene meshes or synchronized
@@ -493,7 +576,7 @@ to FK. The straight SL T-pose uses a tiny local pose seed to avoid Blender&rsquo
 singular straight-chain solve; the SL rest skeleton stays unchanged. Native
 SL joint gaps can introduce pose differences of about one millimetre during switching.
 Use Pose Position and leave Edit Mode before switching IK.</p>
-<p>These controls support fitting and weight inspection in Blender. The viewer
+<p>These controls support fitting and weight inspection in Blender. Block
 continues receiving the rest mesh and playing its own avatar animations;
 Blender IK poses and animation playback are not streamed. This is a focused
 set of SL rigging tools, not an Avastar import/export or animation replacement.</p>
@@ -544,7 +627,7 @@ not scene meshes. No geometry is added to the synchronized-object list.</p>
 and the live joint palette. The existing 159 SL bones, hierarchy and rest
 positions remain unchanged. These tools pose the character <strong>in Blender</strong>;
 Blender&rsquo;s current Root/COG/eye poses and their animation are not streamed or
-exported as SL animation by the live bridge. The viewer keeps animating the rest
+exported as SL animation by the live bridge. Block keeps animating the rest
 mesh itself. Only the supported SL bones should receive garment weights.</p>
 <h2 id="automatic-weight-painting">Automatic weight painting</h2>
 <p>Select your mesh objects and choose <strong>Avatar rig</strong> in <strong>Weights</strong>.
@@ -593,7 +676,7 @@ Shared target mesh data becomes independent. The donor stays unchanged.
 Connected target meshes are added to the live list without resuming paused
 entries, and weight changes trigger a new capture.</p>
 <h2 id="live-materials">Live materials</h2>
-<p>Plug-in <strong>0.8.5 requires Block Viewer with live PBR support</strong>. It recognizes the
+<p>Plug-in <strong>0.8.5 requires a Block viewer with live PBR support</strong>. It recognizes the
 connected Principled BSDF of each material: base color, alpha, metallic,
 roughness, emission color/strength and backface culling. Older Principled
 input names and Separate RGB channel nodes are supported. Direct RGB/Value
@@ -602,7 +685,7 @@ preview without moving the mesh. Texture painting also captures continuously
 at the normal update interval.</p>
 <p>The supported image maps are base color, tangent-space normal, metallic/
 roughness and emission. Images are embedded from Blender&rsquo;s loaded pixel data;
-no paths are sent to the viewer. Metallic/roughness channels are packed automatically.
+no paths are sent to Block. Metallic/roughness channels are packed automatically.
 Use a Normal Map node in Tangent space with strength 1; connect an image&rsquo;s Alpha
 output to Principled Alpha to use its transparency. Otherwise image alpha is
 ignored, as in Blender. Alpha is opaque or blended.</p>
@@ -640,7 +723,7 @@ externally edited image in Blender; <strong>Update now</strong> also refreshes i
 <li>Saving the <code>.blend</code> file does not save the connection. File loading and
   disabling the extension stop its worker.</li>
 </ul>
-<p>The viewer retains the last valid geometry while a replacement is prepared.
+<p>Block retains the last valid geometry while a replacement is prepared.
 Invalid snapshots are rejected as a whole. Obsolete preview GPU buffers are
 freed when no draw object refers to them. Render objects occupy a private
 namespace and cannot be selected for simulator edits or touches.
@@ -657,7 +740,8 @@ cannot change the hover height sent to the simulator.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

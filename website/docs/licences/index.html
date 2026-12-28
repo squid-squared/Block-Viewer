@@ -7,6 +7,7 @@
   <meta name="description" content="Licences and notices — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/licences/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/licences/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Licences and notices — Block Viewer">
   <meta name="twitter:description" content="Licences and notices — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -72,23 +72,23 @@
       <article class="prose docs-article">
         <p class="eyebrow">Technical</p>
         <h1>Licences and notices</h1>
-        <p>Copyright © 2026 the Block Viewer contributors (the authors in the project&rsquo;s
+        <p>Copyright © 2026 the Aurora Viewer contributors (the authors in the project&rsquo;s
 Git history).</p>
 <p>Copyright © 2026 the Block Viewer contributors (the authors of Block-specific
 work in this repository&rsquo;s Git history).</p>
 <p>Block Viewer is free software: you can redistribute it and/or modify it under
 the terms of the <strong>GNU General Public License, version 3 or (at your option) any
-later version</strong> (see <a href="https://github.com/ape-squared/Block-Viewer/blob/main/LICENSE">LICENSE</a> and <a href="https://github.com/ape-squared/Block-Viewer/blob/main/LICENSE.md">LICENSE.md</a>).</p>
-<p>Portions of this codebase are derived from the open-source <strong>Block Viewer</strong>
+later version</strong> (see <a href="LICENSE">LICENSE</a> and <a href="LICENSE.md">LICENSE.md</a>).</p>
+<p>Portions of this codebase are derived from the open-source <strong>Aurora Viewer</strong>
 project. Block Viewer is maintained as its <strong>own product</strong> — with its own
-development direction, modifications, branding, and roadmap — not as Block
-Viewer under another name. It is not an official Block release, is not
-affiliated with the Block Viewer project, and is not positioned as a
+development direction, modifications, branding, and roadmap — not as Aurora
+Viewer under another name. It is not an official Aurora release, is not
+affiliated with the Aurora Viewer project, and is not positioned as a
 competitor to it.</p>
 <p>Block Viewer is developed by <strong>many contributors</strong> (maintainers, testers, and
-engineers in this repository&rsquo;s history). Block Viewer likewise has many
+engineers in this repository’s history). Aurora Viewer likewise has many
 contributors. Both are credited here and in Git history where the licence
-requires it; neither side&rsquo;s name or marks belong to the other.</p>
+requires it; neither side’s name or marks belong to the other.</p>
 <p>Block Viewer is not provided, endorsed or supported by Linden Research, Inc.
 (&ldquo;Linden Lab&rdquo;) or The Phoenix Firestorm Project, Inc. Second Life® is a
 trademark of Linden Research, Inc.</p>
@@ -96,8 +96,20 @@ trademark of Linden Research, Inc.</p>
 <p>Many parts of this program are Rust ports of the Second Life viewer
 (Copyright © Linden Research, Inc.) and of the Firestorm viewer
 (Copyright © The Phoenix Firestorm Project, Inc.), both distributed under the
-GNU Lesser General Public License, version 2.1. Each ported file says which
-original sources it follows (&ldquo;originally LGPL 2.1&rdquo;).</p>
+GNU Lesser General Public License, version 2.1 only. Each ported file opens
+with the copyright notices and licences of the original sources it ports or
+follows. The exceptions, code under another licence, are named with their
+licence in the Licence column of &ldquo;Authors of the ported code&rdquo; below, and
+their notices are kept in sections of their own further down (the pose
+stand, the desktop notifications, the stream title display, the chat bar&rsquo;s
+command line and the LSL preprocessor, the contact set windows, the currency
+symbol of OpenSim grids, and the third-party code that some of the sources
+carry).</p>
+<p>These ports are modified versions of that code: the Block Viewer
+contributors translated it from C++ to Rust and changed it, from October 2026
+on. The date and the author of every change to a file are in the project&rsquo;s
+Git history (<a href="https://github.com/ape-squared/Block-Viewer">https://github.com/ape-squared/Block-Viewer</a>, and
+<a href="https://github.com/Aurora-Viewer/Aurora-Viewer">https://github.com/Aurora-Viewer/Aurora-Viewer</a> for the Aurora Viewer code).</p>
 <p>As permitted by section 3 of the LGPL 2.1, the copy of that code included in
 this program is distributed under the GNU General Public License, version 3 or
 any later version. The original code remains available under the LGPL 2.1 from
@@ -110,19 +122,391 @@ its authors:</p>
 the avatar definition files (<code>crates/block-viewer/assets/character/</code>) come from
 the Second Life viewer sources (originally LGPL 2.1).
 The <code>character/bake/</code> subdirectory contains the same sources&rsquo; TGA skin,
-clothing and visibility masks, used by the local wearable preview.
-The Blender extension bundles the same <code>avatar_skeleton.xml</code> and retains its
+clothing and visibility masks, used by the local wearable preview (see
+&ldquo;Second Life viewer artwork&rdquo; below for these images and the avatar meshes).
+The Maya plug-in&rsquo;s ZIP bundles the same <code>avatar_skeleton.xml</code>, as does the
+Blender extension, which retains its
 provenance in <code>blender/block_live/SKELETON-NOTICE.txt</code>.</p>
 <p>The terrain alpha ramp (<code>crates/block-render/src/terrain_alpha_ramp.r8</code>) is the
-decoded 256-square linear grayscale image from the Legacy Viewer&rsquo;s
+decoded 256-square linear grayscale image from Firestorm&rsquo;s
 <code>indra/newview/skins/default/textures/alpha_gradient_2d.j2c</code> (source revision
 <code>003e22b6</code>), Copyright Linden Research, Inc., originally LGPL 2.1 and distributed
-here under GPL-3.0-or-later as described above. Rows are retained top-down.</p>
+here under GPL-3.0-or-later as described above, or as &ldquo;Second Life viewer
+artwork&rdquo; below says. Rows are retained top-down.</p>
 <p>The RLVa command parser, restriction rules, inventory conventions and camera
 behaviors in <code>crates/block-viewer/src/world/rlva/</code> and <code>world/rlva.rs</code> follow
-the Legacy Viewer&rsquo;s <code>indra/newview/rlv*.cpp</code> and <code>rlv*.h</code>: Copyright ©
-2009-2020 Kitty Barnett, originally LGPL 2.1, distributed here under
-GPL-3.0-or-later as described above.</p>
+Firestorm&rsquo;s <code>indra/newview/rlv*.cpp</code> and <code>rlv*.h</code>, and
+<code>world/rlva/legacy_strings.rs</code> the texts of its
+<code>skins/default/xui/*/rlva_strings.xml</code>; the outfit link comparison in
+<code>crates/block-net/src/outfits.rs</code> follows its <code>sync_inventory_folder</code>
+(<code>indra/newview/llviewerinventory.cpp</code>) and <code>RlvPredIsEqualOrLinkedItem</code>
+(<code>rlvcommon.cpp</code>): Copyright © 2009-2020 Kitty Barnett, originally LGPL 2.1, distributed here under
+GPL-3.0-or-later as described above. Other files apply the same restrictions
+where they act (menus, windows, chat, inventory); each names the RLVa files
+it follows, with their notices, at its top.</p>
+<h2 id="second-life-viewer-artwork">Second Life viewer artwork</h2>
+<p>A few files taken from the Second Life viewer sources are images, meshes and
+animations rather than source code:</p>
+<ul>
+<li>the avatar meshes (<code>*.llm</code>) of <code>crates/block-viewer/assets/character/</code> and
+  the TGA skin, clothing and visibility masks of its <code>bake/</code> folder, unchanged;</li>
+<li>the four walk and run animations of
+  <code>crates/block-viewer/assets/animations/locomotion/</code>, unchanged;</li>
+<li>the terrain alpha ramp <code>crates/block-render/src/terrain_alpha_ramp.r8</code>:
+  the image <code>alpha_gradient_2d.j2c</code> decoded to raw 8-bit rows, top-down;</li>
+<li>the parcel permission and pathfinding icons <code>assets/icons/Parcel_*_Light.png</code>
+  and <code>assets/icons/Pathfinding_*.png</code>, changed from the viewer&rsquo;s
+  <code>skins/default/textures/icons/</code> images of the same names (recoloured, the
+  badge in their corner removed).</li>
+</ul>
+<p>They carry no notice of their own. The sources hold two: the LGPL 2.1 for the
+source code (<code>LICENSE</code>, <code>doc/LICENSE-source.txt</code>), under which this file
+credits them, and the one below for the viewer&rsquo;s artwork
+(<code>doc/LICENSE-logos.txt</code>). Where it is this second notice that governs one of
+these files, that file is distributed here under the Creative Commons licence
+the notice names, not under the GPL, and the notice is reproduced as it asks:</p>
+<p>COPYRIGHT AND PERMISSION NOTICE</p>
+<p>Second Life(TM) Viewer Artwork.  Copyright (C) 2008 Linden Research, Inc.</p>
+<p>Linden Research, Inc. (&ldquo;Linden Lab&rdquo;) licenses the Second Life viewer
+artwork and other works in the files distributed with this Notice under
+the Creative Commons Attribution-Share Alike 3.0 License, available at
+http://creativecommons.org/licenses/by-sa/3.0/legalcode.  For the license
+summary, see http://creativecommons.org/licenses/by-sa/3.0/.</p>
+<p>Notwithstanding the foregoing, all of Linden Lab&rsquo;s trademarks, including
+but not limited to the Second Life brand name and Second Life Eye-in-Hand
+logo, are subject to our trademark policy at
+http://secondlife.com/corporate/brand/trademark/.</p>
+<p>If you distribute any copies or adaptations of the Second Life viewer
+artwork or any other works in these files, you must include this Notice
+and clearly identify any changes made to the original works.  Include
+this Notice and information where copyright notices are usually included,
+for example, after your own copyright notice acknowledging your use of
+the Second Life viewer artwork, in a text file distributed with your
+program, in your application&rsquo;s About window, or on a credits page for
+your work.</p>
+<h2 id="authors-of-the-ported-code">Authors of the ported code</h2>
+<p>The Second Life viewer and Firestorm sources hold code written by other
+viewer projects and by individual residents, who keep the copyright on it.
+The ported parts of Block Viewer that follow their files are listed below
+(the main files: every ported file names at its top each source it follows),
+with the authors named in those files&rsquo; notices. Their code is originally
+LGPL 2.1 (version 2.1 only) unless the Licence column says otherwise: LGPL
+2.1 &ldquo;or later&rdquo;, or another licence, whose notice is kept in a section of its
+own below. All of it is distributed here under GPL-3.0-or-later as described
+above.</p>
+<table>
+<thead>
+<tr>
+<th>Original code (<code>indra/</code>) and its authors</th>
+<th>Ported in (<code>crates/</code>)</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Region tracker, <code>newview/alfloaterregiontracker.cpp</code> — Copyright © 2014 Alchemy Viewer Project</td>
+<td><code>block-viewer/src/world/region_tracker.rs</code>, <code>ui/region_tracker.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Alchemy&rsquo;s pose files, <code>newview/bdfloaterposer.cpp</code>, <code>bdanimator.cpp</code> (Alchemy Viewer) — Copyright © 2018 NiranV Dean</td>
+<td><code>block-viewer/src/ik_edit/poser/legacy_pose.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Animation overrider, <code>newview/aoengine.cpp</code>, <code>aoengine.h</code>, <code>aoset.cpp</code>, <code>ao.cpp</code> — Copyright © 2011 Zi Ree</td>
+<td><code>block-viewer/src/ao/</code>, <code>ui/ao/</code>, <code>movement.rs</code>, <code>movement/water_walk.rs</code>, <code>world/friend_join.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Animation explorer, <code>newview/animationexplorer.cpp</code> — Copyright © 2013 Zi Ree</td>
+<td><code>block-viewer/src/app/animation_explorer.rs</code>, <code>ui/animation_explorer.rs</code>, <code>world/animation_log.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Particle editor, <code>newview/particleeditor.cpp</code> — Copyright © 2011 Zi Ree</td>
+<td><code>block-viewer/src/app/particle_editor.rs</code>, <code>build/particle_editor.rs</code>, <code>build/ui/particles.rs</code>, <code>scene/particles.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Pie menu, <code>newview/piemenu.cpp</code> — Copyright © 2011 Zi Ree</td>
+<td><code>block-viewer/src/ui/context/pie.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Nearby chat, <code>newview/fsnearbychathub.cpp</code>, <code>fsfloaternearbychat.cpp</code> — Copyright © 2012 Zi Ree</td>
+<td><code>block-net/src/message_split.rs</code>, <code>session.rs</code>; <code>block-viewer/src/ui/chat.rs</code>, <code>ui/chat/</code>, <code>app/gestures.rs</code>, <code>world/bridge.rs</code>, <code>world/transcripts.rs</code>, <code>world/rlva/chat.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Texture tab, <code>newview/fspanelface.cpp</code> — Copyright © 2024 Zi Ree</td>
+<td><code>block-viewer/src/build/ui/texture.rs</code>, <code>build/ui/texture_drop.rs</code>, <code>build/contents_drop.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Face selection cycling, <code>newview/llviewermenu.cpp</code>, <code>LLToolsSelectNextPartFace</code> (<code>FS:Zi</code> contributions) — Zi Ree</td>
+<td><code>block-viewer/src/build/ui/mod.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Omnifilter and object message filter, <code>newview/omnifilterengine.cpp</code>, <code>omnifilterengine.h</code>, <code>omnifilter.cpp</code> — Copyright © 2025 Zi Ree</td>
+<td><code>block-viewer/src/omnifilter.rs</code>, <code>omnifilter/file.rs</code>, <code>ui/omnifilter.rs</code>, <code>world/omnifilter.rs</code>, <code>world/object_im_filter.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Quick preferences, <code>newview/quickprefs.cpp</code> — Copyright © 2011 WoLf Loonie, © 2013 Zi Ree, © 2013 Ansariel Hiller, © 2013 Cinder Biscuits</td>
+<td><code>block-viewer/src/ui/quick_prefs.rs</code>, <code>ui/phototools.rs</code>, <code>ui/options/phototools.rs</code>, <code>app/phototools.rs</code>, <code>ui/environment.rs</code>, <code>world/eep_photo.rs</code>, <code>world/env_select.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Radar, <code>newview/fsradar.cpp</code>, <code>fsradarentry.cpp</code>, <code>fspanelradar.cpp</code> — Copyright © 2013 Ansariel Hiller; <code>fsradarlistctrl.cpp</code> — Copyright © 2011 Arrehn Oberlander</td>
+<td><code>block-net/src/bridge/query.rs</code>; <code>block-viewer/src/world/radar.rs</code>, <code>ui/people/radar.rs</code>, <code>ui/people/nearby.rs</code>, <code>world/friend_join.rs</code>, <code>app.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Money tracker, <code>newview/fsmoneytracker.cpp</code> — Copyright © 2011 Arrehn Oberlander, © 2015 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/money_tracker.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Asset blacklist, <code>newview/fsassetblacklist.cpp</code>, <code>fsfloaterassetblacklist.cpp</code> — Copyright © 2012 Wolfspirit Magic, © 2016 Ansariel Hiller</td>
+<td><code>block-viewer/src/world/derender.rs</code>, <code>ui/blacklist.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Common helpers, <code>newview/fscommon.cpp</code> — Copyright © 2012 Ansariel Hiller</td>
+<td><code>block-viewer/src/build/new_defaults.rs</code>, <code>ui/chat.rs</code>, <code>ui/emoji/recent.rs</code>, <code>world/groups.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Avatar render settings, <code>newview/fsfloateravatarrendersettings.cpp</code> — Copyright © 2016 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/avatar_render_settings.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Group titles, <code>newview/fsfloatergrouptitles.cpp</code> — Copyright © 2012 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/group_titles.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Standalone group floater, <code>newview/fsfloatergroup.cpp</code> — Copyright © 2012 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/group_profile.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Place details, <code>newview/fsfloaterplacedetails.cpp</code> — Copyright © 2012 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/place_details.rs</code>, <code>ui/places.rs</code>, <code>world/place_details.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Partial inventory, <code>newview/fsfloaterpartialinventory.cpp</code> — Copyright © 2022 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/inventory.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Favorite wearables, <code>newview/fsfloaterwearablefavorites.cpp</code> — Copyright © 2018 Ansariel Hiller</td>
+<td><code>block-viewer/src/world/wearable_favorites.rs</code>, <code>ui/appearance/wearable_favorites.rs</code>, <code>app/wearable_favorites.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Stream title, <code>newview/fsfloaterstreamtitle.cpp</code> — Copyright © 2022 Ansariel Hiller; <code>streamtitledisplay.cpp</code> — Copyright © 2010 Katharine Berry, © 2013 Cinder Roxley</td>
+<td><code>block-viewer/src/stream_title.rs</code>, <code>ui/stream_title.rs</code>, <code>app.rs</code></td>
+<td>Originally LGPL 2.1; <code>streamtitledisplay.cpp</code>: BSD-3-Clause, retained alongside this GPL-3.0-or-later adaptation (section &ldquo;Stream title display&rdquo; below)</td>
+</tr>
+<tr>
+<td>Desktop notifications, <code>newview/growlmanager.cpp</code> — Copyright © 2010 Katharine Berry; <code>growlnotifierwin.cpp</code> — Copyright © 2009 Greg Hendrickson (LordGregGreg Back); <code>desktopnotifierlinux.cpp</code> — Copyright © 2010 Discrete Dreamscape</td>
+<td><code>block-viewer/src/system_notify.rs</code>, <code>app/attention.rs</code>, <code>world/attention.rs</code></td>
+<td>BSD-3-Clause, retained alongside this GPL-3.0-or-later adaptation (section &ldquo;Desktop notifications&rdquo; below)</td>
+</tr>
+<tr>
+<td>Search, <code>newview/fsfloatersearch.cpp</code> — Copyright © 2012 Cinder Roxley</td>
+<td><code>block-net/src/search.rs</code>; <code>block-viewer/src/ui/search.rs</code>, <code>ui/search/details.rs</code>, <code>world/search.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Avatar search menu, <code>newview/fsavatarsearchmenu.cpp</code> — Copyright © 2014 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/context.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Avatar menus and lists, <code>newview/fscontactsfriendsmenu.cpp</code>, <code>fsnamelistavatarmenu.cpp</code>, <code>fsradarmenu.cpp</code>, <code>fsscrolllistctrl.cpp</code>, <code>llui/fsregistrarutils.cpp</code> — Copyright © 2013-2015 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/context.rs</code>, <code>ui/context/multi.rs</code>, <code>ui/area_search/selection.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Chat input, <code>newview/fsnearbychatcontrol.cpp</code> — Copyright © 2012 Zi Ree</td>
+<td><code>block-viewer/src/keybinds.rs</code>, <code>settings.rs</code>, <code>ui/bars/chat_bar.rs</code>, <code>ui/bars/dock.rs</code>, <code>ui/chat.rs</code>, <code>ui/chat/input.rs</code>, <code>ui/chat/shortcuts.rs</code>, <code>ui/chat/suggest.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Viewer data and object import, <code>newview/fsdata.cpp</code> — Copyright © 2011-2013 Techwolf Lupindo, portions © 2011 Wolfspirit Magic, © 2012 Ansariel Hiller; <code>fsfloaterimport.cpp</code> — Copyright © 2012-2013 Techwolf Lupindo</td>
+<td><code>block-viewer/src/app/about.rs</code>, <code>build/mod.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Autoreplace settings window, <code>newview/llfloaterautoreplacesettings.h</code> — Copyright © 2011 LordGregGreg Back</td>
+<td><code>block-viewer/src/autoreplace.rs</code>, <code>autoreplace/tests.rs</code>, <code>ui/options/pages/spelling.rs</code></td>
+<td>Originally LGPL 2.1 or later</td>
+</tr>
+<tr>
+<td>Joint rotation manipulator, <code>newview/fsmaniprotatejoint.cpp</code>, <code>fsmaniprotatejoint.h</code> — Copyright © 2025 Beq Janus</td>
+<td><code>block-viewer/src/ik_edit/gizmo.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Object export, <code>newview/daeexport.cpp</code> — Copyright © 2013 Latif Khalifa, with Cinder Biscuits; <code>fsexportperms.cpp</code> — Copyright © 2013 Cinder Biscuits</td>
+<td><code>block-viewer/src/build/export/</code>, <code>build/ui/export.rs</code>, <code>app/object_export.rs</code>, <code>world/inventory/actions.rs</code></td>
+<td>Originally LGPL 2.1 or later</td>
+</tr>
+<tr>
+<td>Contact sets, <code>newview/lggcontactsets.cpp</code> — Copyright © 2011 Greg Hendrickson (LordGregGreg Back); <code>fspanelcontactsets.cpp</code>, <code>fsfloatercontactsetconfiguration.cpp</code>, <code>fsfloateraddtocontactset.cpp</code> — Copyright © 2013 Cinder Roxley</td>
+<td><code>block-viewer/src/world/contact_sets.rs</code>, <code>world/contact_sets/</code>, <code>ui/contacts.rs</code>, <code>ui/contacts/</code>, <code>ui/people/sets.rs</code>, <code>ui/people/sets/</code>, <code>ui/context.rs</code>, <code>ui/context/entries.rs</code>, <code>ui/colors.rs</code></td>
+<td><code>lggcontactsets.cpp</code>: originally LGPL 2.1 or later; Cinder Roxley&rsquo;s three files: Boost Software License 1.0, retained alongside this GPL-3.0-or-later adaptation (section &ldquo;Contact set windows&rdquo; below)</td>
+</tr>
+<tr>
+<td>Poser, <code>newview/fsfloaterposer.cpp</code>, <code>fsposeranimator.cpp</code>, <code>fsjointpose.h</code> — Copyright © 2024 Angeldark Raymaker</td>
+<td><code>block-viewer/src/ik_edit/poser.rs</code>, <code>ik_edit/poser/</code>, <code>scene/avatar_studio.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Area search, <code>newview/fsareasearch.cpp</code> — Copyright © 2012 Techwolf Lupindo</td>
+<td><code>block-viewer/src/app/area_search.rs</code>, <code>app/interest_list.rs</code>, <code>ui/area_search.rs</code>, <code>ui/area_search/</code>, <code>settings/area_search.rs</code>, <code>build/property_query.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Local mesh, <code>newview/vjlocalmesh.cpp</code> — Copyright © 2022 Vaalith Jinn</td>
+<td><code>block-viewer/src/blender_live/protocol.rs</code>, <code>block-viewer/src/imports/local.rs</code>, <code>block-viewer/src/imports/local/scene.rs</code>, <code>block-viewer/src/app/imports.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Grids and SLURLs, <code>newview/fsgridhandler.cpp</code>, <code>fsslurl.cpp</code> — with modifications Copyright © 2012 arminweatherwax</td>
+<td><code>block-viewer/src/grids.rs</code>, <code>slurl.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Media lists, <code>newview/floatermedialists.cpp</code> — Copyright © 2011 Sione Lomu</td>
+<td><code>block-viewer/src/media/filter.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Simulator features, <code>newview/lfsimfeaturehandler.cpp</code> — Copyright © 2013 Liru Færs</td>
+<td><code>block-viewer/src/grid_status.rs</code>, <code>world/inventory/actions.rs</code></td>
+<td>Originally LGPL 2.1 or later</td>
+</tr>
+<tr>
+<td>Region settings of Aurora-Sim based grids, <code>newview/llpanelopenregionsettings.cpp</code> — Copyright © 2011 Patrick Sapinski, Matthew Beardmore</td>
+<td><code>block-net/src/open_region.rs</code>; <code>block-viewer/src/ui/region/opensim.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Interface sounds, <code>newview/fspanelpreferenceuisounds.cpp</code> — Copyright © 2026 Firestorm Viewer Project</td>
+<td><code>block-viewer/src/ui_sound.rs</code>, <code>ui/options/pages/sound.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Avatar alignment (Compass, Face nearest avatar), <code>newview/fsfloateravataralign.cpp</code> — Copyright © 2026 Ayane Lyla</td>
+<td><code>block-viewer/src/avatar_align.rs</code>, <code>app/avatar_align.rs</code>, <code>ui/avatar_align.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Chat bar command line, <code>newview/chatbar_as_cmdline.cpp</code> — Copyright © 2010 Modular Systems</td>
+<td><code>block-viewer/src/cmdline/</code>, <code>app/chat_commands.rs</code></td>
+<td>BSD-3-Clause, retained alongside this GPL-3.0-or-later adaptation (section &ldquo;Chat bar command line&rdquo; below)</td>
+</tr>
+<tr>
+<td>Calculator, <code>llmath/llcalc.cpp</code>, <code>llcalcparser.h</code> — Copyright © 2008 Aimee Walton</td>
+<td><code>block-viewer/src/cmdline/calc.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Search and replace, <code>newview/llfloatersearchreplace.cpp</code> — Copyright © 2010-2013 Kitty Barnett</td>
+<td><code>block-viewer/src/ui/scripts/dialogs.rs</code>, <code>ui/inventory/find.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Script recovery, <code>newview/llfloaterscriptrecover.cpp</code> — Copyright © 2011-2012 Kitty Barnett</td>
+<td><code>block-net/src/session/asset_imports.rs</code>; <code>block-viewer/src/app/script_recovery.rs</code>, <code>ui/scripts/recovery.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>RLVa visual effects, <code>newview/rlveffects.cpp</code>, <code>llvisualeffect.cpp</code>, <code>app_settings/shaders/class1/deferred/rlvF.glsl</code> — Copyright © 2018-2021 Kitty Barnett</td>
+<td><code>block-render/src/rlva.rs</code>, <code>rlva/overlay.rs</code>, <code>shaders/rlva.wgsl</code>; <code>block-viewer/src/world/rlva/effects.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Minimap world map overlay (Catznip, <code>[SL:KB] - Patch: World-MinimapOverlay</code>): the region&rsquo;s map tiles, <code>LLViewerRegion::getWorldMapTiles</code> in <code>newview/llviewerregion.cpp</code> and the tile overlay of <code>LLNetMap</code> in <code>newview/llnetmap.cpp</code> — by Kitty Barnett</td>
+<td><code>block-viewer/src/ui/map_tiles.rs</code>, <code>ui/minimap.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Pose stand, <code>newview/fsfloaterposestand.cpp</code>, <code>fsfloaterposestand.h</code>, <code>fspose.cpp</code>, <code>fspose.h</code> — by Cinder Roxley</td>
+<td><code>block-viewer/src/pose_stand.rs</code>, <code>ui/pose_stand.rs</code>, <code>app/pose_stand.rs</code></td>
+<td>Beer-Ware Licence (Revision 42)</td>
+</tr>
+<tr>
+<td>Area search menu and block list menu, <code>newview/fsareasearchmenu.cpp</code>, <code>fsblocklistmenu.cpp</code> — Copyright © 2014 Ansariel Hiller; radar window and console helpers, <code>newview/fsfloaterradar.cpp</code>, <code>fsconsoleutils.cpp</code> — Copyright © 2013 Ansariel Hiller</td>
+<td><code>block-viewer/src/ui/area_search.rs</code>, <code>ui/area_search/tests.rs</code>, <code>ui/people.rs</code>, <code>ui/people/blocked.rs</code>, <code>app.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Group chat blocks and snoozes, <code>newview/exogroupmutelist.cpp</code>, <code>exogroupmutelist.h</code> — Copyright © 2012 Katharine Berry</td>
+<td><code>block-viewer/src/world/groups.rs</code>, <code>world/mutes.rs</code>, <code>ui/context.rs</code>, <code>ui/group_profile/home.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Progressive draw distance, the <code>FS:Ansariel</code> changes of <code>newview/llagent.cpp</code>, <code>llstartup.cpp</code> and <code>llviewerdisplay.cpp</code>, originally based on SpeedRez by Henri Beauchamp</td>
+<td><code>block-viewer/src/settings/draw_stepping.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>LSL bridge script, <code>newview/fs_resources/EBEDD1D2-A320-43f5-88CF-DD47BBCA5DFB.lsltxt</code> — by Tozh Taurog, Arrehn Oberlander and Tonya Souther</td>
+<td><code>block-viewer/src/world/bridge/bridge.lsl</code>, <code>world/bridge/query.lsl</code>; <code>block-net/src/bridge/query.rs</code></td>
+<td>Originally LGPL 2.1</td>
+</tr>
+<tr>
+<td>Selection and give beams, <code>newview/lggbeammaps.cpp</code>, <code>lggbeammaps.h</code> — Copyright © 2011 LordGregGreg Back</td>
+<td><code>block-viewer/src/world/beams.rs</code>, <code>demo_beams.rs</code></td>
+<td>WTFPL, version 2 (its notice asks for nothing to be kept)</td>
+</tr>
+<tr>
+<td>Currency symbol of OpenSim grids, <code>llcommon/tea.cpp</code>, <code>tea.h</code> — Copyright © 2012 arminweatherwax</td>
+<td><code>block-i18n/src/lib.rs</code>; <code>block-viewer/src/app/buy_currency.rs</code></td>
+<td>Boost Software License 1.0, retained alongside this GPL-3.0-or-later adaptation (section &ldquo;Currency symbol&rdquo; below)</td>
+</tr>
+<tr>
+<td>Irradiance filtering, <code>newview/app_settings/shaders/class2/interface/irradianceGenF.glsl</code>, derived there from the Khronos glTF Sample Viewer&rsquo;s <code>ibl_filtering.frag</code> (The Khronos Group), with the Hammersley points by Holger Dammertz</td>
+<td><code>block-render/src/shaders/probe_filter.wgsl</code></td>
+<td>Originally LGPL 2.1; the Sample Viewer&rsquo;s code Apache-2.0 (section &ldquo;Apache License 2.0 code&rdquo; below), the Hammersley points CC BY 3.0 (section &ldquo;Hammersley points&rdquo; below)</td>
+</tr>
+<tr>
+<td>Khronos PBR Neutral tone mapper (The Khronos Group, KhronosGroup/ToneMapping), as <code>newview/app_settings/shaders/class1/deferred/tonemapUtilF.glsl</code> ships it</td>
+<td><code>block-render/src/shaders/post.wgsl</code>, <code>shaders/preview.wgsl</code></td>
+<td>Apache-2.0, retained alongside this GPL-3.0-or-later adaptation (section &ldquo;Apache License 2.0 code&rdquo; below)</td>
+</tr>
+<tr>
+<td>ACES tone curve fitted by Stephen Hill, from <code>ACES.hlsl</code> of BakingLab (TheRealMJP/BakingLab, by MJP and David Neubelt) — Copyright © 2016 MJP, as <code>newview/app_settings/shaders/class1/deferred/tonemapUtilF.glsl</code> ships it</td>
+<td><code>block-render/src/shaders/post.wgsl</code></td>
+<td>MIT, retained alongside this GPL-3.0-or-later adaptation (section &ldquo;MIT notices&rdquo; below)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="ideas-from-other-viewers">Ideas from other viewers</h2>
+<p>Some features of Block Viewer follow an idea first shown by another viewer,
+written anew for Block, without its code. Their authors are thanked here.</p>
+<table>
+<thead>
+<tr>
+<th>The idea and its author</th>
+<th>In Block (<code>crates/</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Second camera, a small window that keeps one&rsquo;s own avatar in view (face or whole body) while the main camera looks elsewhere: SnowPastel&rsquo;s <a href="https://github.com/snowpastel/multi-view-viewer">multi-view-viewer</a></td>
+<td><code>block-viewer/src/camera/second.rs</code>, <code>ui/second_camera.rs</code>, <code>app/second_camera.rs</code>; <code>block-render/src/second_view.rs</code></td>
+</tr>
+</tbody>
+</table>
 <h2 id="bundled-assets">Bundled assets</h2>
 <table>
 <thead>
@@ -135,43 +519,58 @@ GPL-3.0-or-later as described above.</p>
 <tbody>
 <tr>
 <td>Tabler Icons — Copyright © 2020-2026 Paweł Kuna</td>
-<td><code>assets/tabler-icons/</code>, <code>crates/block-viewer/assets/icons/tabler/</code></td>
-<td>MIT (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/assets/tabler-icons/LICENSE">LICENSE</a>)</td>
+<td><code>assets/tabler-icons/</code>, <code>crates/block-viewer/assets/icons/tabler/</code>, <code>assets/icons/block/folders/</code> and <code>assets/icons/block/links/</code> (Tabler icons combined by <code>scripts/generate-inventory-icons.py</code>)</td>
+<td>MIT (<a href="assets/tabler-icons/LICENSE">LICENSE</a>)</td>
+</tr>
+<tr>
+<td>Pants, skirt, underpants and undershirt icons, drawn for Block by Zakka in the Tabler filled style and dedicated by them to the public domain on 2026-11-20 (&ldquo;I Zakka approve the use of the pants, skirt, and undies icons that I designed for the Block Viewer to the public domain under CC0 1.0&rdquo;; &ldquo;undies&rdquo; came as one drawing of a set, split afterwards into the underpants and the undershirt icons); their link icons add the shortcut corner (<code>scripts/generate-inventory-icons.py</code>)</td>
+<td><code>assets/icons/block/clothing/</code>, <code>assets/icons/block/links/{pants,skirt,underpants,undershirt}-link.svg</code></td>
+<td>CC0 1.0</td>
 </tr>
 <tr>
 <td>Inter typeface, Regular and SemiBold, version 4.001</td>
 <td><code>crates/block-viewer/assets/fonts/</code></td>
-<td>SIL Open Font License 1.1 (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/crates/block-viewer/assets/fonts/LICENSE-Inter.txt">LICENSE-Inter.txt</a>)</td>
+<td>SIL Open Font License 1.1 (<a href="crates/block-viewer/assets/fonts/LICENSE-Inter.txt">LICENSE-Inter.txt</a>)</td>
 </tr>
 <tr>
 <td>Noto Sans, Regular and SemiBold, version 2.015 (notofonts/latin-greek-cyrillic, hinted)</td>
 <td><code>crates/block-viewer/assets/fonts/</code></td>
-<td>SIL Open Font License 1.1 (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/crates/block-viewer/assets/fonts/LICENSE-NotoSans.txt">LICENSE-NotoSans.txt</a>)</td>
+<td>SIL Open Font License 1.1 (<a href="crates/block-viewer/assets/fonts/LICENSE-NotoSans.txt">LICENSE-NotoSans.txt</a>)</td>
 </tr>
 <tr>
 <td>Roboto, Regular and Medium, version 3.011 (googlefonts/roboto-3-classic, hinted)</td>
 <td><code>crates/block-viewer/assets/fonts/</code></td>
-<td>SIL Open Font License 1.1 (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/crates/block-viewer/assets/fonts/LICENSE-Roboto.txt">LICENSE-Roboto.txt</a>)</td>
+<td>SIL Open Font License 1.1 (<a href="crates/block-viewer/assets/fonts/LICENSE-Roboto.txt">LICENSE-Roboto.txt</a>)</td>
 </tr>
 <tr>
 <td>OpenDyslexic, Regular and Bold, version 0.910.12 — Copyright 2012-2019 Abbie Gonzalez, Reserved Font Name OpenDyslexic (antijingoist/opendyslexic, release <code>v0.91.12</code>, unmodified)</td>
 <td><code>crates/block-viewer/assets/fonts/</code></td>
-<td>SIL Open Font License 1.1 (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/crates/block-viewer/assets/fonts/LICENSE-OpenDyslexic.txt">LICENSE-OpenDyslexic.txt</a>)</td>
+<td>SIL Open Font License 1.1 (<a href="crates/block-viewer/assets/fonts/LICENSE-OpenDyslexic.txt">LICENSE-OpenDyslexic.txt</a>)</td>
 </tr>
 <tr>
 <td>Noto Color Emoji font, version 2.057 — Copyright 2022 Google Inc. (googlefonts/noto-emoji, tag <code>v2026-09-24-unicode18_0</code>, built into the executable)</td>
 <td><code>assets/emoji/</code></td>
-<td>SIL Open Font License 1.1 (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/assets/emoji/LICENSE-OFL.txt">LICENSE-OFL.txt</a>)</td>
+<td>SIL Open Font License 1.1 (<a href="assets/emoji/LICENSE-OFL.txt">LICENSE-OFL.txt</a>)</td>
 </tr>
 <tr>
-<td>MIT KEMAR HRTF measurements, diffuse-field equalized set — Copyright 1994 MIT Media Laboratory, by Bill Gardner and Keith Martin (https://sound.media.mit.edu/resources/KEMAR.html: &ldquo;provided free with no restrictions on use, provided the authors are cited&rdquo;); turned into minimum-phase filters by <code>scripts/generate-hrtf.py</code> (built into the executable; origin, citation and changes in <a href="https://github.com/ape-squared/Block-Viewer/blob/main/assets/hrtf/README.md">README.md</a>)</td>
+<td>MIT KEMAR HRTF measurements, diffuse-field equalized set — Copyright 1994 MIT Media Laboratory, by Bill Gardner and Keith Martin (https://sound.media.mit.edu/resources/KEMAR.html: &ldquo;provided free with no restrictions on use, provided the authors are cited&rdquo;); turned into minimum-phase filters by <code>scripts/generate-hrtf.py</code> (built into the executable; origin, citation and changes in <a href="assets/hrtf/README.md">README.md</a>)</td>
 <td><code>assets/hrtf/kemar.bin</code></td>
 <td>Free use with credit to the authors (their terms, quoted in the README)</td>
 </tr>
 <tr>
-<td>HYG star database v4.4 — David Nash (astronexus, https://codeberg.org/astronexus/hyg); the stars of magnitude 6.5 and brighter, rounded to fixed point by <code>scripts/generate-star-catalog.py</code> (built into the executable; origin and changes in <a href="https://github.com/ape-squared/Block-Viewer/blob/main/assets/stars/README.md">README.md</a>)</td>
-<td><code>assets/stars/stars.bin</code></td>
-<td>CC BY-SA 4.0 (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/assets/stars/LICENSE-HYG.md">LICENSE-HYG.md</a>); the derived table is shared under the same licence</td>
+<td>Tycho-2 Catalogue — Høg E. et al. 2000 (A&amp;A 355, L27; https://archive.eso.org/ASTROM/TYC-2/data/, CDS I/259); the naked-eye stars and a map of the fainter ones, made by <code>scripts/generate-star-catalog.py</code>, with V and B-V for its 50 brightest or colourless stars from the Hipparcos Catalogue (ESA 1997, ESA SP-1200) (built into the executable; origin and changes in <a href="assets/stars/README.md">README.md</a>)</td>
+<td><code>assets/stars/stars.bin</code>, <code>assets/stars/milky_way.bin</code></td>
+<td>BSD-2-Clause, agreed by its lead author in 2015 (<a href="assets/stars/LICENSE-TYCHO2.md">LICENSE-TYCHO2.md</a>)</td>
+</tr>
+<tr>
+<td>Cloud noise textures (128^3 base, 32^3 detail, 2D curl), made by <code>crates/block-render/examples/generate_cloud_noise.rs</code>, a CPU port of the noise generators of <code>clouds.wgsl</code> that follows the octaves and weights of sebh/TileableVolumeNoise (Copyright (c) 2017 Sébastien Hillaire, MIT; https://github.com/sebh/TileableVolumeNoise) (built into the executable)</td>
+<td><code>assets/clouds/cloud_noise.bin</code></td>
+<td>Generated by Block Viewer code: GPL-3.0-or-later; the recipe&rsquo;s MIT notice: section &ldquo;Tileable volume noise by Sébastien Hillaire&rdquo; below</td>
+</tr>
+<tr>
+<td>Four modern native walk/run animations, Copyright Linden Research, Inc., unmodified from Firestorm&rsquo;s <code>indra/newview/app_settings/static_assets/</code> at revision <code>f9401764e4e98aa3800749044a152cb4dcf75437</code> (provenance in the directory&rsquo;s README)</td>
+<td><code>crates/block-viewer/assets/animations/locomotion/</code> (built into the executable)</td>
+<td>Originally LGPL 2.1, distributed here under GPL-3.0-or-later as described above, or as &ldquo;Second Life viewer artwork&rdquo; above says</td>
 </tr>
 <tr>
 <td>Block mark / app icon</td>
@@ -181,12 +580,37 @@ GPL-3.0-or-later as described above.</p>
 <tr>
 <td>Upstream viewer codebase</td>
 <td>whole tree</td>
-<td>Derived from <a href="https://github.com/Aurora-Viewer/Aurora-Viewer">Block Viewer</a> (GPL-3.0-or-later); product branding here is independent</td>
+<td>Derived from <a href="https://github.com/Aurora-Viewer/Aurora-Viewer">Aurora Viewer</a> (GPL-3.0-or-later); product branding here is independent</td>
 </tr>
 <tr>
 <td>Photo filters of the Second Life viewer <code>indra/newview/app_settings/filters</code> (the 30 XML files unchanged, from the Legacy Viewer&rsquo;s sources at commit <code>8ffe7065</code>), made by Linden Lab</td>
 <td><code>crates/block-render/src/looks/legacy/</code> (built into the executable)</td>
 <td>Originally LGPL 2.1, distributed here under GPL-3.0-or-later as described above</td>
+</tr>
+<tr>
+<td>Photo LUTs by Czar Fenris (20 looks made in Adobe Premiere Pro and DaVinci Resolve), packed by <code>scripts/generate-photo-luts.py</code> (built into the executable; origin and changes in <a href="assets/photo-luts/README.md">README.md</a>)</td>
+<td><code>assets/photo-luts/czar-fenris.bin</code></td>
+<td>Shared with the viewer and its users by their creator, Czar Fenris, who remains their author (agreed on 2026-11-10)</td>
+</tr>
+<tr>
+<td>Photo LUTs by Nanner Pudding (45 looks made in DaVinci Resolve), packed by <code>scripts/generate-photo-luts.py</code> (built into the executable; origin and changes in <a href="assets/photo-luts/README.md">README.md</a>)</td>
+<td><code>assets/photo-luts/nanner-pudding.bin</code></td>
+<td>Shared with the viewer and its users by their creator, Nanner Pudding, who remains their author (agreed on 2026-11-10)</td>
+</tr>
+<tr>
+<td>Photo LUTs by JuicyBomb (30 looks in three sets: Heritage, Muse, Retro), packed by <code>scripts/generate-photo-luts.py</code> (built into the executable; origin and changes in <a href="assets/photo-luts/README.md">README.md</a>)</td>
+<td><code>assets/photo-luts/juicybomb.bin</code></td>
+<td>Shared with the viewer and its users by their creator, JuicyBomb, who remains their author (full permission to include, use and distribute them as part of the viewer, granted on 2026-11-20)</td>
+</tr>
+<tr>
+<td>Hand presets of the Firestorm poser, <code>indra/newview/app_settings/poses/hand_presets/</code> (Tight_Grip, Flat, Relaxed, Okay and Pointing; the joint rotations rewritten as one JSON file; built into the executable)</td>
+<td><code>crates/block-viewer/src/ik_edit/poser/presets.json</code></td>
+<td>Originally LGPL 2.1, distributed here under GPL-3.0-or-later as described above</td>
+</tr>
+<tr>
+<td>Swimming and diving clips (six QAvimator BVH files) contributed by the project&rsquo;s maintainer, and a cannonball clip made by <code>scripts/author-water-cannonball.py</code> (built into the executable; <a href="crates/block-viewer/assets/animations/swimming/README.md">README.md</a>)</td>
+<td><code>crates/block-viewer/assets/animations/swimming/</code></td>
+<td>Part of Block Viewer, GPL-3.0-or-later</td>
 </tr>
 <tr>
 <td>LSL keyword names, signatures and help from Firestorm <code>indra/newview/app_settings/keywords_lsl_default.xml</code></td>
@@ -199,19 +623,19 @@ GPL-3.0-or-later as described above.</p>
 <td>Originally LGPL 2.1, distributed here under GPL-3.0-or-later as described above</td>
 </tr>
 <tr>
-<td>Hunspell spelling dictionaries of ten languages (wooorm/dictionaries, commit <code>8cfea406</code>, unchanged; built into the executable, the list and the origin of each in <a href="https://github.com/ape-squared/Block-Viewer/blob/main/crates/block-viewer/assets/dictionaries/README.md">README.md</a>)</td>
+<td>Hunspell spelling dictionaries of ten languages (wooorm/dictionaries, commit <code>8cfea406</code>, unchanged; built into the executable, the list and the origin of each in <a href="crates/block-viewer/assets/dictionaries/README.md">README.md</a>)</td>
 <td><code>crates/block-viewer/assets/dictionaries/</code></td>
 <td>Their own licences, each next to its dictionary (<code>LICENSE.txt</code>) and shipped in <code>assets/dictionaries/</code>: MIT AND BSD (English), MPL-2.0 (French), GPL-2.0 OR GPL-3.0 (German), GPL-3.0 OR LGPL-3.0 OR MPL-1.1 (Spanish), GPL-3.0 OR LGPL-3.0 OR MPL-2.0 (Polish), LGPL-3.0 OR MPL-2.0 (Portuguese), BSD-3-Clause (Russian), GPL-2.0 OR LGPL-2.1 OR MPL-1.1 (Danish)</td>
 </tr>
 <tr>
-<td>Second Life glossary of the Legacy Viewer&rsquo;s dictionaries (<code>sl.dic</code>) and its auto-replace lists (<code>indra/newview/app_settings/autoreplace.xml</code>, unchanged)</td>
+<td>Second Life glossary of Firestorm&rsquo;s dictionaries (<code>sl.dic</code>) and its auto-replace lists (<code>indra/newview/app_settings/autoreplace.xml</code>, unchanged)</td>
 <td><code>crates/block-viewer/assets/dictionaries/sl/</code>, <code>crates/block-viewer/assets/autoreplace.xml</code></td>
 <td>Originally LGPL 2.1, distributed here under GPL-3.0-or-later as described above</td>
 </tr>
 <tr>
 <td>LSL preprocessor rules from Modular Systems / Firestorm <code>indra/newview/fslslpreproc.cpp</code></td>
 <td><code>crates/block-viewer/src/ui/scripts/preprocessor/</code></td>
-<td>BSD-3-Clause (<a href="https://github.com/ape-squared/Block-Viewer/blob/main/crates/block-viewer/assets/lsl/PREPROCESSOR-LICENSE.txt">notice</a>), retained alongside this GPL-3.0-or-later adaptation</td>
+<td>BSD-3-Clause (<a href="crates/block-viewer/assets/lsl/PREPROCESSOR-LICENSE.txt">notice</a>), retained alongside this GPL-3.0-or-later adaptation</td>
 </tr>
 <tr>
 <td>Colour and dithering code of egui-wgpu&rsquo;s <code>egui.wgsl</code> — Copyright © Emil Ernerfeldt and the egui contributors</td>
@@ -274,6 +698,91 @@ the pack does not include.</p>
 <h2 id="rust-dependencies">Rust dependencies</h2>
 <p>The crates used by Block Viewer (see <code>Cargo.lock</code>) are under licenses
 compatible with the GPL version 3 (mostly MIT and/or Apache-2.0).</p>
+<h2 id="jpeg-2000-decoder-neo-j2k-and-openjpeg">JPEG 2000 decoder (neo-j2k and OpenJPEG)</h2>
+<p>The texture decoder, <code>crates/block-j2k/</code>, is a Rust port of neo-j2k by Anne
+Skydancer (https://github.com/anne-skydancer/neo-j2k, revision <code>16eb836d</code>),
+a C++ decoder derived from OpenJPEG 2.5.4
+(https://github.com/uclouvain/openjpeg). Each ported file names the files it
+follows and keeps their copyright notices at its top: <code>src/header.rs</code>,
+<code>decode.rs</code>, <code>tile.rs</code>, <code>t2.rs</code>, <code>t1.rs</code>, <code>t1_luts.rs</code>, <code>dwt.rs</code> and <code>mct.rs</code>.
+Both are under the BSD 2-Clause License; this port is distributed under
+GPL-3.0-or-later with the rest of Block Viewer, and their notices follow.</p>
+<p>neo-j2k:</p>
+<pre><code class="language-text">BSD 2-Clause License
+
+Copyright (c) 2026, Anne Skydancer (neo-j2k)
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+</code></pre>
+<p>OpenJPEG, whose code neo-j2k ports (the ported files carry these notices as
+well):</p>
+<pre><code class="language-text">The copyright in this software is being made available under the 2-clauses
+BSD License, included below. This software may be subject to other third
+party and contributor rights, including patent rights, and no such rights
+are granted under this license.
+
+Copyright (c) 2002-2014, Universite catholique de Louvain (UCL), Belgium
+Copyright (c) 2002-2014, Professor Benoit Macq
+Copyright (c) 2003-2014, Antonin Descampe
+Copyright (c) 2003-2009, Francois-Olivier Devaux
+Copyright (c) 2005, Herve Drolon, FreeImage Team
+Copyright (c) 2002-2003, Yannick Verschueren
+Copyright (c) 2001-2003, David Janssens
+Copyright (c) 2011-2012, Centre National d'Etudes Spatiales (CNES), France
+Copyright (c) 2012, CS Systemes d'Information, France
+Copyright (c) 2006-2007, Parvatha Elangovan
+Copyright (c) 2008, Jerome Fimes, Communications &amp; Systemes &lt;jerome.fimes@c-s.fr&gt;
+Copyright (c) 2010-2011, Kaori Hagihara
+Copyright (c) 2008, 2011-2012, Centre National d'Etudes Spatiales (CNES), FR
+Copyright (c) 2017, IntoPIX SA &lt;support@intopix.com&gt;
+Copyright (c) 2003-2007, Francois-Olivier Devaux
+Copyright (c) 2007, Callum Lerwick &lt;seg@haxxed.com&gt;
+Copyright (c) 2007, Jonathan Ballard &lt;dzonatas@dzonux.net&gt;
+Copyright (c) 2012, Carl Hetherington
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS `AS IS'
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.
+</code></pre>
 <h2 id="hidapi">HIDAPI</h2>
 <p>The MIT-licensed <code>hidapi</code> Rust crate bundles native HIDAPI for SpaceMouse
 input. That native code is distributed here under its BSD-style license
@@ -377,6 +886,462 @@ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
 THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
+<h2 id="amd-fidelityfx-cas">AMD FidelityFX CAS</h2>
+<p>The world upscale in <code>crates/block-render/src/shaders/rlva_resolution.wgsl</code>
+is derived from FidelityFX CAS&rsquo;s <code>CasFilter</code> scaling path:
+<a href="https://github.com/GPUOpen-Effects/FidelityFX-CAS/blob/master/ffx-cas/ffx_cas.h">https://github.com/GPUOpen-Effects/FidelityFX-CAS/blob/master/ffx-cas/ffx_cas.h</a>.
+The sharpening of <code>crates/block-render/src/shaders/post.wgsl</code> follows the
+same filter&rsquo;s no-scaling path as Firestorm ships it
+(<code>indra/newview/app_settings/shaders/class1/deferred/CASF.glsl</code>), whose
+notice adds: Copyright (c) 2021 Advanced Micro Devices, Inc.; Copyright (c)
+2014 Michal Drobot (for concepts used in &ldquo;FLOAT APPROXIMATIONS&rdquo;).</p>
+<p>Copyright (c) 2017-2019 Advanced Micro Devices, Inc. All rights reserved.</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</p>
+<h2 id="dlss_wgpu">dlss_wgpu</h2>
+<p>The wgpu side of the optional DLSS upscaler in
+<code>crates/block-render/src/dlss.rs</code> (built only with the <code>dlss</code> feature)
+follows the <code>dlss_wgpu</code> crate: <a href="https://github.com/bevyengine/dlss_wgpu">https://github.com/bevyengine/dlss_wgpu</a>,
+dual-licensed MIT OR Apache-2.0, used here under MIT. Its notice names no
+copyright holder; it is credited to the dlss_wgpu contributors.</p>
+<p>Copyright (c) the dlss_wgpu contributors.</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+<h2 id="nvidia-streamline">NVIDIA Streamline</h2>
+<p>The <code>sl</code> module of <code>crates/block-render/src/dlss.rs</code> (built only with the
+<code>dlss</code> feature) restates, in Rust, the names, values and structure layouts
+of NVIDIA Streamline&rsquo;s public headers (v2.14.16: the core API and types,
+the DLSS feature, the Vulkan helpers):
+<a href="https://github.com/NVIDIA-RTX/Streamline">https://github.com/NVIDIA-RTX/Streamline</a>, MIT. None of NVIDIA&rsquo;s binaries
+is in this program: the user installs them (docs/DLSS.md).</p>
+<p>Copyright (c) 2022-2024 NVIDIA CORPORATION. All rights reserved</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+<h2 id="vulkan-gltf-pbr-by-sascha-willems">Vulkan glTF PBR by Sascha Willems</h2>
+<p>The physically based shading of <code>crates/block-render/src/shaders/common.wgsl</code>,
+<code>env.wgsl</code>, <code>object.wgsl</code> and the prefiltered radiance of <code>probe_filter.wgsl</code>
+follow Firestorm&rsquo;s <code>deferredUtil.glsl</code> and <code>radianceGenF.glsl</code>
+(<code>indra/newview/app_settings/shaders/</code>), parts of which are taken from Sascha
+Willems&rsquo; Vulkan glTF reference implementation
+(<a href="https://github.com/SaschaWillems/Vulkan-glTF-PBR">https://github.com/SaschaWillems/Vulkan-glTF-PBR</a>), MIT License:</p>
+<p>Copyright (c) 2018 Sascha Willems</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+<h2 id="triplanar-mapping-by-inigo-quilez">Triplanar mapping by Inigo Quilez</h2>
+<p>The triplanar mapping of the PBR terrain in
+<code>crates/block-render/src/shaders/env.wgsl</code> follows Firestorm&rsquo;s
+<code>pbrterrainUtilF.glsl</code>, adapted from Inigo Quilez&rsquo; example shader
+(<a href="https://www.shadertoy.com/view/MtsGWH">https://www.shadertoy.com/view/MtsGWH</a>), MIT License:</p>
+<p>Copyright © 2015 Inigo Quilez</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+<h2 id="tileable-volume-noise-by-sebastien-hillaire">Tileable volume noise by Sébastien Hillaire</h2>
+<p>The cloud noise generators of <code>crates/block-render/src/shaders/clouds.wgsl</code>
+(<code>gen_base</code>, <code>gen_detail</code>) and their CPU port
+<code>crates/block-render/src/clouds_noise.rs</code>, with the noise file it writes
+(<code>assets/clouds/cloud_noise.bin</code>), follow the octaves and weights of Sébastien
+Hillaire&rsquo;s TileableVolumeNoise
+(<a href="https://github.com/sebh/TileableVolumeNoise">https://github.com/sebh/TileableVolumeNoise</a>), MIT License:</p>
+<p>Copyright(c) 2017 Sébastien Hillaire</p>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+<h2 id="pose-stand-by-cinder-roxley">Pose stand by Cinder Roxley</h2>
+<p>The pose stand (<code>crates/block-viewer/src/pose_stand.rs</code>,
+<code>ui/pose_stand.rs</code>, <code>app/pose_stand.rs</code>) is a port of Firestorm&rsquo;s
+<code>newview/fsfloaterposestand.cpp</code>, <code>fsfloaterposestand.h</code>, <code>fspose.cpp</code> and
+<code>fspose.h</code>, which are not LGPL: their author released them under the Beer-Ware Licence (Revision 42),
+whose only condition is to retain this notice, kept here and at the top of
+the three Block files:</p>
+<p>&ldquo;THE BEER-WARE LICENSE&rdquo; (Revision 42):
+Cinder Roxley wrote this file. As long as you retain this notice you can do
+whatever you want with this stuff. If we meet some day, and you think this
+stuff is worth it, you can buy me a beer in return <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#105;&#110;&#100;&#101;&#114;&#46;&#114;&#111;&#120;&#108;&#101;&#121;&#64;&#112;&#104;&#111;&#101;&#110;&#105;&#120;&#118;&#105;&#101;&#119;&#101;&#114;&#46;&#99;&#111;&#109;">&#99;&#105;&#110;&#100;&#101;&#114;&#46;&#114;&#111;&#120;&#108;&#101;&#121;&#64;&#112;&#104;&#111;&#101;&#110;&#105;&#120;&#118;&#105;&#101;&#119;&#101;&#114;&#46;&#99;&#111;&#109;</a></p>
+<h2 id="desktop-notifications-by-katharine-berry-greg-hendrickson-and-discrete-dreamscape">Desktop notifications by Katharine Berry, Greg Hendrickson and Discrete Dreamscape</h2>
+<p>The system notifications (<code>crates/block-viewer/src/system_notify.rs</code>,
+<code>app/attention.rs</code>, <code>world/attention.rs</code>) follow Firestorm&rsquo;s
+<code>newview/growlmanager.cpp</code>, <code>growlnotifierwin.cpp</code> and
+<code>desktopnotifierlinux.cpp</code>, which are not LGPL: their authors released them
+under the 3-clause BSD licence. Their notices are kept here and at the top of
+<code>world/attention.rs</code> (the first) and of <code>system_notify.rs</code> (the other two).</p>
+<p><code>growlmanager.cpp</code>:</p>
+<p>Copyright (c) 2010 Katharine Berry All rights reserved.</p>
+<p>Redistribution and use in source and binary forms, with or
+without modification, are permitted provided that the following
+conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following
+disclaimer in the documentation and/or other materials provided
+with the distribution.</li>
+<li>Neither the name Katharine Berry nor the names of any contributors
+may be used to endorse or promote products derived from this
+software without specific prior written permission.</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY KATHARINE BERRY AND CONTRIBUTORS &ldquo;AS IS&rdquo;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL KATHARINE BERRY OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.</p>
+<p><code>growlnotifierwin.cpp</code>:</p>
+<p>Copyright (c) 2009</p>
+<p>Greg Hendrickson (LordGregGreg Back). All rights reserved.</p>
+<p>Redistribution and use in source and binary forms, with or
+without modification, are permitted provided that the following
+conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following
+disclaimer in the documentation and/or other materials provided
+with the distribution.</li>
+<li>Neither the name Modular Systems nor the names of its contributors
+may be used to endorse or promote products derived from this
+software without specific prior written permission.</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY MODULAR SYSTEMS AND CONTRIBUTORS &ldquo;AS IS&rdquo;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL MODULAR SYSTEMS OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.</p>
+<p><code>desktopnotifierlinux.cpp</code>:</p>
+<p>Copyright (c) 2010 Discrete Dreamscape All rights reserved.</p>
+<p>Redistribution and use in source and binary forms, with or
+without modification, are permitted provided that the following
+conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following
+disclaimer in the documentation and/or other materials provided
+with the distribution.</li>
+<li>Neither the name Discrete Dreamscape nor the names of its contributors
+may be used to endorse or promote products derived from this
+software without specific prior written permission.</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY DISCRETE DREAMSCAPE AND CONTRIBUTORS &ldquo;AS IS&rdquo;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL DISCRETE DREAMSCAPE OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.</p>
+<h2 id="stream-title-display-by-katharine-berry-and-cinder-roxley">Stream title display by Katharine Berry and Cinder Roxley</h2>
+<p>The telling of the radio&rsquo;s title in chat (<code>tell_stream_title</code> in
+<code>crates/block-viewer/src/app.rs</code>) follows Firestorm&rsquo;s
+<code>newview/streamtitledisplay.cpp</code>, which is not LGPL: its authors released it
+under the 3-clause BSD licence. Its notice is kept here and above that
+function:</p>
+<p>Copyright (c) 2010 Katharine Berry All rights reserved.
+Copyright (c) 2013 Cinder Roxley <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#105;&#110;&#100;&#101;&#114;&#46;&#114;&#111;&#120;&#108;&#101;&#121;&#64;&#112;&#104;&#111;&#101;&#110;&#105;&#120;&#118;&#105;&#101;&#119;&#101;&#114;&#46;&#99;&#111;&#109;">&#99;&#105;&#110;&#100;&#101;&#114;&#46;&#114;&#111;&#120;&#108;&#101;&#121;&#64;&#112;&#104;&#111;&#101;&#110;&#105;&#120;&#118;&#105;&#101;&#119;&#101;&#114;&#46;&#99;&#111;&#109;</a></p>
+<p>Redistribution and use in source and binary forms, with or
+without modification, are permitted provided that the following
+conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following
+disclaimer in the documentation and/or other materials provided
+with the distribution.</li>
+<li>Neither the name Katharine Berry nor the names of any contributors
+may be used to endorse or promote products derived from this
+software without specific prior written permission.</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY KATHARINE BERRY AND CONTRIBUTORS &ldquo;AS IS&rdquo;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL KATHARINE BERRY OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.</p>
+<h2 id="chat-bar-command-line-by-modular-systems">Chat bar command line by Modular Systems</h2>
+<p>The chat bar&rsquo;s commands (<code>crates/block-viewer/src/cmdline/</code>,
+<code>app/chat_commands.rs</code>) are a port of Firestorm&rsquo;s
+<code>newview/chatbar_as_cmdline.cpp</code>, which is not LGPL: Modular Systems released
+it under the 3-clause BSD licence. Its notice is kept here and at the top of
+<code>cmdline/mod.rs</code>. The LSL preprocessor
+(<code>crates/block-viewer/src/ui/scripts/preprocessor/</code>), a port of
+<code>newview/fslslpreproc.cpp</code>, is under the same notice, word for word, also
+kept in
+<a href="crates/block-viewer/assets/lsl/PREPROCESSOR-LICENSE.txt">PREPROCESSOR-LICENSE.txt</a>:</p>
+<p>Copyright (c) 2010</p>
+<p>Modular Systems All rights reserved.</p>
+<p>Redistribution and use in source and binary forms, with or
+without modification, are permitted provided that the following
+conditions are met:</p>
+<ol>
+<li>Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.</li>
+<li>Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following
+disclaimer in the documentation and/or other materials provided
+with the distribution.</li>
+<li>Neither the name Modular Systems nor the names of its contributors
+may be used to endorse or promote products derived from this
+software without specific prior written permission.</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY MODULAR SYSTEMS AND CONTRIBUTORS &ldquo;AS IS&rdquo;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL MODULAR SYSTEMS OR CONTRIBUTORS
+BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGE.</p>
+<h2 id="contact-set-windows-by-cinder-roxley">Contact set windows by Cinder Roxley</h2>
+<p>The contact sets panel, the editor of a set and the &ldquo;Add to contact set&rdquo; list
+(<code>crates/block-viewer/src/ui/people/sets.rs</code>, <code>ui/contacts.rs</code>,
+<code>ui/contacts/set_editor.rs</code>, <code>ui/context.rs</code>, <code>ui/context/entries.rs</code>,
+<code>world/contact_sets/notices.rs</code>) follow Firestorm&rsquo;s
+<code>newview/fspanelcontactsets.cpp</code>, <code>fsfloatercontactsetconfiguration.cpp</code> and
+<code>fsfloateraddtocontactset.cpp</code>, which are not LGPL: their author released
+them under the Boost Software License, Version 1.0. Its notice, the same in
+the three files, is kept here and at the top of <code>ui/people/sets.rs</code> and
+<code>ui/contacts/set_editor.rs</code>:</p>
+<p>(C) 2013 Cinder Roxley @ Second Life <a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#99;&#105;&#110;&#100;&#101;&#114;&#46;&#114;&#111;&#120;&#108;&#101;&#121;&#64;&#112;&#104;&#111;&#101;&#110;&#105;&#120;&#118;&#105;&#101;&#119;&#101;&#114;&#46;&#99;&#111;&#109;">&#99;&#105;&#110;&#100;&#101;&#114;&#46;&#114;&#111;&#120;&#108;&#101;&#121;&#64;&#112;&#104;&#111;&#101;&#110;&#105;&#120;&#118;&#105;&#101;&#119;&#101;&#114;&#46;&#99;&#111;&#109;</a></p>
+<p>Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the &ldquo;Software&rdquo;) to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:</p>
+<p>The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.</p>
+<h2 id="smaa">SMAA</h2>
+<p>The anti-aliasing of <code>crates/block-render/src/shaders/smaa.wgsl</code> is a WGSL port
+of SMAA (<a href="https://www.iryoku.com/smaa/">https://www.iryoku.com/smaa/</a>) as Firestorm ships it, and
+<code>crates/block-render/src/smaa/area.bin</code> and <code>search.bin</code> are its precomputed
+lookup textures. The full notice is in
+<a href="crates/block-render/src/smaa/LICENSE-SMAA.txt">LICENSE-SMAA.txt</a>:</p>
+<p>Copyright (C) 2013 Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando
+Navarro and Diego Gutierrez. MIT License (its authors state that the notice
+need not be included in binary distributions; it is kept here all the same).</p>
+<h2 id="currency-symbol-by-arminweatherwax">Currency symbol by arminweatherwax</h2>
+<p>The symbol an OpenSim grid or region names in place of &ldquo;L$&rdquo;
+(<code>crates/block-i18n/src/lib.rs</code>, followed by
+<code>crates/block-viewer/src/app/buy_currency.rs</code>) follows Firestorm&rsquo;s
+<code>llcommon/tea.cpp</code> and <code>tea.h</code>, which are not LGPL: their author released
+them under the Boost Software License, Version 1.0. Its notice is kept here
+and at the top of <code>crates/block-i18n/src/lib.rs</code>:</p>
+<p>Copyright (C) 2012 arminweatherwax</p>
+<p>Boost Software License - Version 1.0 - August 17th, 2003</p>
+<p>Permission is hereby granted, free of charge, to any person or organization
+obtaining a copy of the software and accompanying documentation covered by
+this license (the &ldquo;Software&rdquo;) to use, reproduce, display, distribute,
+execute, and transmit the Software, and to prepare derivative works of the
+Software, and to permit third-parties to whom the Software is furnished to
+do so, all subject to the following:</p>
+<p>The copyright notices in the Software and this entire statement, including
+the above license grant, this restriction and the following disclaimer,
+must be included in all copies of the Software, in whole or in part, and
+all derivative works of the Software, unless such copies or derivative
+works are solely in the form of machine-executable object code generated by
+a source language processor.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE AND NON-INFRINGEMENT. IN NO EVENT
+SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
+FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.</p>
+<h2 id="apache-license-20-code">Apache License 2.0 code</h2>
+<p>The parts below are under the Apache License, Version 2.0
+(<a href="http://www.apache.org/licenses/LICENSE-2.0">http://www.apache.org/licenses/LICENSE-2.0</a>; its text is also in
+<a href="THIRD-PARTY-LICENSES.md">THIRD-PARTY-LICENSES.md</a>). All of them are
+changed: rewritten in WGSL and Rust.</p>
+<ul>
+<li>Screen space shadows of Bend Studio: Copyright 2023 Sony Interactive
+  Entertainment.</li>
+<li>Spherical caps&rsquo; intersection and cone specular occlusion of Filament:
+  Copyright (C) 2018 The Android Open Source Project.</li>
+<li>Irradiance filtering of the Khronos glTF Sample Viewer, and the Khronos
+  PBR Neutral tone mapper: by The Khronos Group and their contributors.</li>
+<li>The OpenXR set-up (<code>crates/block-render/src/xr_device.rs</code>), which follows
+  <code>examples/vulkan.rs</code> of the openxrs crate, by Benjamin Saunders and its
+  contributors (MIT OR Apache-2.0, used here under Apache-2.0).</li>
+</ul>
+<h2 id="mit-notices">MIT notices</h2>
+<p>The code and data below are under the MIT License. Their copyright notices
+are these, each with the permission notice that follows the list:</p>
+<ul>
+<li>XeGTAO: Copyright (C) 2016-2021, Intel Corporation</li>
+<li>AMD FidelityFX Super Resolution 3.1: Copyright (C) 2024 Advanced Micro
+  Devices, Inc.</li>
+<li>BakingLab (the ACES fit): Copyright (c) 2016 MJP</li>
+<li>Tabler Icons: Copyright (c) 2020-2026 Paweł Kuna</li>
+<li>SLua keyword definitions (secondlife/lsl-definitions): Copyright (c) 2025
+  Linden Research, Inc.</li>
+</ul>
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &ldquo;Software&rdquo;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:</p>
+<p>The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.</p>
+<p>THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</p>
+<h2 id="tycho-2-catalogue">Tycho-2 Catalogue</h2>
+<p>The star table and the Milky Way map (<code>assets/stars/</code>) are made from the
+Tycho-2 Catalogue under the BSD 2-Clause License
+(<a href="assets/stars/LICENSE-TYCHO2.md">LICENSE-TYCHO2.md</a>):</p>
+<p>Copyright 2000 Høg E., Fabricius C., Makarov V.V., Urban S., Corbin T.,
+Wycoff G., Bastian U., Schwekendiek P., Wicenec A.</p>
+<p>Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:</p>
+<ol>
+<li>
+<p>Redistributions of source code must retain the above copyright notice,
+   this list of conditions and the following disclaimer.</p>
+</li>
+<li>
+<p>Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.</p>
+</li>
+</ol>
+<p>THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &ldquo;AS IS&rdquo;
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE
+LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+POSSIBILITY OF SUCH DAMAGE.</p>
+<h2 id="hammersley-points">Hammersley points</h2>
+<p>The Hammersley points of
+<code>crates/block-render/src/shaders/probe_filter.wgsl</code> follow, through
+Firestorm&rsquo;s <code>irradianceGenF.glsl</code> and <code>radianceGenF.glsl</code>, &ldquo;Hammersley Points
+on the Hemisphere&rdquo; by Holger Dammertz
+(<a href="http://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html">http://holger.dammertz.org/stuff/notes_HammersleyOnHemisphere.html</a>),
+Creative Commons Attribution 3.0
+(<a href="https://creativecommons.org/licenses/by/3.0/">https://creativecommons.org/licenses/by/3.0/</a>). Changed: translated to
+WGSL, with an adapted interface.</p>
       </article>
     </div>
   </main>
@@ -386,7 +1351,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>
