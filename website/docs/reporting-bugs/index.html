@@ -7,6 +7,7 @@
   <meta name="description" content="Reporting bugs — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/reporting-bugs/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/reporting-bugs/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Reporting bugs — Block Viewer">
   <meta name="twitter:description" content="Reporting bugs — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -74,11 +74,24 @@
         <h1>Reporting bugs</h1>
         <p>&ldquo;Report a bug&rdquo;, in the top bar, the Help menu and on the login screen, opens
 the project&rsquo;s
-<a href="https://github.com/ape-squared/Block-Viewer/issues/new/choose">GitHub issue forms</a>
+<a href="https://github.com/Aurora-Viewer/Aurora-Viewer/issues/new/choose">GitHub issue forms</a>
 in the browser. The tester needs a GitHub account, chooses the bug report
 template and fills it in on GitHub. &ldquo;Copy trace&rdquo; and &ldquo;Open report folder&rdquo;,
 in the crash window, give the full technical details, to review before
 sharing them (the full trace may contain personal paths).</p>
+<h2 id="fake-fixes-in-the-comments">Fake fixes in the comments</h2>
+<p><strong>The team never hands out a fix or a tool as a download.</strong> A test build
+only ever comes from a
+<a href="https://github.com/Aurora-Viewer/Aurora-Viewer/releases">release page of the repository</a>,
+named on the issue by a team member (the &ldquo;Member&rdquo; badge beside their name).
+A comment that offers a file to download as a &ldquo;fix&rdquo; or a &ldquo;diagnostic tool&rdquo;
+(a zip on a file-sharing site, a chat attachment, a shortened link), above
+all from an account you do not know, is malware: do not open it, and ask on
+the issue when in doubt. If you ran it: delete it, run a full scan with
+your antivirus and change the passwords saved on that PC. The Issue lure
+guard workflow hides such comments when a new account writes them and warns
+the reporter (<a href="../HUMANS.md">HUMANS.md</a>, &ldquo;Issue lure guard&rdquo;); it does not
+catch everything.</p>
 <h2 id="crash-reports">Crash reports</h2>
 <p>After a crash, &ldquo;Send a crash report&rdquo; in the standalone window shows the
 issue to publish: exactly <code>public-report.md</code> (below), preceded by what the
@@ -140,40 +153,104 @@ triage.</p>
   panic&rsquo;s stack.</li>
 <li><strong>Exit code</strong>, when the watcher saw the end, with its usual meaning:
   <code>0x00000001</code> is what Task Manager&rsquo;s End task gives (often after a
-  freeze), <code>0xC0000409</code> a fast fail (abort, out of memory), <code>0xC00000FD</code>
-  a stack overflow.</li>
+  freeze), <code>0xCFFFFFFF</code> that Windows ended a viewer it judged not
+  responding (the &ldquo;Close the program&rdquo; of a window marked &ldquo;Not
+  responding&rdquo;), <code>0xC0000409</code> a fast fail (abort, out of memory),
+  <code>0xC00000FD</code> a stack overflow.</li>
 <li><strong>End of session</strong>, when the watcher did not see it (it stopped with the
   viewer): the duration then comes from the last sign of life (<code>alive.txt</code>,
   every 5 s), and a Windows start right after it says the system went down
   (system crash, power loss). A shutdown or restart of Windows itself is
   heard by the watcher and never reported. On Linux, a viewer stopped by
   SIGTERM, SIGHUP or SIGINT (log out, shutdown, a closed terminal, Ctrl+C)
-  is not reported either.</li>
-<li><strong>Window</strong>: answering until the end, or not answering for the last N s.</li>
+  is not reported either. Nor is a new version that an update&rsquo;s helper
+  ended before its first frame and rolled back, the previous version
+  coming back with its &ldquo;did not complete&rdquo; notice; a rollback that could
+  not restore the previous version is still reported.</li>
+<li><strong>Window</strong>: answering until the end, or not answering for the last N s.
+  A window that came out of a freeze in the last 60 s reads &ldquo;answering
+  again M s before the end, after not answering for about N s&rdquo;: Windows
+  may still end a window it took for hung after it answers again (exit
+  code <code>0xCFFFFFFF</code>), and without it the report would say it answered
+  until the end. The end is when the watcher saw the viewer stop; with no
+  watcher (Linux) it is the viewer&rsquo;s last note, written every 5 s, so M
+  can read up to 5 s low (0 for a session ended within 5 s of the window
+  answering again).</li>
 <li><strong>GPU device lost</strong>: the renderer&rsquo;s device-lost callback fired (driver
   reset, GPU removed).</li>
+<li><strong>Risk factors</strong> (GPU loss or stall only): what was stacked up, from
+  what the report already has: the heavy effects first (contact shadows,
+  GTAO, SSR…), video-memory headroom of 10 % or less, an overlay hook, a
+  region change in the last 60 s, then the preset, driver and session
+  length. A list, not a diagnosis: no rating comes with it, since the order
+  is a guess at weight and no crash statistics back it yet.</li>
 <li><strong>GPU work at the loss</strong>: the frame last submitted to the card and the
   last one it finished, each with its age at the loss, and what that says:
   a hang (the last frame not finished 0.5 s or more after its submission:
   the driver reset the card; a real hang on an RTX 5070 Ti was declared
   1.1 s after), a fault the driver found in a frame&rsquo;s work (the loss within
   0.1 s of the submission, or after the frame ended), or undecided between
-  the two. Frame numbers and ages only.</li>
+  the two. Frame numbers and ages only. It describes the loss that began
+  the end of the session: the first of the last losses less than five
+  minutes apart, not a recovery&rsquo;s new device lost after it.</li>
+<li><strong>GPU work at the later losses</strong>: when the viewer recovered (or tried
+  to) and the card was lost again, each later loss in the same words,
+  numbered (<code>loss 2: …</code>). &ldquo;nothing submitted yet (lost while starting)&rdquo;
+  there is a recovery whose new device was lost before its first frame.</li>
+<li><strong>Open files at the loss</strong> (Linux): how many files the viewer had open
+  when the card was lost, against its open-file limit, and what held them
+  (<code>812 of 1024 (sockets 690, sync files 3, files 119)</code>). At the limit,
+  Mesa reports the descriptor it could not get as &ldquo;out of memory&rdquo; and the
+  card is lost, so the row tells that apart from video memory that ran out
+  (#2970). Counts only, never a file name.</li>
 <li><strong>GPU recoveries</strong>: the graphics card resets the viewer recovered from
-  during the session (<code>BLOCK_GPU_RECOVERY=1</code>), how many, and for the first
+  during the session (Preferences › Graphics, on by default), how many, and for the first
   five when in the session, how long the recovery took and whether it came
   back with the safe graphics. Only shown when the session ended badly later.</li>
 <li><strong>Overlay hooks</strong>: the overlay or capture programs that injected their
   hook into the viewer during the session (Discord, Steam, RivaTuner, OBS
-  game capture), named from the viewer&rsquo;s fixed list only.</li>
-<li><strong>Vulkan layers on offer</strong>: the <code>VK_LAYER_*</code> names the Vulkan loader offers
-  to the viewer, noted at the very start, so a crash while Vulkan starts has
-  them too.</li>
+  game capture), named from the viewer&rsquo;s fixed list only (Windows).</li>
+<li><strong>Overlay hooks at GPU loss</strong>: the known hooks loaded when the first GPU
+  loss of the session happened, recovered from or not, or <code>none loaded</code>
+  (Windows).</li>
+<li><strong>Vulkan layers installed</strong>: the <code>VK_LAYER_*</code> names the Vulkan loader
+  lists, noted at the very start, so a crash while Vulkan starts has them
+  too. A listed layer was not necessarily enabled. <strong>Vulkan layers eligible
+  (known ones)</strong>: those of the viewer&rsquo;s known list that no variable or
+  loader filter turned off, which still does not prove they ran.</li>
 <li><strong>GPU errors</strong>: the errors wgpu reported, first of each in the order they
-  came: <code>out-of-memory</code> or the wgpu operation that failed
-  (<code>Queue::write_buffer</code>). Their messages stay in the local log.</li>
+  came, with their count, ten at most: <code>out-of-memory</code>, with the call when
+  the log names it (<code>out-of-memory in Device::create_bind_group (x2)</code>), or
+  the wgpu operation that failed (<code>Queue::write_buffer (x155)</code>). On a GPU
+  loss with none, the row says so. Their messages stay local: in the log,
+  and up to 50 distinct ones with their labels, counts and age in
+  <code>gpu-errors-private.txt</code>.</li>
+<li><strong>OS GPU reset records</strong> (GPU loss or stall, or when the OS recorded
+  something): what the operating system noted of a GPU reset from two
+  minutes before to five minutes after the session&rsquo;s end. Linux: the kernel
+  lines of a GPU driver (<code>journalctl</code>, else <code>dmesg</code>), published as fixed
+  labels (<code>amdgpu timeout</code>, <code>DRM reset</code>). Windows: Display 4101 and
+  LiveKernelEvent 141 / 117 / 1a8, with their times. The row also says
+  whether the query worked: collected, partial (one event channel
+  unavailable), incomplete (a cap reached) or not collected and why. The
+  kernel lines, event text, TDR / HAGS / MPO registry values and WATCHDOG
+  dump names stay local; the registry values and dumps are read when the
+  report is built and may have changed since the crash. The queries share
+  one two-second budget.</li>
+<li><strong>XR runtime</strong>: the VR runtime of the session, as a fixed name (SteamVR,
+  Meta, Virtual Desktop, Monado, Windows Mixed Reality or other), and
+  whether it created the Vulkan device. Only shown when one was loaded.</li>
 <li><strong>Last state</strong>: screen, frame rate, frame time, window size, graphics
-  preset, memory, video memory used / budget, texture memory pressure,
+  preset, memory (the viewer&rsquo;s working set, and what it has committed,
+  resident or paged out), the PC&rsquo;s memory (available / total, and on
+  Windows the commit charge of all programs against its limit, RAM and
+  page file: at the limit every allocation fails, so an out of memory with
+  a viewer far below it means another program filled the PC), video
+  memory used / budget, the tightest video memory
+  headroom of the last 60 seconds (the driver&rsquo;s budget less what it
+  counted for the viewer, in MB, negative while the viewer was past its
+  budget: a card shared with another program, where the driver moves
+  memory out and the frames slow down together), texture memory pressure,
   objects, avatars, regions, as noted every 2 seconds, and the swapchain
   recreations of the last 10 seconds (window resizes among them), frozen
   when the graphics card is lost. It also tells the cause of a GPU loss
@@ -225,13 +302,32 @@ inlined functions included, to functions and source lines. It then:</p>
   the process start and the system modules are skipped, so the same crash
   keeps its signature across versions and offsets. Without symbols
   (development build, release older than the symbols), the signature is the
-  build&rsquo;s debug id and its first offsets;</li>
+  build&rsquo;s debug id and its first offsets. A stack with no frame of the
+  viewer at all (a thread of another program&rsquo;s DLL loaded in the process)
+  is signed by that module&rsquo;s first three offsets and its debug or code ID.
+  This groups the same DLL crashing at the same place across viewer builds.
+  If both IDs are missing, the report needs manual duplicate triage;</li>
 <li>when an open issue already has the same signature, comments there with
   the new occurrence (version, system, GPU) and closes the new issue as its
   duplicate; otherwise renames the issue <code>Crash: &lt;kind&gt; in &lt;function&gt;</code> and
   sets the Bug type;</li>
 <li>adds the <code>crash-triaged</code> label to the issue it signed.</li>
 </ul>
+<p>A GPU loss (<code>GPU device lost</code>, <code>GPU device lost at startup</code>) or an
+<code>Unexpected shutdown</code> is signed differently, since its stack shows the
+driver or the last state seen, not the cause. Its signature is the card
+family from the GPU row (<code>NVIDIA RTX 30</code>, <code>AMD RX 9000</code>, <code>AMD integrated</code>,
+<code>Intel Arc</code>, <code>Apple M2</code>, with <code>laptop</code> for a laptop chip) and the system
+(Windows, macOS, Linux). A GPU loss adds the work the card had in hand
+(<code>hang</code>, <code>fault</code>, <code>at startup</code>, from the &ldquo;GPU work at the loss&rdquo; row). An
+unexpected shutdown adds how it ended (system restarted, viewer and
+watcher stopped together, ended from outside, or the exit code) and the
+window (never shown, not answering, answering). The version, the driver
+and the model inside the family stay out, so the reports of one group
+land on one issue, renamed for example
+<code>Crash: GPU device lost, NVIDIA RTX 30, hang (Windows)</code>. The comment of
+each duplicate on it also gives its risk factors (the settings that were
+on), so what tells the reports of a group apart stays visible.</p>
 <p>The signature lives in a hidden comment, the last line of the triage
 section. An open issue is a reference only when it carries the
 <code>crash-triaged</code> label (the workflow or a maintainer sets it; a reporter
@@ -344,7 +440,7 @@ The <code>public</code> subfolder contains the chosen text and, if included,
 local diagnostics and must never be attached to a public issue. Nothing
 leaves the PC besides the text of the issue: GitHub&rsquo;s API takes no
 attachment, so in both modes the viewer opens the <code>public</code> folder and the
-tester drags <code>screenshot.png</code> into the issue themselves. The viewer runs no
+tester drags <code>screenshot.png</code> into the issue themselves. Block runs no
 server of its own for the reports.</p>
 <hr />
 <p><em>Deeper protocol, offline-validation, and contributor-depth sections are omitted here so this page stays readable.</em></p>
@@ -357,7 +453,8 @@ server of its own for the reports.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

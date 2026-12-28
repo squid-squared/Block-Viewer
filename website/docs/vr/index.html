@@ -7,6 +7,7 @@
   <meta name="description" content="Experimental VR scene viewing — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/vr/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/vr/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Experimental VR scene viewing — Block Viewer">
   <meta name="twitter:description" content="Experimental VR scene viewing — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -72,18 +72,11 @@
       <article class="prose docs-article">
         <p class="eyebrow">For testers</p>
         <h1>Experimental VR scene viewing</h1>
-        <p>Use the bottom-toolbar headset button. By default the view starts at the avatar&rsquo;s
-eyes, as in mouselook, with the head and what is worn on it hidden; Preferences ›
-Camera › VR, &ldquo;Headset view&rdquo;, can start it where the desktop camera is instead.
-Either way the horizontal heading is kept, pitch/roll are levelled to the horizon,
-and headset rotation and small physical movements look around from there.
-Press <strong>Esc with Block focused</strong> to restore the original desktop camera and UI.
-Repeated normal entry/exit does not require restarting the viewer.</p>
-<p><strong>Viewing only:</strong> there are no supported VR menus, chat, inventory, building,
-object interaction, locomotion, camera relocation, controller or hand controls.
-Exit VR to interact or reposition the camera. No viewer UI, nameplates, worn HUDs,
-selection outlines or editing overlays appear in the headset. The desktop is a
-left-eye mirror with an exit instruction, not an interactive second viewport.</p>
+        <p>Click <strong>VR View</strong> in the toolbar and choose <strong>First Person</strong>, <strong>Avatar Mode</strong>, or <strong>Flycam</strong>.</p>
+<p>Keyboard and gamepad movement work while the headset view is active. VR hand
+controllers and in-headset menus are not implemented. No viewer UI, nameplates,
+worn HUDs, selection outlines or editing overlays appear in the headset.
+The desktop remains a left-eye mirror with an exit instruction.</p>
 <h2 id="platform-status">Platform status</h2>
 <table>
 <thead>
@@ -135,7 +128,7 @@ tests, simulator rendering and physical headset streaming are separate gates.</p
 <li>Head-mounted display, two-view <code>PRIMARY_STEREO</code>, <code>LOCAL</code> and <code>VIEW</code> reference
   spaces, opaque composition and the selected RGBA8/BGRA8 eye format.</li>
 <li>Eye images supporting color attachment and sampling; Vulkan also uses
-  transfer-source access. Eye dimensions are currently capped at 1600 x 1600.</li>
+  transfer-source access. Per-eye dimensions are configurable in Preferences &gt; VR.</li>
 </ul>
 <p>Attaching a headset without a restart, runtime restart/disconnect recovery, broader stereo
 visual validation and performance/memory benchmarks remain unfinished. A restart
@@ -247,6 +240,88 @@ CPU. Capture the Block window with OBS (PipeWire on Linux/Wayland; the native
 window source on other systems), using hardware encoding where available. The
 exit instruction is included. Capture/encoding adds overhead and the mirror
 cannot show headset streaming/compositor-only artifacts.</p>
+<h2 id="movement-and-camera-preferences">Movement and camera preferences</h2>
+<p>The toolbar VR popup enters First Person, Avatar Mode, or Flycam. The
+gamepad view button cycles First Person → Avatar Mode → Flycam on desktop and in VR.</p>
+<p>Avatar mode reuses the normal gamepad camera: horizontal orbit, vertical pan,
+zoom, focus height and target-travel animation. Intentional controller orbit
+turns the view around the avatar. Starting a movement or camera input samples
+the headset for a gentle horizontal translation that preserves camera height
+and zoom. Continuing to hold that input leaves the sampled framing goal alone. Bumper target selection uses the normal
+move through space and timing, with a VR destination/view heading that avoids
+the automatic turn toward the other avatar&rsquo;s front. People and bumper target selection use the
+same tracked focus point. Arrival corrects framing by translation if the
+headset moved during travel. Zoom remains parallel to
+the ground and does not lower the camera during its settling frames.</p>
+<p>Flycam follows the headset&rsquo;s physical movement at 1:1 scale. Its steering pivot
+moves with the head, and forward travel follows full physical gaze, including
+looking up or down. Artificial stick pitch and roll remain disabled.</p>
+<p>First-person entry aligns the current tracked headset height with the avatar’s
+eye height. Walking follows horizontal gaze. Physical head movement remains
+1:1 and excludes animated eye offsets and camera shake. The avatar follows
+the head&rsquo;s ground-plane projection through the normal walking controls: it
+starts outside a 0.18 m horizontal offset and aims to stop inside 0.05 m. The separate
+thresholds prevent repeated starts and stops from small head motions. Manual
+locomotion takes priority; following does not enable running, flight or jumping.
+Flight and falls suspend automatic walking. Vertical avatar movement carries the
+headset rig without clearing its horizontal compensation.
+Body catch-up does not push the camera farther away from the avatar. Its
+arrival controller latches the physical world goal, brakes before delayed
+movement overshoots, and waits for the stopping response before retrying a
+shortfall even if the headset holds still. The avatar faces horizontal headset
+gaze and uses forward, backward and sideways walk controls to catch up.</p>
+<p>The body/origin separation follows the head-projected body model described by
+<a href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.2/manual/xr-body-transformer.html">Unity XR Body Transformer</a>
+and its <a href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@3.2/manual/locomotion.html">locomotion architecture</a>.
+Walking-speed catch-up and the 0.18/0.05 m hysteresis are Block-specific comfort
+choices, not claimed toolkit defaults.</p>
+<p>Keyboard controls use the existing movement bindings. In First person and
+Flycam, lateral keys turn when mouse look is off and strafe when it is on.
+Jump and crouch use the normal avatar actions in First person and Avatar mode.
+In Flycam, those keys raise and lower the camera vertically.</p>
+<p>The Mouselook shortcut (M by default) and the gamepad view-cycle button
+switch the active VR camera. Choose the entry mode from the VR View toolbar menu. With mouse look
+enabled, horizontal mouse motion orbits the avatar in Avatar mode.</p>
+<p>Gamepad input follows headset session focus. An engaged headset retains normal
+frame pacing and scene resources even when the desktop mirror loses focus or
+is minimized. Physical tracking and stereo eye separation remain active.</p>
+<p>Mouse look is off by default. When enabled it turns horizontally only, and its
+warning icon explains that it may cause discomfort.</p>
+<p>Gamma (0.5–2.5) and Colour vibrancy (0–2) adjust the headset image live.
+Gamma and vibrancy default to 1.0. Saved adjustments are retained. The desktop mirror uses the unadjusted eye image.</p>
+<p>The automatic resolution choice displays the dimensions supplied by the runtime
+after the default 1600-per-side cap and device limits. The 2160 × 2160,
+2560 × 2560 and custom sizes are explicit alternatives. A saved 1600 × 1600
+selection remains available as a custom size. Restart the viewer after changing it.
+The runtime and GPU texture limits may reduce the requested dimensions.</p>
+<p>Headset validation: check native Avatar orbit and vertical pan, then framing
+while moving, using camera controls,
+changing avatar targets with the bumpers and zooming. Zoom must retain height, and the rig must
+not rotate to face a target. In Flycam, move physically 30 cm sideways and check
+1:1 view displacement and steering about the new head position. In First
+person, step outside the follow threshold and stop: the avatar should walk
+toward the head without dragging the view, then stop within the inner band.
+Check manual takeover, loss/regaining of headset focus, physical head turns,
+walking/running, seated views, mode cycling, mouse look, Escape exit and each
+resolution after restarting.</p>
+<p>While the headset is engaged, keyboard input is reserved for movement, gestures,
+the bound Mouselook shortcut that cycles VR modes, and Escape to exit. Desktop
+shortcuts and chat typing are suspended during VR because a headset UI has not
+yet been implemented. This prevents accidental input from opening invisible
+windows or causing confusing interactions.</p>
+<p>VR keeps the selected mode over creator seat cameras, scripted FollowCam and
+forced mouselook. A turret or combat seat that expects forced mouselook may
+therefore receive no mouselook mouse-button control events in Avatar or Flycam.
+First Person is the appropriate mode for features that require mouselook.</p>
+<p>Valid inferred eye poses continue rendering after initial anchoring. Body following
+and automatic framing pause while the head is untracked and resume on fresh
+tracked feedback. Initial anchoring and explicit first-person recentering require
+fully tracked poses.</p>
+<p>Older enabled joystick profiles assigned to gamepads are migrated once into the
+Gamepad page. Saved native axes, gains and button assignments are retained.
+Unclassified profiles remain pending across saves until the saved device appears.
+The Linux input-layout choice can correct X/Y for an unrecognized input driver;
+controller style selects the displayed button labels.</p>
       </article>
     </div>
   </main>
@@ -256,7 +331,8 @@ cannot show headset streaming/compositor-only artifacts.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

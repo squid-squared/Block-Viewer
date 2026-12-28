@@ -7,6 +7,7 @@
   <meta name="description" content="IK Edit and bone contacts — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/ik-edit/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/ik-edit/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="IK Edit and bone contacts — Block Viewer">
   <meta name="twitter:description" content="IK Edit and bone contacts — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a class="is-active" href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -75,425 +75,97 @@
         <p>Open <strong>Build &gt; IK Edit</strong> or press <strong>Ctrl+K</strong> while your avatar is visible.
 The shortcut is configurable in Preferences and restores a minimized panel;
 pressing it again leaves the current edits open. In a focused script editor,
-Ctrl+K retains its line-comment command. This is a local,
-temporary authoring tool: it freezes the avatar&rsquo;s skeletal animation output,
-draws its skeleton through the mesh, and lets you adjust the displayed pose.
-Closing the window resumes animation playback and discards the temporary
-pose. Contact authoring reads simulator objects and exports script source.
-<strong>Animations &gt; Create an animation from this pose</strong> opens the related
+Ctrl+K keeps its line-comment command. The <code>ik_edit</code> viewer command toggles
+the same tool.</p>
+<p>IK Edit is a local, temporary posing tool. It freezes your avatar&rsquo;s skeletal
+animation output, draws its skeleton through the mesh and lets you adjust the
+displayed pose. Nothing is sent to the region or to other viewers: other
+avatars keep animating, and closing the window resumes animation playback and
+discards the temporary pose. Teleporting or logging out leaves the tool too.
+<strong>Animations &gt; Create an animation from this pose</strong> opens the
 <a href="../animation-creation/">native animation creator</a>, with keyed posing and
-<code>.anim</code> save/import preparation.
-The <code>ik_edit</code> viewer command toggles the same tool. The shared Block tab
-strip separates <strong>Projects</strong>, <strong>Bindings</strong>, <strong>Virtual bones</strong>, <strong>Animations</strong>,
-and <strong>Display</strong>, in that order. <strong>Options</strong> and the two export buttons stay in
-a shared bottom panel across the authoring tabs, outside their scrolling content.
-General options (World/Local space, Symmetry, Reset pose and the script IK
-mask) sit on the left. The four limb activations form a two-column block
-on the right: left/right hands above left/right feet. Its import icon copies
-active script contacts.
-Bindings opens first; selecting a saved row selects its source.
-<strong>Link to a prim</strong>, <strong>Link to a bone</strong> and the edited-prim shortcut belong to
-the selected-bone card, immediately below its name. They append a binding to
-the profile chosen in the selector immediately before these buttons. This
-selector and the profile card below stay synchronized.
-The IK settings section starts collapsed, containing avatar-frame transforms
-and chain controls; bone reset and attachment distance remain directly
-accessible. The profile selector, smoothing and paste controls use compact
-rows so the first associations fit in the default window without scrolling.
-Binding names share a full line with the target
-pencil. Influence, orientation following, copy and deletion are grouped below,
-with deletion at the right edge. Only the selected association exposes its
-offset/contact fold. Search the list by source or target name; multiple words
-can match both names together. Filtering never changes the pose or exported
-data and clears when switching profiles or completing target designation.</p>
-<p>The <strong>Projects</strong> tab contains the project selector and <strong>Create a new IK project</strong>
-menu, available from the initial screen. The menu offers <strong>Blank project</strong>, <strong>From an object or
-attachment</strong>, <strong>Import a local file</strong>, and <strong>Import a notecard</strong>. For a blank
-project, confirm its proposed <strong>New IK project</strong> name, then choose <strong>Create a new IK profile</strong> and confirm
-the proposed <strong>New IK profile</strong> name. Names are selected for immediate
-replacement by typing. Cancel creates nothing. Empty projects contain no
-implicit profile. <strong>Projects</strong> remains available from the empty editor;
-<strong>Bindings</strong> permits first-profile creation, and the remaining authoring tabs
-become available after confirmation. Existing saved projects remain available
-through <strong>Projects</strong> and <strong>Load an IK project</strong>. Each import receives a fresh local identity; the currently open
-project is saved before switching to the imported one.</p>
-<p><strong>IK profiles</strong> group bindings, smoothing and base animation layers below the
-selected-bone inspector. The plus asks for a new profile name before creating
-it; duplicate uses the adjacent icon. The pencil renames a profile and changes its script selector.
-Each profile previews only its own bindings and animation stack. Duplication
-copies binding calibrations and animation settings independently; shared
-virtual controls retain their identities. Copy a binding with its row icon,
-then paste it into the selected profile. Its referenced virtual hierarchy is
-copied with fresh control IDs. Deleting a profile retains bindings shared by
-other imported profiles and remaps their slot references.</p>
-<p>The <strong>Animations</strong> tab has its own profile selector and edits that profile&rsquo;s
-base animation stack. Drag the grip to reorder layers; the arrows remain available.
-Native joint priorities apply, with the higher row winning ties. Each layer
-keeps its enabled state and numeric/slider frame. Live-animation suppression
-belongs to the stack. These layers are calibration references, not commands
-to play animations on other viewers.
-Priority and inventory-drop reminders are available on hover instead of
-permanent instructional rows.</p>
-<p>An <strong>IK project</strong> groups a complete set of profiles for one creation, for
-example <strong>Motorcycle</strong> or <strong>Glasses</strong>. Its read-only name is centered above the tabs.
-All management controls live inside <strong>Projects</strong>: use its selector or list to
-load an account-local project, and its adjacent icons to create, save or reload.
-File/notecard exports belong to each project row; imports and draft recovery are also here;
-the shared footer contains only IK controls and the two runtime clipboard exports.
-The <strong>Projects</strong> tab lists saved projects with left-aligned names, a highlighted
-current selection and a name filter. Click a project&rsquo;s name to save the current
-work, load that project and open <strong>Bindings</strong>. Each row has right-aligned
-<strong>Rename</strong>, <strong>Duplicate</strong>, <strong>Export file</strong>, <strong>Notecard</strong> and <strong>Delete</strong> icons, in
-that order. File export opens a local save dialog and preserves the complete
-project, including current unsaved edits when exporting the open project.
-These actions apply
-to that row without changing the open project or its working pose.
-Rename/duplication asks for a name inline. Notecard exports the
-complete project, including all profiles, animations, frames and their order.
-Deletion asks for confirmation and removes only that local project. Deleting
-the open project clears its editor; other projects stay open. Existing inventory
-notecards remain independent copies.
-A new project
-starts without any profile; duplication copies all existing profiles, bindings,
-virtual controls and animation settings under a new project identity.
-Project titles do not change the profile keywords used by object scripts.</p>
-<p><strong>Target object</strong>, inside <strong>Projects</strong>, associates the whole project with
-a linkset. Choose the object by clicking it or any of its child prims, or use
-the single object currently selected in Edit. Worn body attachments work too;
-HUDs and avatars are excluded. Escape cancels designation without changing
-the project. Selecting a replacement updates all profiles and virtual-control
-parents together, retaining their offsets, rotations, weights and animation
-settings. It does not require sitting on that object or any IK script.</p>
-<p>Named prim targets resolve by exact, unique name within the chosen linkset
-(for example Left and Right on another motorcycle). Seated avatars and their
-attachments are excluded from that object&rsquo;s members. Missing/duplicate names
-remain unresolved rather than following the previous object&rsquo;s prims; a warning
-identifies this state. Late property replies resolve them automatically.
-Scene picks capture the containing object root and the link name, preserving
-the exact prim frame and all calibration. A root pick uses <code>_ROOT_</code>. Unknown
-names finish loading before the binding can be exported. These references
-survive project saves and script exports; external targets keep their own root.
-Unknown property names are fetched in batches of at most four per 250 ms,
-with bounded linkset traversal. Only references to the project&rsquo;s source object
-follow its replacement; other target objects retain their root UUIDs. The
-chosen object and its name are saved with the project and duplicated with it.
-If it disappears, the project remains available for choosing a replacement.</p>
-<p>Named projects are stored locally per account and autosaved in the background
-after changes, at most once per second while open, with a final close flush.
-Switching, creating or importing another project saves the current work before
-replacing it. The save button writes immediately; reload reads the last stored project.
-Unfinished unnamed work is preserved as its own local project before a switch.
-A malformed/missing destination leaves the current editor intact. Names are
-labels; UUID filenames prevent path characters in a title from selecting a
-folder. The local catalogue contains up to 128 projects.</p>
-<p>The <strong>Project</strong> row in the shared footer exchanges <code>.block-ik.json</code> files and
-inventory notecards. The project includes all profiles, binding calibrations,
-virtual controls, animation order/frames, suppression settings and selected
-profile. <strong>Restore local draft</strong> can recover an older unnamed draft; the
-adjacent cross keeps the current work instead. File exchange also provides
-portable snapshots. The notecard save icon creates a <strong>Block IK - <project></strong>
-card in the inventory&rsquo;s Notecards folder. File and notecard loading are in the
-new-project menu above the tabs. Both formats carry the same versioned project, bounded to
-64 KiB. Inventory writes happen only on request.</p>
-<p>Animation references use original inventory item IDs, so moving a folder or
-item does not break them. The project also retains the asset ID and name.
-Item references are fetched once when needed; missing or trashed animations
-stay in their saved position with their frame and can be replaced using the
-pencil. Animation assets are not embedded and their permissions are unchanged.
-Project files and cards contain editor data; they are separate from the
-compact scripted rig export below.</p>
-<p><strong>Copy complete IK script</strong> copies the configured companion LSL source.
-<strong>Copy IK data</strong> copies a ready-to-paste LSL declaration, <code>string RIG = "…";</code>,
-containing the rig JSON definition: bound bones,
-targets, contact/position/rotation offsets, influence, orientation following,
-activation and virtual controls with their parent hierarchy and motion.
-Both buttons briefly show <strong>Copied</strong> after a successful action, without moving
-the footer. A copied binding briefly shows a check in place of its copy icon.
-It uses the same escaped declaration as the complete script; legacy
-prim contacts are converted to that format too. Replace the custom script&rsquo;s
-existing <code>RIG</code> declaration with this line. Its JSON has no session envelope.
-A custom publisher supplies discovery, session/multipart
-transport and runtime timing, following <code>rig-contacts.lsl</code>. Virtual controls
-can be exported before assigning a bound bone. Empty or invalid exports are disabled.</p>
-<p>The authoring editor works without any LSL script, seat activation message
-or incoming IK definition. It starts with its own empty contact list.
-In the shared <strong>Options</strong> footer, <strong>Ignore script IK while editing</strong> is on initially: it hides
-received constraints locally while their scripts and target updates
-continue normally. Turning it off shows them again; closing the editor
-restores their current effects. Editor constraints remain active under this
-mask. <strong>Import active script bindings</strong> explicitly copies current script
-contacts into editable authoring data without replacing existing authored
-bindings. No animation-stop, script-stop or script-activation message is sent.</p>
-<p><strong>Create a new IK project &gt; From an object or attachment</strong> starts scene
-designation. Click any prim of the source linkset, or use the single prim
-already selected in Edit. Sitting is unnecessary. Escape cancels designation;
-the pending-request cross cancels a transfer. The source must contain the
-current IK companion. The Block bridge updates to version 1.33 to relay this
-explicit targeted request.</p>
-<p>The viewer requests a fresh full declaration using a dedicated nonce and zero
-cache hint. All declared profiles, bindings and virtual controls create a new
-project named after the object, with exact offsets, weights and source-relative
-parents. Temporary runtime masks do not rewrite the declaration. Editor-only
-animation references cannot be recovered from the compact object payload;
-file/notecard project imports retain them. Source deletion, region changes,
-closing the editor and a 45-second timeout retire the request. Partial, stale,
-wrong-source or malformed replies leave the current project intact.</p>
-<p>The temporary authoring session is isolated from active avatar constraints.
-It accepts only the selected source, uses the existing four-per-second request
-budget, retains at most an 8 KiB declaration within the normal global budgets,
-and releases its data after import/cancellation/expiry. Automatic discovery
-still ignores unused objects. Reading a declaration neither activates IK nor
-changes an existing runtime session. No object inventory or script source is read.</p>
-<h2 id="author-a-contact">Author a contact</h2>
+<code>.anim</code> save and import preparation. For photo poses, use the
+<a href="../poser/">Poser</a>.</p>
+<p>The shared Block tab strip separates <strong>Pose</strong>, <strong>Animations</strong> and
+<strong>Display</strong>. The <strong>Options</strong> footer stays under every tab, outside the
+scrolling content: World/Local space, Symmetry, Reset pose and the four limb
+switches.</p>
+<h2 id="pose-a-bone">Pose a bone</h2>
 <ol>
-<li>Start the animation you want to adjust (for the motorcycle, sit and enter
-   the ready/riding phase), then open IK Edit.</li>
-<li>In <strong>Display</strong>, show only the bone sets you need. Select a named
-   joint by clicking its skeleton point or searching the filtered bone list,
-   then open <strong>Bindings</strong>. The selected source bone is highlighted in a themed
-   card at the top, with its two direct binding actions.
-   Selecting a source or bone target from a saved association reveals its
-   display group when needed, without activating an inactive contact.
-   Translation arrows and plane handles appear by default. Hold <strong>Shift</strong>
-   to hide them and drag a point freely in the camera plane. Hold <strong>Ctrl</strong>
-   for rotation rings; Ctrl-dragging the point itself turns it about the
-   camera axes. Ctrl takes precedence if both keys are held. There is no
-   Gizmo switch. <strong>World</strong> uses
-   scene axes; <strong>Local</strong> follows the selected bone&rsquo;s orientation. This space
-   selector is in the shared <strong>Options</strong> footer and also applies to virtual bones.
-   Bound rotation keeps the contact target fixed. Unbound, parented rotation
-   pivots at the selected joint and carries its contact point with it. Numeric position and
-   rotation fields remain in the explicitly labelled avatar frame.
-   Hold Alt to use the normal camera controls.
-   Click anywhere along a visible bone segment to select its origin joint:
-   upper arm selects the shoulder, forearm selects the elbow. Hover highlights
-   the segment and shows its name; selected segments are teal. Terminal joints
-   also show their canonical tip. Point handles stay selectable and take
-   priority near an articulation. Shaft clicks select only; use the point or
-   gizmo to manipulate the pose. Virtual parent connectors select their node.
-   The same shaft clicks work when choosing a bone target for a binding.
-   The teal ring marks the selected bone&rsquo;s contact point.
-   <strong>Show handles</strong> shows large effectors and labelled bend diamonds for
-   activated limbs only. Hand/foot grips and their manipulation axes stay
-   directly on the joint/contact. Shift-drag a grip to pose the limb, or select it
-   and use the gizmo. Clicking a grip does not change calibration.
-   Bone-target picking uses the real skeleton points.
-   Ctrl temporarily selects rotation: hold it
-   before grabbing a rotation ring, or Ctrl-drag the effector point itself.
-   An already grabbed axis/ring keeps its operation until released.
-   Elbow/knee diamonds stay at their actual bend targets, with larger hit
-   areas and a visible connector. Shift-drag a diamond to choose the bend plane while the
-   hand/foot target stays fixed. Selecting it shows translation arrows at
-   the bend target. Ctrl exposes rotation rings centred on the actual
-   elbow/knee joint; the rings orbit the bend target without changing the
-   hand/foot orientation. The grabbed gizmo operation stays fixed until
-   release. Numeric bend-target fields appear when selected.
-   <strong>Symmetry</strong>, also in the shared <strong>Options</strong> footer, mirrors subsequent edits onto the canonical left/right
-   counterpart across the avatar&rsquo;s XZ plane. Rotations and contact offsets
-   use both bones&rsquo; rest frames, rather than negating Euler angles. Existing
-   opposite-side edits are replaced when a mirrored edit is committed;
-   turning symmetry off leaves each side independent. Reset this bone resets
-   its counterpart too while symmetry is on. Central bones are not paired.
-   The shared <strong>Options</strong> footer has separate activations for the left/right hand and
-   foot. Enabling one reveals its bone group and
-   handles and expands its chain: hands can recruit the torso/chest/collar;
-   feet can recruit the pelvis above the hip. A reachable target uses the limb
-   alone; more distant targets can rotate the body without stretching segments
-   or translating bones. Full-strength contacts sharing body joints are
-   reconciled together within the solver&rsquo;s iteration limit. Partial influences
-   retain their single local-transform blend. The selected source card&rsquo;s chain-root selector in <strong>Bindings</strong> can
-   restrict the influence explicitly. Export the updated script to keep the
-   selected roots in game. Imported and existing pins retain their explicit
-   roots when disabled and re-enabled. For independent handlebar contacts,
-   select <code>mShoulderLeft</code> for <code>mWristLeft</code> and <code>mShoulderRight</code> for
-   <code>mWristRight</code>: the arms then leave the torso&rsquo;s animation unchanged.
-   Broader roots remain available for deliberate body-assisted reach.
-   Finger chains keep the animation&rsquo;s knuckle bend plane as their contact moves,
-   including when a locked wrist limits their influence to the finger itself.
-   This plane follows the hand&rsquo;s orientation instead of using an arm&rsquo;s outward
-   elbow direction. Explicit bend targets still take precedence.
-   <strong>Global smoothing</strong> is always visible at the top of <strong>Bindings</strong>. Its
-   <strong>Activation duration</strong> and <strong>Release duration</strong> apply to every existing
-   binding and new associations. Both default to 0.2 seconds; zero is immediate.
-   Imported rigs keep their authored durations until these controls are edited;
-   a notice identifies imports with different durations across bindings.
-   The selected bound bone&rsquo;s card always shows its <strong>Attachment distance</strong>,
-   the maximum distance in metres between the
-     animated contact and its target before starting (0 means unlimited).
-     Measure the animation without that binding&rsquo;s own correction. Other
-     active contacts can bring it into range: a wrist pin can therefore
-     enable a nearby finger contact, without making proximity self-latch.
-   Distance defaults to zero and remains independent for each binding.
-   The object script chooses when to request activation; the viewer adds no
-   activation delay. It starts the entry fade as soon as the target is available
-   and within the radius. Obsolete <code>delay</code> fields in installed data are discarded.
-   Once active, the distance gate stays latched until release. These settings
-   are exported in each binding&rsquo;s <code>activation</code> object (<code>distance</code>,
-   <code>ease_in</code>, <code>ease_out</code>), including the global durations in each binding so
-   existing companion scripts and compatible observers read the same values.
-   They apply in game; pose editing stays immediate.
-   At full influence, an oriented parent contact retains its frame while
-   child contacts solve below it. For example, an index chain starting at
-   a bound wrist can bend the index without rotating that wrist away from
-   its own target. This applies to both authoring and live playback; a
-   partially influenced or position-only parent keeps its remaining freedom.
-   Parent protection starts with its entry fade, keeping that fade continuous
-   instead of changing the child&rsquo;s chain when full influence is reached.
-   During live playback, shared body assistance recovers toward the current
-   animation as its reach permits, while maintaining the hand/foot contacts.
-   An earlier correction does not permanently add another torso lean when
-   the creation changes or restarts its animations.
-   Disabling removes the effector/bend markers. These apply constraints; <strong>Show handles</strong>
-   in <strong>Display</strong> only controls visibility.
-   Disabling a limb removes its own correction without erasing calibration.
-   It can still follow shared body rotations driven by other active contacts;
-   disabling all contacts restores the frozen animation pose. The editor still pauses animations
-   globally until it closes. A subsequent manual edit starts at the displayed
-   joint, keeping its chosen parented/detached mode; it updates/reactivates that
-   bone&rsquo;s association when one exists. An unbound edit changes the local pose
-   without enabling a hand/foot pin. Enable the limb switch explicitly to hold
-   its contact in place.
-   Selecting the bone, refreshing targets
-   or adjusting strength alone never reactivates a disabled contact.
-   Re-enabling the limb switch restores IK with its body-assisted chain.
-   Association rows own activation and influence;
-   the contact editor&rsquo;s Pose tab does not repeat them. Native animation
-   authoring keeps its own controls because it has no Bindings tab.
-   Script contacts can be imported explicitly as separate editable bindings.
-   <strong>Display</strong> offers independent torso/head, extended spine, face, arm, leg, finger,
-   wing, tail, hind-leg and other sets. Click the selected group labels to
-   hide/show them, or use <strong>All</strong>, <strong>None</strong>, or the <strong>Human</strong> preset (torso,
-   arms and legs). The filters hide skeleton segments, joint/pole handles,
-   selected highlights and gizmos, and narrow the bone list. They never
-   change bindings, weights or enable states. The Human preset is active
-   initially. The four extra Bento spine pivots are hidden in it; torso/chest
-   lines connect through them to the visible human parents. Their transforms
-   stay in the actual skeleton and animations. Enable <strong>Extended spine</strong> or
-   <strong>All</strong> when those additional joints are needed.</li>
-<li>Manual rotation of an unbound bone pivots that joint; its children follow,
-   including children already edited in this session. It never solves or moves
-   the ancestors. Unbound movements solve the chosen chain once and retain its
-   local pose, rather than creating a permanent target. Explicit bindings and
-   enabled limb handles continue to hold their targets.
-   Leave <strong>Detach</strong> unchecked in <strong>Bindings</strong> to move through an ancestor chain
-   without stretching it. Choose its root in the selected source card. Two-segment chains
-   use an analytic solver; longer chains use bounded CCD (at most twelve
-   joints and sixteen sweeps), with body-assisted canonical limbs as above.
-   Checking <strong>Detach</strong> instead directly changes the bone&rsquo;s local transform, including
-   translations; this works for the pelvis, facial joints and other bones
-   for which preserving a limb chain is inappropriate. Descendants follow.
-   All bones with a parent start with <strong>Detach</strong> unchecked, including the
-   torso/chest, neck/head, fingers and face. Releasing or reselecting a bone
-   never detaches it automatically. Existing saved constraints retain their
-   explicit mode. The skeleton root has no parent: it remains freely movable,
-   and its Detach checkbox is unavailable and unchecked.</li>
-<li>In free manipulation, hold <strong>Ctrl and drag the
-   selected joint&rsquo;s point</strong> to rotate it. Horizontal
-   and vertical movement turn around the camera&rsquo;s up/right axes. Bound contact
-   targets stay fixed; unbound children follow their rotated parent. Releasing Ctrl during the drag switches back to
-   translation without a jump. Position-only IK keeps the selected joint&rsquo;s animated local articulation.
-   Enable the rotation-arrow button (<strong>Follow rotation</strong>) on the binding row to match the target rotation as
-   well as its position; its tooltip explains the position-only alternative. Editing
-   the rotation fields enables that option. Click a value to type it, or
-   drag the value horizontally. Ctrl-drag enables orientation automatically
-   and updates these fields too. Rotation fields are XYZ degrees
-   in the avatar&rsquo;s frame, composed in the LSL-compatible ZYX order.
-   The selected source card in <strong>Bindings</strong> groups its link actions on one row,
-   then <strong>Avatar frame</strong> (collapsed initially) and <strong>IK settings</strong>. Position in
-   metres and rotation in degrees share aligned XYZ columns. <strong>Bind to a prim</strong>
-   and <strong>Bind to a bone</strong> add an association, including another target for the
-   same source joint. Each association row has its own <strong>Offsets and contact</strong>
-   section, closed initially, with target-relative position/rotation (<strong>Target
-   frame</strong>) and source contact calibration (<strong>Bone frame</strong>). Select a row&rsquo;s bone
-   to edit that association with the gizmo or avatar-frame fields; the pencil
-   replaces only that row&rsquo;s target. Weight, orientation and activation are
-   independent per row. The chain root and Detach share a row; attachment
-   distance and bone reset share the next. The import icon in the shared <strong>Options</strong>
-   footer provides the explicit script-contact import action, with a tooltip.
-   Options stay visible while scrolling or changing tabs and are disabled during
-   target designation to preserve the locked source. IK Edit has no separate Pose tab;
-   the native animation creator keeps its own posing page.</li>
-<li>Each binding&rsquo;s contact point is measured in bone-local metres <em>before</em> joint scale.
-   It defaults to the bone pivot. Adjust its numeric XYZ values for the worn
-   mesh when another contact location is useful. Changing the contact point keeps the currently displayed bone
-   in place. The ring is the point to align to the handle.
-   Ankles also offer <strong>Use sole point</strong>, starting at <code>(0.08, 0, -0.05)</code>;
-   calibrate it for the worn foot mesh and footwear. Calibration changes only
-   that association. Simultaneous targets for one bone are blended by their
-   authored weights and runtime fades; total strength is capped at 100%. One
-   joint cannot occupy incompatible targets simultaneously. Target dependencies
-   resolve first, and oriented contacts are converted to joint-origin targets
-   using each binding&rsquo;s material point and the avatar&rsquo;s actual joint scale.</li>
-<li>Click <strong>Bind to a prim</strong> or <strong>Bind to a bone</strong> below the selected source.
-   Click the exact prim in the world or a bone on your own skeleton.
-   The source stays selected while choosing the target. A successful click
-   creates the association immediately, preserving the source&rsquo;s authored
-   pose. Use the row’s <strong>pencil</strong> menu, then <strong>Prim</strong> or <strong>Bone</strong>, to
-   replace its target;
-   Escape leaves target picking and preserves the existing association. A self-reference,
-   missing target or dependency cycle is rejected without changing it.
-   Other-avatar target selection is not offered in this authoring interface.
-   Virtual control points can also be clicked as bone targets.
-   IK Edit and the object Edit tools may remain open together. If exactly
-   one prim is selected in Edit, <strong>Use edited prim: …</strong> offers it directly;
-   use <strong>Edit linked</strong> for a child prim. Scene designation leaves the object
-   Edit selection unchanged. The scene picker remains available for a
-   virtual control&rsquo;s prim parent in <strong>Virtual bones</strong>.
-   A unique link name, such as <code>Left</code> or <code>Right</code>, resolves that link again
-   after copying the creation. The picker retains that name automatically;
-   the duplicate name field is removed. Each external target retains its own
-   object root UUID and link name in the exported data.
-   Object manipulator handles have precedence where the world handles overlap;
-   window controls remain above both skeleton and object handles.</li>
-<li>New associations follow both
-   position and rotation. Moving/rotating the bound bone edits its metric
-   target-relative offset; moving/rotating its target carries that bone.
-   One target per bone replaces the previous association. The <strong>Bindings</strong>
-   list selects, enables and deletes associations. A missing target releases
-   the affected constraint until it becomes available again.</li>
-<li>Each saved association row reads left to right: activation, source bone,
-   target name, target pencil, <strong>Target strength</strong> slider/numeric percentage,
-   and delete. Clicking the source selects its bone. Clicking a prim name opens
-   object Edit and selects that exact linked part for moving/rotating; IK Edit
-   stays open. Known prim names update from object properties, with a loading
-   label while the name is unavailable, rather than displaying a UUID. This
-   display name does not rewrite the script&rsquo;s link-name/UUID resolution.
-   Set strength
-   from 0 to 100%. At 0% no correction is applied;
-   100% applies the full solution, subject to reach. Intermediate values
-   blend solved local rotations/positions with the base pose, preserving
-   IK segment lengths. This is an influence weight, not a linear percentage
-   of world-space distance. It affects both position and orientation.</li>
-<li>The footer has two export actions. <strong>Copy complete IK script</strong> copies the
-   full companion with every saved association, virtual hierarchy, animation, offsets, contact
-   points, chain roots, poles, orientation/mode choices, weights and enabled
-   states. <strong>Copy IK data</strong> copies the equivalent <code>string RIG = "…";</code>
-   declaration for direct use in a custom publisher. Disabled associations retain their calibration and authored
-   weight in the script&rsquo;s initial disabled-bone list. Paste the whole result
-   into the root prim&rsquo;s companion script. Individual fields have no separate
-   clipboard buttons. Runtime activation policy belongs to the LSL companion
-   or the creation&rsquo;s main script; it is not an editor setting. The supplied
-   templates keep their <code>EXTERNAL_CONTROL</code> field for that choice. Editing and
-   previewing do not depend on it.</li>
+<li>In <strong>Display</strong>, show only the bone sets you need. Select a joint by
+   clicking its skeleton point, a bone segment or a row of the filtered bone
+   list. Clicking along a visible segment selects its origin joint: the upper
+   arm selects the shoulder, the forearm selects the elbow. Hover highlights
+   the segment and shows its name; selected segments are teal. Terminal
+   joints also show their canonical tip. Point handles take priority near an
+   articulation. Hold Alt to use the normal camera controls.</li>
+<li>Translation arrows and plane handles appear by default. Hold <strong>Shift</strong> to
+   hide them and drag a point freely in the camera plane. Hold <strong>Ctrl</strong> for
+   rotation rings; Ctrl-dragging the point itself turns it about the camera&rsquo;s
+   up and right axes. Ctrl takes precedence if both keys are held, and a
+   grabbed axis or ring keeps its operation until release. Releasing Ctrl
+   during a drag switches back to translation without a jump.</li>
+<li><strong>World</strong> uses the scene axes; <strong>Local</strong> follows the selected bone&rsquo;s
+   orientation.</li>
+<li><strong>Pose</strong> shows the selected bone&rsquo;s card: <strong>Reset this bone</strong>, its
+   avatar-frame position and rotation (metres and XYZ degrees, composed in the
+   LSL-compatible ZYX order) and its IK settings. Click a value to type it, or
+   drag it horizontally.</li>
+<li>Manual rotation pivots the selected joint; its children follow, including
+   children already edited in this session. It never moves the ancestors.
+   Leave <strong>Detach</strong> unchecked to move a joint through its ancestor chain
+   without stretching it, and choose the chain&rsquo;s root in the same card.
+   Two-segment chains use an analytic solver; longer chains use bounded CCD
+   (at most twelve joints and sixteen sweeps). Checking <strong>Detach</strong> instead
+   changes the bone&rsquo;s local transform directly, translations included: use it
+   for the pelvis, facial joints and other bones for which a limb chain does
+   not fit. All bones with a parent start with <strong>Detach</strong> unchecked. The
+   skeleton root has no parent: it stays freely movable and its Detach
+   checkbox is unavailable.</li>
+<li><strong>Symmetry</strong> mirrors the next edits onto the canonical left/right
+   counterpart across the avatar&rsquo;s XZ plane. Rotations use both bones&rsquo; rest
+   frames rather than negated Euler angles. Turning symmetry off leaves each
+   side independent; <strong>Reset this bone</strong> resets the counterpart too while
+   symmetry is on. Central bones are not paired.</li>
 </ol>
-<p><strong>Reset this bone</strong> in the selected source card in <strong>Bindings</strong> removes its
-edit; <strong>Reset pose</strong> in the shared <strong>Options</strong> footer removes all edits. Native
-animation creation keeps these controls and its chain/space choices in Pose
-because it has no Bindings tab. Closing and
-reopening starts afresh. Teleporting or logging out exits the mode. Other
-avatars continue animating. An unreachable IK target is clamped without
-stretching; residual errors above 5 mm are displayed. IK has no anatomical
-joint limits. Canonical extended limbs use shared body assistance, while
-short shoulder/hip roots isolate each limb. Incompatible contacts can still
-leave residual error; inspect the resulting pose.</p>
+<p>An unreachable IK target is clamped without stretching; residual errors above
+5 mm are displayed. IK has no anatomical joint limits: inspect the resulting
+pose. <strong>Reset pose</strong> removes every edit; closing and reopening the window
+starts afresh.</p>
+<h2 id="limbs">Limbs</h2>
+<p>The <strong>Options</strong> footer has separate switches for the left and right hands and
+feet. Enabling one shows its bone group and handles and holds its hand or
+foot where it is while you pose the rest of the body. Hands can recruit the
+torso, chest and collar; feet can recruit the pelvis above the hip. A
+reachable target uses the limb alone; a more distant one can rotate the body
+without stretching segments. Disabling a limb removes its own correction.</p>
+<p><strong>Show handles</strong> in <strong>Display</strong> shows large effectors and labelled bend
+diamonds for the enabled limbs only. Shift-drag a grip to pose the limb, or
+select it and use the gizmo. Elbow and knee diamonds stay at their bend
+targets, with larger hit areas and a visible connector: Shift-drag one to
+choose the bend plane while the hand or foot stays fixed. Ctrl shows rotation
+rings centred on the elbow or knee, which orbit the bend target without
+changing the hand or foot orientation. Numeric bend-target fields appear when
+a diamond is selected. Finger chains keep the animation&rsquo;s knuckle bend plane,
+which follows the hand&rsquo;s orientation.</p>
+<h2 id="display">Display</h2>
+<p><strong>Display</strong> offers independent torso/head, extended spine, face, arm, leg,
+finger, wing, tail, hind-leg and other sets. Click the group labels to hide
+or show them, or use <strong>All</strong>, <strong>None</strong> or the <strong>Human</strong> preset (torso, arms
+and legs). The filters hide skeleton segments, joint and pole handles,
+selected highlights and gizmos, and narrow the bone list; they never change
+the pose. The Human preset is active initially. The four extra Bento spine
+pivots are hidden in it; torso and chest lines connect through them to the
+visible human parents. Enable <strong>Extended spine</strong> or <strong>All</strong> when those
+joints are needed.</p>
 <h2 id="compose-an-animation-pose">Compose an animation pose</h2>
 <p>In <strong>Animations</strong>, add one or more inventory animations, or drag an animation
 from Inventory onto the section. The picker loads the standard Animations
 folder and searches already known animations, including inventory links.
 For a custom folder, open it in Inventory or drag its animation directly.
 Animation assets load through the ordinary cache and background asset streamer.
-Unavailable assets contribute no pose and show their loading/error state.
-The authoring stack is bounded to sixteen entries.</p>
+Unavailable assets contribute no pose and show their loading or error state.
+The stack is bounded to sixteen entries.</p>
 <p>Each row has enable, move-up/down and remove controls, plus an independent
 frame slider and adjacent numeric field. Typing a frame and dragging its
 slider address the same sample; values are clamped to the clip&rsquo;s last frame.
@@ -504,128 +176,19 @@ samples, without looping back at the endpoint or applying playback easing.</p>
 <p>Native per-joint priority takes precedence. For equal priorities, the
 <strong>higher row wins</strong>; moving a row up therefore increases its precedence.
 Rotation and position remain separate channels, so a rotation-only layer
-does not hide another layer&rsquo;s position track. Unkeyed bones retain the frozen
+does not hide another layer&rsquo;s position track. Unkeyed bones keep the frozen
 base pose. Layer frames and asset data stay unchanged when reordered.</p>
 <p><strong>Exclude current avatar animations</strong> starts from the shaped rest skeleton,
 preserving mesh joint offsets and scale, instead of the frozen live pose.
-This option affects the local authoring preview; it sends no animation-stop
+This option affects the local preview only; it sends no animation-stop
 messages and does not reset the AO or the simulator&rsquo;s playing animations.
-Turning it off restores that frozen base. Closing IK Edit resumes the
-existing animation pause clock. The selected animation samples are applied
-before IK, so saved prim contacts still constrain the final pose.
-These layers are temporary authoring tools; the companion publishes bone
-contacts, while the creation&rsquo;s existing scripts remain responsible for
-runtime animation selection and phase changes.</p>
-<h2 id="install-the-script-on-the-motorcycle">Install the script on the motorcycle</h2>
-<p>Click <strong>Copy complete IK script</strong> and paste the entire result into one LSL
-script in the root prim. It uses <a href="https://github.com/ape-squared/Block-Viewer/blob/main/scripts/lsl/rig-contacts.lsl">rig-contacts.lsl</a>
-for every configuration, including simple prim contacts. Keep the vehicle&rsquo;s
-main script. The exported <code>RIG</code> JSON retains bound bones, target objects/links,
-metric position/quaternion offsets, contact points, roots, bend planes,
-orientation following, strength, activation and virtual controls.
-Use unique link names for reusable targets: copying/rezzing a creation
-changes its UUIDs. Missing or duplicate named links release their targets.
-Every binding and virtual parent identifies its target independently:</p>
-<pre><code class="language-json">{&quot;kind&quot;:&quot;link&quot;,&quot;object&quot;:&quot;source&quot;,&quot;link&quot;:&quot;Left&quot;}
-{&quot;kind&quot;:&quot;link&quot;,&quot;object&quot;:&quot;01234567-89ab-cdef-0123-456789abcdef&quot;,&quot;link&quot;:&quot;Grip&quot;}
-{&quot;kind&quot;:&quot;link&quot;,&quot;object&quot;:&quot;01234567-89ab-cdef-0123-456789abcdef&quot;,&quot;link&quot;:&quot;_ROOT_&quot;}
-</code></pre>
-<p><code>object</code> is the target object&rsquo;s <strong>root UUID</strong>, or <code>"source"</code> for the publishing
-object&rsquo;s current root. The latter survives copying/rezzing without rewriting
-JSON in LSL. The exact, case-sensitive <code>_ROOT_</code> token always means the root;
-it never searches for a child named <code>_ROOT_</code>. Other names must match exactly
-one member of that object&rsquo;s linkset. Different objects may use the same name.
-A profile can combine any of these per-binding targets; its slot list, offsets,
-contact points, smoothing and activation are unchanged. No target grouping or
-child prim UUIDs are needed in the declaration.</p>
-<p>The viewer resolves names for occupied/worn declarations and the open editor.
-It asks for missing properties at most four times in each rolling second. The
-available queries leave on consecutive frames instead of waiting 250 ms each,
-so small cold linksets resolve sooner with the same traffic budget. There are
-at most three attempts per prim in each finite lookup, then it stays quiet. Known names
-are reused. Every member name, including the root, uses an individual
-ObjectSelect/ObjectDeselect read. A read immediately releases its temporary
-server selection, never deselects a prim already selected in Edit and never
-changes local object selection or transforms. The four-per-second budget counts
-reads; an unselected prim read sends two small messages. Topology changes, or a new declaration with unresolved names, can
-start one fresh lookup; unchanged profiles/state updates do not. Fresh replies
-replace metadata without dropping unrelated verified contacts. Received name
-changes update the map. Project saves and binding copies retain the same
-root/link pairs, including while metadata is loading. Each viewer bounds this session cache to
-64 objects and 1,024 prims (256 prims per object, names at most 256 UTF-8 bytes).
-Editor targets, the local seat and local attachments take priority over observer
-metadata when admitting objects and scheduling queries; existing entries stay
-stable within each priority.
-Missing, duplicate, deleted, unlinked or out-of-region targets release only their
-dependent constraints. <code>_ROOT_</code> targets need no property query. Retiring declarations
-or changing regions drops unused metadata. The companion transmits definitions
-unchanged; it performs no link-name lookup or JSON target rewriting.</p>
-<p>The script defaults to <code>EXTERNAL_CONTROL = TRUE</code>, for a
-phase-controlled motorcycle main script. It starts
-released, asks that main script for its state, and accepts:</p>
-<pre><code class="language-lsl">llMessageLinked(LINK_SET, -190018108, &quot;on&quot;, NULL_KEY);
-llMessageLinked(LINK_SET, -190018108, &quot;off&quot;, NULL_KEY);
-</code></pre>
-<p>Use <code>FALSE</code> for a standalone creation that should activate whenever its
-rider is seated on it or its owner wears it. Creators decide when contacts apply by sending these
-messages; they define how each contact works through the exported definition.
-Per-bone conditions use <code>"off mWristLeft"</code> / <code>"on mWristLeft"</code> (substitute
-any configured bone). A global phase <code>"off"</code> overrides them; global <code>"on"</code>
-retains those individual conditions. The publisher&rsquo;s disabled-bone list is
-bounded by the configured definitions and resets when the script resets.
-Every global off/on cycle creates a fresh activation epoch, even when the
-viewer receives both messages between frames. Restarting discards the old
-fade, release correction and body seed, matching a fresh seated activation.
-It does not restart unrelated avatar animations. Repeated <code>on</code> messages while
-already enabled preserve the current activation. Per-bone mask cycles also
-reset their own envelopes without restarting other bones&rsquo; timers.
-Use a newly exported complete companion script for the activation-epoch header;
-the viewer requires it. The existing <code>RIG</code> data can retain default parameters.</p>
-<p>Definitions are sent in bounded multipart messages; there is no continuous
-script pose stream. LSL compilation and behaviour on a real motorcycle
-require human validation in Second Life.</p>
-<h3 id="named-ik-profiles">Named IK profiles</h3>
-<p><code>RIG</code> is the single declaration of virtual controls, binding targets, offsets,
-weights, contact geometry and entry/release parameters. Its optional <code>profiles</code>
-array selects subsets of those shared bindings by a short keyword:</p>
-<pre><code class="language-json">&quot;profiles&quot;: [
-  {&quot;name&quot;:&quot;drive&quot;, &quot;bones&quot;:[&quot;mWristLeft&quot;,&quot;mWristRight&quot;]},
-  {&quot;name&quot;:&quot;gas_only&quot;, &quot;bones&quot;:[&quot;mWristRight&quot;]}
-]
-</code></pre>
-<p>Bindings can belong to several profiles; their data is declared only once.
-Up to 16 profiles and 16 bindings are supported. Keywords contain 1–64 ASCII
-letters, digits or underscores; profile members must be unique existing bones.
-With profiles present, only the selected profile&rsquo;s bindings may run. Without
-profiles, <code>on</code>/<code>off</code> controls the ordinary complete rig.</p>
-<pre><code class="language-lsl">llMessageLinked(LINK_THIS, -190018108, &quot;profile drive&quot;, NULL_KEY);
-llMessageLinked(LINK_THIS, -190018108, &quot;profile gas_only&quot;, NULL_KEY);
-llMessageLinked(LINK_THIS, -190018108, &quot;off&quot;, NULL_KEY);
-</code></pre>
-<p>Send a command only when the gameplay/pose mode changes. Repeating the current
-selection is idempotent. State changes arrive through the separate bridge IK
-relay. There is no periodic discovery or lease-renewal request in a live session.
-Reloading the same definition does not release contacts or restart entry smoothing.
-A switch from <code>drive</code> to <code>gas_only</code> releases only the
-left hand through its configured ease-out; the right hand keeps its existing
-contact and fade clock. Switching back starts the left hand&rsquo;s own entry
-conditions again. Each binding has a source-owned generation counter, so a
-viewer can detect reactivation even if the intermediate release packet was
-missed. A complete off/on cycle also retains the fresh global activation epoch.</p>
-<p>Keep <code>EXTERNAL_CONTROL = TRUE</code> when the main script chooses modes. On <code>sync</code>,
-reply with its current profile or <code>off</code>. With <code>FALSE</code>, an eligible source starts
-with the first declared profile (or all bindings without profiles). Standing,
-detaching, source deletion, teleport and lease expiry still release effects.
-New viewers retrieve the declaration and the current selection together.</p>
-<p>No animation name, UUID, inventory permission or animation-state observation
-participates in this selection. The main script plays its normal animations
-for every viewer and chooses the IK keyword separately. IK Edit posing stays
-independent of these runtime commands; imported profiles survive calibration,
-retargeting and both exports. Virtual controls retain their source clock while
-switching profiles. To restart every active contact, explicitly send <code>off</code>
-followed by the desired profile.</p>
-<hr />
-<p><em>Deeper protocol, offline-validation, and contributor-depth sections are omitted here so this page stays readable.</em></p>
+Turning it off restores that frozen base. The selected animation samples are
+applied before IK, so your bone edits and limb switches still shape the final
+pose. These layers are temporary: closing IK Edit drops them.</p>
+<h2 id="offline-validation">Offline validation</h2>
+<p><code>BLOCK_DEMO_IK_EDIT</code> opens IK Edit on the demo avatar and drives it through
+its modes (gizmo, limbs, symmetry, display groups, animation layers, native
+animation creation); <a href="https://github.com/ape-squared/Block-Viewer/blob/main/docs/TESTING.md">TESTING.md</a> lists them and what to capture.</p>
       </article>
     </div>
   </main>
@@ -635,7 +198,8 @@ followed by the desired profile.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

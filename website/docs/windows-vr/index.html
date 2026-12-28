@@ -7,6 +7,7 @@
   <meta name="description" content="Experimental Windows VR — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/windows-vr/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/windows-vr/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Experimental Windows VR — Block Viewer">
   <meta name="twitter:description" content="Experimental Windows VR — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -90,7 +90,8 @@ The validated configuration remains Quest 3 / WiVRn 26.9 / RTX 3090 on Linux.</p
   is built in (the <code>xr-static-loader</code> feature, which needs CMake), and it finds
   the runtime the system has active. A local build without that feature loads
   the runtime&rsquo;s <code>openxr_loader.dll</code> instead; add <code>--features xr-static-loader</code>
-  (with CMake installed) to build it in.</li>
+  (with CMake installed) to build it in. <code>scripts/build-release.ps1</code> adds it
+  when CMake is installed.</li>
 <li><code>PRIMARY_STEREO</code> with two views, <code>LOCAL</code>/<code>VIEW</code> reference spaces, opaque
   composition, compatible RGBA8/BGRA8 eye formats and swapchain images usable as
   color attachments, sampled textures and transfer sources.</li>
@@ -107,8 +108,8 @@ hybrid-GPU configuration may prevent initialization. Attaching a headset
 without a restart, headset reconnection and runtime-loss recovery remain
 unfinished.</p>
 <h2 id="build-and-ci">Build and CI</h2>
-<p>Build with the usual Windows toolchain (Rust stable, MSVC, Vulkan) in a
-normal checkout with the default target directory and a dev profile:</p>
+<p>Use the normal Windows environment described in <code>HUMANS.md</code>; build in the task
+worktree with its default target directory and dev profile:</p>
 <pre><code class="language-powershell">cargo build --locked -p block-render --example xr_spike
 cargo build --locked -p block-viewer
 ./scripts/check.ps1
@@ -167,7 +168,8 @@ macOS/visionOS remain outside this implementation (a later step).</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

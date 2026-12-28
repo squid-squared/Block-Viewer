@@ -7,6 +7,7 @@
   <meta name="description" content="Create native animations — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/animation-creation/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/animation-creation/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Create native animations — Block Viewer">
   <meta name="twitter:description" content="Create native animations — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a class="is-active" href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -75,16 +75,125 @@
         <p>Open <strong>Build &gt; IK Edit &gt; Animations</strong>, then <strong>Create an animation</strong>. The
 creation mode uses the same skeleton, move/rotation tools,
 world/local gizmo, Ctrl rotation, symmetry and hand/foot IK handles.
-Its Pose, Animations and Visible bones tabs keep posing, timing and display
-controls separate. <strong>Return to IK contacts</strong> restores the existing contact
-definitions and their enable states.</p>
+The Animation editor has its own window: the animation&rsquo;s name with the
+drafts beside it (the list shows every draft at a fixed place, the open one
+ticked), then four pages:</p>
+<ul>
+<li><strong>Bone</strong>: a clickable skeleton to pick a bone, then the selected bone&rsquo;s
+  IK/FK mode, position and rotation, its track&rsquo;s interpolation and priority,
+  and the resets. The constraint switch and strength, orientation, contact
+  point, limb constraints, world/local gizmo space and symmetry are in its
+  folded <strong>Advanced</strong> section.</li>
+<li><strong>Tracks</strong>: every keyed bone with its switch, priority and interpolation.</li>
+<li><strong>Clip</strong>: range, FPS and the playback settings.</li>
+<li><strong>Display</strong>: which bone groups show their handles.</li>
+</ul>
+<p>Playback, scrubbing and key navigation are in the timeline window, which
+opens with the editor; once closed, <strong>Timeline</strong> in the editor reopens it.
+<strong>Return to IK Edit</strong> goes back to the IK Edit pose and its limb switches
+(it is not offered when the editor was opened from Avatar Studio).</p>
+<h2 id="the-timeline-window">The timeline window</h2>
+<p>One toolbar sits above the tracks and stays in place while they scroll:</p>
+<ul>
+<li><strong>Transport</strong>: rewind (Home), previous key, play/pause (Space), next key
+  and loop. The loop range (full timeline or last keyframe) shows while
+  looping.</li>
+<li><strong>Tools</strong>: Move or Rotate (R switches between them, and the choice stays
+  from joint to joint), <strong>IK</strong> or <strong>FK</strong> for the selected bone (IK moves
+  its chain, FK edits the joint alone), <strong>Mirror</strong> for symmetric edits, and the
+  hand/foot limb handles.</li>
+<li><strong>Keying</strong>: <strong>Key</strong> records the selected bone (K); auto-key shows its step
+  while it is on.</li>
+<li><strong>Edit</strong>: undo, redo, copy and paste (the frame&rsquo;s pose, or the picked keys
+  when several are picked), delete the picked keys or the selected bone&rsquo;s key
+  (Delete).</li>
+<li><strong>View</strong>: zoom out, zoom in, fit. Ctrl+wheel zooms around the frame under the
+  pointer, Shift+wheel pans, the plain wheel scrolls the bone list.</li>
+<li><strong>File</strong>: import an animation, open or save an editor project (Ctrl+S),
+  <strong>Save .anim</strong>, <strong>Export .bvh</strong>, and delete every key of the current frame.</li>
+</ul>
+<p>The shortcuts belong to the timeline while its window is shown. A shortcut with
+nothing to do keeps its usual action in the viewer: Ctrl+Z with nothing to
+undo, Ctrl+Y with nothing to redo, Ctrl+V with no copied pose, Delete when the
+selected bone has no key on the frame, K with no bone selected, Ctrl+A with no
+key shown, Esc with no key picked, Ctrl+S while a file action is under way. With the timeline window closed, every key is the
+viewer&rsquo;s again. A press the timeline acts on is not also given to the build
+tools, so Delete or Ctrl+Z never changes a selected object at the same time.</p>
+<p>The frame ruler shares the lanes&rsquo; scale: click or drag it to scrub. Left and
+Right step one frame, and keep stepping while held. Keys are diamonds on each
+bone&rsquo;s lane: drag one to move it, click an empty spot to go to that frame. A
+key belongs to the frame it is drawn on, including keys of imported animations
+that fall between frames; moving or re-recording such a key snaps it to the
+frame. Copy pose takes the keyed bones only, so pasting never keys the bones
+you did not touch.</p>
+<p>Several keys can be picked at once. A click picks one key, Ctrl (Cmd) + click
+adds it or takes it out, Shift + click adds it, and Shift or Ctrl + drag draws
+a box over the lanes: it can start on a key, between two rows or under the
+last one. Ctrl+A picks every shown key; Esc, a right-click over the lanes or a
+click on an empty spot drops them. Picked keys are teal, and the status line
+counts them. Dragging one of them moves them all by the same number of frames
+(the move stops at frame 0 and grows the range past the end), Delete removes
+them all, and with several keys picked Ctrl+C copies the keys themselves and
+Ctrl+V pastes them at the playhead with their spacing. Each of these is one
+undo step. Moving keys leaves the playhead where it is.</p>
+<h2 id="work-in-avatar-studio">Work in Avatar Studio</h2>
+<p>Open <strong>Avatar Studio</strong> from its toolbar button or the Build menu, then choose
+<strong>Animate</strong> in the Studio controls. This opens the same native animation
+editor over the Studio avatar; the existing orbit, pan, focus and zoom controls
+remain available. A left drag turns around the avatar and, up or down, tilts
+the view to see it from above or from below (never from under the stage&rsquo;s
+floor); <strong>Reset</strong> returns to the default view. Create an animation or resume the current draft in the
+Animations tab. Pose with the existing bone handles, then use <strong>Key this bone</strong>,
+<strong>Key changes</strong>, <strong>Key full pose</strong>, or auto-key to record the edit. Auto-key
+records when you finish moving a bone, then advances the playhead by the chosen
+step (0.5 seconds by default) so you can edit the next pose without selecting a
+new time first. Adjust the step beside the toggle, or turn auto-key off for
+manual key placement. The timeline is a movable, edge-resizable window that
+opens at the lower right beside the editor when the workspace allows it and
+remembers its position and size. Its track list
+scrolls independently when an animation has more bones than fit in the window.
+Close it from the title bar and reopen it with <strong>Timeline</strong> in the Studio
+controls. The timeline provides scrubbing, playback, loop preview, undo/redo,
+copy/paste and key deletion. Choose whether
+preview looping covers the full timeline or stops at the last key in an enabled
+authored track; the animation&rsquo;s exported loop setting remains on the Clip
+page. Bone markers and manipulators hide during playback and return when
+you pause, leaving a clean preview without changing the Display visibility
+settings.
+The local avatar&rsquo;s nameplate is hidden while Animate is active. <strong>Hover Height</strong>
+in the Studio toolbar moves only the displayed avatar in 1 cm increments; it
+does not change the animation or world position: bone positions, IK targets
+and recorded pelvis keys are read without the lift. Its fixed-width toolbar button
+and wrapped, padded slider panel stay in place while the value changes.
+Zoom and pan there to work on closely spaced keys in a long clip, or choose
+<strong>Fit</strong> to see the full range. Use <strong>Save editor project</strong> to preserve an
+editable draft; <strong>Save .anim</strong> and <strong>Prepare upload</strong> produce the native clip,
+and <strong>Export .bvh</strong> writes it for Blender and the other BVH tools.
+When <strong>mPelvis</strong> is selected in the Animation Editor, <strong>Root height</strong> on the
+Bone page adjusts
+its vertical translation relative to the avatar&rsquo;s rest position. Key the
+takeoff, apex and landing at separate times to create a jump; the pelvis
+translation carries the avatar&rsquo;s skeleton in preview and in the exported
+animation. It does not move the avatar&rsquo;s simulator position. The selected
+bone&rsquo;s Avatar Frame values stay stable while paused and refresh on selection,
+scrubbing or playback, instead of tracking unrelated live idle motion.
+In animation mode, the Bone page exposes rotation and position only because native
+Second Life animation files cannot store joint scale. Entering the editor
+temporarily switches a scale-mode Poser to rotation and restores the selected
+Poser tool when you return to posing.
+The Poser settings&rsquo; <strong>Posing sensitivity</strong> control scales the Poser&rsquo;s move,
+rotation and scale gizmos as well as its trackball. Its default of 0.5 keeps
+the existing drag response; lower it for smaller changes per drag, and the
+choice is saved with the other Poser settings. It is the Poser&rsquo;s setting only:
+in the animation editor, in IK Edit and on the virtual bones a handle follows
+the pointer one to one. Holding Shift while dragging a handle makes the move
+or the turn ten times finer, in the Poser and in the animation editor.</p>
 <h2 id="record-keys">Record keys</h2>
-<p>The initial frame records the rest skeleton with your IK contacts solved on
+<p>The initial frame records the rest skeleton with your IK Edit goals solved on
 it. An animation is built from there: what plays on the avatar is not part of
 it, and while creating, the avatar shows the rest skeleton and your keys. Manual
-joint edits made in the contact editor stay there; pose them here. Choose a
-frame with the slider or adjacent numeric field, pose the avatar, then record
-it:</p>
+joint edits made in IK Edit stay there; pose them here. Choose a
+frame in the timeline, pick a bone, pose the avatar, then record it:</p>
 <ul>
 <li><strong>Key this bone</strong> records the selected joint. When its IK chain is being
   edited, the affected ancestors are recorded too; symmetry includes the
@@ -96,8 +205,35 @@ it:</p>
 correction is removed when its new sampled keys are ready, so influence
 weights are baked once. Other unrecorded pose edits remain staged. Seeking
 or playing clears these temporary corrections and displays the keyed clip.
-Previous/next controls and nearby numbered keys navigate the selected bone.
-<strong>Remove this bone&rsquo;s key</strong> removes its rotation/position keys at that frame.</p>
+Key navigation and deletion are in the timeline window.</p>
+<p>A key belongs to the frame the timeline shows it on, even when an imported
+<code>.anim</code>/<code>.bvh</code> file or a change of FPS left it between two frames: deleting,
+dragging or recording at that frame acts on it, and a moved or re-recorded
+key lands on the frame&rsquo;s exact time, one key per frame. <strong>Copy pose</strong> copies
+the authored, enabled tracks only, so pasting a pose never adds an untouched
+bone to the exported animation; deleting a frame&rsquo;s keys leaves the hidden
+rest-pose baseline of a fresh draft in place.</p>
+<h2 id="pick-a-bone">Pick a bone</h2>
+<p>The Bone page&rsquo;s skeleton is drawn from the avatar&rsquo;s own rest skeleton, seen
+from the front (its left side on the right, marked R and L). Choose <strong>Body</strong>
+for the pelvis, spine, neck, head, arms and legs, <strong>Hands</strong> for the finger
+joints of both hands (seen from above, each hand in its own half) or
+<strong>Face</strong> for the face joints and eyes. Hover a joint to enlarge it and see
+its name, click it to select the bone; the selected bone is teal and a
+violet ring marks the bones keyed at the current frame. Picking a bone of a
+hidden group shows that group&rsquo;s handles.</p>
+<p>Several joints can be edited together: Shift or Ctrl + click on a joint (its
+handle or its bone on the avatar, its dot in the skeleton, its row in Tracks)
+adds it to the selected joint, or takes it out; a plain click selects one
+joint again. The joints added are ringed in teal and get the selected joint&rsquo;s
+change on top of their own pose (the same turn in their own frame, the same
+offset for a move), and <strong>Key this bone</strong> keys them with it. The Bone page
+says how many follow, with <strong>Only this one</strong> to drop them.</p>
+<p>In the Avatar Studio timeline, zoom in around the current frame to place or
+move closely spaced keys, pan across long clips, and use <strong>Fit</strong> to return to
+the full animation range. A vertical playhead line crosses every bone track,
+and playback follows it while zoomed in. Hover a key marker to highlight it,
+see its frame number, and get a grab cursor; the cursor changes while dragging.</p>
 <p>Rotations are native local quaternions. Pelvis translations are relative to
 the avatar root. Other joint positions are included when a direct edit
 changes them; ordinary rotation keys retain the avatar&rsquo;s joint positions.
@@ -106,12 +242,17 @@ files contain continuous key times rather than an original frame rate.
 Position channels must stay within the native format&rsquo;s -5 to +5 metre range
 per axis. An invalid capture reports an error without writing a partial key.</p>
 <h2 id="set-priorities-and-playback">Set priorities and playback</h2>
-<p><strong>Bones / priority</strong> enables each track and sets its priority independently.
+<p><strong>Tracks</strong> enables each track and sets its priority independently; the Bone
+page sets the selected bone&rsquo;s priority and interpolation too.
 <code>-1</code> inherits the global animation priority. Disabling a track excludes it
 from preview/export while keeping its keys in the draft. Turning off the final
 track shows the rest skeleton; exporting still requires an active track with
 keys.</p>
-<p><strong>Playback settings</strong> contains:</p>
+<p>Fresh drafts seed the rest skeleton for an isolated preview, but those baseline
+tracks are not exported until you key or otherwise edit them. This keeps a
+single-joint animation, such as a wave, from locking every untouched joint.
+Imported animation tracks remain authored and export as before.</p>
+<p><strong>Clip</strong> contains:</p>
 <ul>
 <li>Start/end frames and the resulting exported duration. Trimming retains
   outside keys in the draft, samples both new boundaries, and rebases the
@@ -124,18 +265,48 @@ shows exact keyed frames; the ordinary import preview displays final
 playback easing, hand pose and expression. The existing native codec writes
 the file and validates the complete result before saving or preparing import.</p>
 <h2 id="reuse-an-ik-pose-and-keep-drafts">Reuse an IK pose and keep drafts</h2>
-<p>Return to IK contacts to adjust prim targets, bone targets or virtual
-controls. In Animations, choose the destination <strong>Frame (.anim)</strong> and
-<strong>Capture current IK pose</strong> to add your contacts, solved on the rest skeleton,
-to the current draft. This bakes the real skeletal pose; the LSL companion
-supplies live target following during play.</p>
-<p>Creating another animation retains the previous draft in the draft selector.
-Up to sixteen drafts remain available during the viewer session, including
-after closing/reopening IK Edit. Save <code>.anim</code> files to keep exported clips
+<p>Return to IK Edit to adjust its goals. In Animations, choose the destination
+<strong>Frame (.anim)</strong> and <strong>Capture current IK pose</strong> to add the IK Edit goals,
+solved on the rest skeleton, to the current draft. This bakes the real
+skeletal pose.</p>
+<p>Creating another animation, or opening a file, retains the previous draft in
+the draft selector. Up to sixteen drafts remain available during the viewer
+session, including after closing/reopening IK Edit. With all sixteen in use,
+Create, Import and Open project are greyed out: a draft is never dropped to
+make room for another. Opening a file needs no draft, so Import and Open
+project also work before the first animation is created. Save <code>.anim</code> files to keep exported clips
 before leaving the viewer. Outside trimmed keys and disabled tracks remain
-in the session draft; an exported file contains the selected active clip.</p>
+in the session draft; an exported file contains the selected active clip.
+Editable <code>.auroraanim</code> projects preserve the full timeline and keys, use a
+64 MiB file-size limit, and reject an oversized save rather than writing a
+project that cannot be reopened. Projects and <code>.anim</code> files are written to a
+temporary file beside the target and renamed over it, so a failed save leaves
+the previous file whole.
+Opening <code>.anim</code>, <code>.bvh</code> or <code>.auroraanim</code> files reads at most 64 MiB before
+decoding, matching the parser limits.</p>
 <h2 id="save-or-import">Save or import</h2>
 <p><strong>Save .anim</strong> opens a native file dialog and writes the validated file.
+Stepped tracks use adjacent native time buckets at each change so exported
+playback holds the pose and changes at the same point as the editor preview.
+Smooth and Bézier tracks are sampled at up to 60 Hz, independently of the
+timeline FPS, while authored key times are retained. The exporter reduces its
+extra samples only when needed to fit the native per-joint key limit. This
+keeps low-FPS timelines from flattening eased motion in the exported animation.
+The editor&rsquo;s BVH import rejects files containing joints that are not mapped
+to the current avatar rig, avoiding a partial animation; the general BVH
+importer keeps its existing behavior. Project files with unknown or duplicate
+bone tracks are rejected instead of opening an ambiguous draft.
+Zero-duration native pose clips open as one editable timeline frame.
+Values a native file may hold but the editor has no control for are brought
+into its ranges when the file opens: a base priority of -1 becomes 0, a joint
+priority above 6 becomes 6, and hand pose 14 becomes the first hand pose. The
+joint constraints of an imported <code>.anim</code> are not kept: the editor&rsquo;s export
+writes none.
+<strong>Export .bvh</strong> writes the same clip as a BVH file on the avatar&rsquo;s rest
+skeleton, with the rest pose as its first, reference frame: it opens in Blender
+(File &gt; Import &gt; Motion Capture) and imports back here to the same motion. A
+BVH file has no place for priorities, loop points, ease, hand pose or
+expression: they stay in the <code>.anim</code> and the project only.
 <strong>Prepare .anim import</strong> opens Block&rsquo;s existing animation import inspector
 with the same native bytes. Review its preview, destination, name and
 permissions, then use the normal upload action. Preparing the inspector does
@@ -144,11 +315,51 @@ its drafts stay available through Animations.</p>
 <p>Encoding, preview binding, file dialogs and disk writes use background jobs.
 Grid upload and playback of the resulting inventory animation are validated
 by the human in Second Life.</p>
+<h2 id="animate-a-couple">Animate a couple</h2>
+<p>A couple animation (a hug, a dance for two) is two animations in Second Life,
+one per avatar, started together by the furniture or the script that places
+both people. The <strong>Couple animation</strong> section of the Clip page animates both
+in one timeline:</p>
+<ol>
+<li>Your avatar is Person A. Pick Person B among the residents nearby: <strong>Ask</strong>
+   sends them the same request as the Poser&rsquo;s, and once they accept, <strong>Use as
+   B</strong> starts couple mode. Only you see the pose. Alone, <strong>Mirror yourself</strong>
+   takes a copy of your own avatar as Person B, with what you wear (not your
+   HUDs): only you see it, and it goes when couple mode ends. Person B starts
+   from their rest pose, with your animation&rsquo;s range, rate and settings, and
+   is edited first. The range, rate, loop and ease you set on one person
+   carry over to the other.</li>
+<li>The editor works on one person at a time, with every tool. The timeline
+   lists A&rsquo;s lanes, then B&rsquo;s, each under their name: A in violet, B in amber.
+   The person set aside keeps showing their keys at the playhead; a click on
+   their name or one of their lanes edits them, as does <strong>Edit Person A / B</strong>
+   on the Clip page. The other person&rsquo;s joints show as dots in their
+   colour: a click on one edits them with that joint picked. Each person has
+   their own undo.</li>
+<li><strong>Move Person B</strong> on the Clip page places B beside you on screen only:
+   forward, left and up in metres from your facing, and a turn. <strong>Face to
+   face</strong> stands B half a metre in front of you, facing you; <strong>Reset place</strong>
+   puts them back. Their animation does not change; the placement note
+   follows where you put them. Avatar Studio&rsquo;s Hover lifts both people; in
+   its menu, <strong>Person B</strong> gives B a hover of their own (<strong>You</strong> sets yours).</li>
+<li><strong>Save .anim</strong> and <strong>Export .bvh</strong> write both people in the folder you
+   choose: <code>&lt;name&gt; A</code>, <code>&lt;name&gt; B</code> and <code>&lt;name&gt; placement.txt</code>, which gives B&rsquo;s
+   position and turn from A, for the sit targets. <strong>Prepare .anim import</strong>
+   uploads the person being edited.</li>
+</ol>
+<p>A request reaches Person B only if they wear the Block bridge, stand in
+your region, and their posing privacy allows you (Friends by default): the
+Clip page says when your own bridge is not ready.</p>
+<p>If Person B teleports away or logs off, they stay drawn as they were and can
+still be posed until couple mode ends. If they withdraw their consent, couple
+mode ends. <strong>End couple mode</strong> returns to Person A alone; B&rsquo;s animation stays
+among the drafts.</p>
 <h2 id="offline-validation">Offline validation</h2>
 <p><code>BLOCK_DEMO_IK_EDIT=clip</code> creates head rotation and pelvis position keys at
-frames 0, 30 and 60, then displays frame 15. <code>clip-frame</code> displays frame 45;
-<code>clip-priority</code> shows the global/inherited and per-bone priorities;
-<code>clip-settings</code> displays loop/ease metadata; <code>clip-crop</code> trims frames 15–45;
+frames 0, 30 and 60, then displays frame 15 on the Bone page, the head
+selected in the picker. <code>clip-frame</code> displays frame 45;
+<code>clip-priority</code> shows the per-bone priorities on Tracks;
+<code>clip-settings</code> displays loop/ease metadata on Clip; <code>clip-crop</code> trims frames 15–45;
 <code>clip-import</code> prepares the ordinary native import inspector without uploading;
 <code>clip-release</code> closes at frame 720 (capture 800 to check restoration).</p>
       </article>
@@ -160,7 +371,8 @@ frames 0, 30 and 60, then displays frame 15. <code>clip-frame</code> displays fr
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

@@ -39,7 +39,6 @@ PAGES: list[dict] = [
     {"section": "For testers", "slug": "updates", "title": "Updates", "source": "docs/UPDATES.md"},
     {"section": "For testers", "slug": "imports", "title": "Asset imports", "source": "docs/IMPORTS.md"},
     {"section": "For testers", "slug": "livemesh", "title": "LiveMesh", "source": "docs/BLENDER_LIVE.md"},
-    {"section": "For testers", "slug": "hand-contacts", "title": "Motorcycle hand contacts", "source": "docs/HAND_CONTACTS.md"},
     {"section": "For testers", "slug": "ik-edit", "title": "IK Edit and bone contacts", "source": "docs/IK_EDIT.md"},
     {"section": "For testers", "slug": "animation-creation", "title": "Create native animations", "source": "docs/ANIMATION_CREATION.md"},
     {"section": "For testers", "slug": "poser", "title": "Local photo poser", "source": "docs/POSER.md"},
@@ -97,7 +96,7 @@ def chrome(title: str, active: str, body: str, *, hub: bool = False) -> str:
     # Hub lives at website/docs/; guides live one folder deeper.
     root = ".." if hub else "../.."
     css = f"{root}/site.css?v=21"
-    js = f"{root}/app.js?v=11"
+    js = f"{root}/app.js?v=13"
     mark = f"{root}/assets/mark.svg"
     home = f"{root}/"
     download = f"{root}/download/"

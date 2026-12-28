@@ -7,6 +7,7 @@
   <meta name="description" content="Asset imports — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/imports/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/imports/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Asset imports — Block Viewer">
   <meta name="twitter:description" content="Asset imports — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a class="is-active" href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -77,8 +77,8 @@ It is used to check the options, the default values, the protocol and
 the errors, before the human validation on the grid. A window that is
 displayed is not enough to consider its import finished.</p>
 <p>Scope confirmed on 2026-10-12: textures, materials, meshes, sounds,
-animations, bulk uploads and local previews. Linksets, EEP and Windlight
-imports are still later work.</p>
+animations, bulk uploads and local previews. The imports of linksets, EEP
+and Windlight are listed for later tasks in <code>TASKS.md</code>.</p>
 <p>Reference consulted: the Legacy Viewer <code>d942e1118d01c3383ef7d6b64f248af77452b0dc</code>
 (2026-10-12). The visible choices follow this revision of the sources.</p>
 <h2 id="common-workflow">Common workflow</h2>
@@ -141,11 +141,12 @@ imports are still later work.</p>
   restarts the current audition with that result.</li>
 <li>Optional maximum piece length creates consecutive <code>_01</code>, <code>_02</code>, … inventory
   sound assets from the selected interval. Boundaries use sample indices, with
-  no gaps or duplicated samples; the last piece can be shorter. The confirmation
-  includes every piece&rsquo;s fee. Each verified receipt is kept, so restoring a
-  failed split draft does not upload its acknowledged pieces again.</li>
-<li>Long sources up to 600 seconds and 16 MiB can be decoded for editing;
-  sources above the grid limit automatically enable splitting. Each resulting
+  no gaps or duplicated samples; the last piece can be shorter. Quick and
+  advanced confirmations show how many audio clips the price covers. Each
+  verified receipt is kept, so restoring a failed split draft does not upload
+  its acknowledged pieces again.</li>
+<li>Long sources up to 600 seconds and 32 MiB per WAV file can be decoded for
+  editing. Sources above the grid limit automatically enable splitting. Each resulting
   asset retains the grid&rsquo;s 30-second (SL) or 60-second limit. WAV format,
   mono conversion and Vorbis codec rules are unchanged.</li>
 </ul>
@@ -314,7 +315,16 @@ imports are still later work.</p>
   the Legacy Viewer.
   The preparation and the installation of the mesh data are independent of
   the graphics context held temporarily by the render loop: applying,
-  reloading or placing a support prim also works from the interface.</li>
+  reloading or placing a support prim also works from the interface.
+  New static files default to <strong>All pieces (fit to prim)</strong> in the preview&rsquo;s
+  gear menu. Every piece keeps its authored placement and proportions; the
+  assembly is centered on the support prim and uniformly scaled to fit its
+  bounding box, following its movement, rotation and resizing. Empty space
+  may remain on two axes. Individual models retain the optional imported
+  dimensions. Saved bindings from older versions keep their previous mode.
+  This extends the Legacy Viewer&rsquo;s one-model local application. Assemblies
+  support up to 45 face slots; rigged files and larger assemblies keep the
+  individual-model path. Uploads continue to use the original file&rsquo;s objects.</li>
 <li>Environments: EEP settings and old Windlight presets, multiple imports.</li>
 <li>Legacy Viewer linkset backups: rebuilding of the prims and of the contents,
   reuse/upload of the assets, temporary texture options, offset.
@@ -336,7 +346,8 @@ imports are still later work.</p>
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

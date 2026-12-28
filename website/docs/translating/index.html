@@ -7,6 +7,7 @@
   <meta name="description" content="Translating the viewer — Block Viewer documentation.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://blockviewer.org/docs/translating/">
+  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Block Viewer">
   <meta property="og:url" content="https://blockviewer.org/docs/translating/">
@@ -17,7 +18,6 @@
   <meta name="twitter:title" content="Translating the viewer — Block Viewer">
   <meta name="twitter:description" content="Translating the viewer — Block Viewer documentation.">
   <meta name="twitter:image" content="https://blockviewer.org/assets/shots/landscape-05.webp">
-  <link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,10 +39,11 @@
       <a href="../../download/">Download</a>
       <a href="../../#features">Features</a>
       <a class="is-active" href="../../docs/">Docs</a>
-      <a href="../../faq/">FAQ</a>
+      <a href="../../roadmap/">Roadmap</a>
+      <a href="../../testers/">Testers</a>
       <a href="../../foundation/">Foundation</a>
     </nav>
-    <a class="btn btn-primary nav-cta" data-latest-download href="../../download/" download>Download</a>
+    <a class="btn btn-primary nav-cta" href="../../download/">Download</a>
   </header>
   <main id="main" class="section page-shell docs-layout">
     <div class="docs-with-side">
@@ -57,7 +58,6 @@
 <a href="../updates/">Updates</a>
 <a href="../imports/">Asset imports</a>
 <a href="../livemesh/">LiveMesh</a>
-<a href="../hand-contacts/">Motorcycle hand contacts</a>
 <a href="../ik-edit/">IK Edit and bone contacts</a>
 <a href="../animation-creation/">Create native animations</a>
 <a href="../poser/">Local photo poser</a>
@@ -73,12 +73,18 @@
         <p class="eyebrow">Contributing</p>
         <h1>Translating the viewer</h1>
         <p>Each language has a Fluent catalogue in <code>crates/block-i18n/locales/</code>.
-Bundled today: <code>en</code>, <code>fr</code>, <code>ja</code>, <code>es</code>, <code>de</code>, and <code>pt-BR</code>. The files
-are embedded at build time; adding another <code>.ftl</code> adds a language to the
-Preferences without changing the Rust code. The file name must be a
-language identifier, such as <code>de</code> or <code>pt-BR</code>, and <code>language-name</code> holds the
-name that its speakers recognise, with a flag emoji so the switcher is easy
-to scan (for example <code>🇪🇸 Español</code>).</p>
+English is in <code>en.ftl</code>, French in <code>fr.ftl</code> and Japanese in <code>ja.ftl</code>, which
+are complete at every PR; the community catalogues (<code>de</code>, <code>es</code>, <code>it</code>, <code>nb</code>,
+<code>pl</code>, <code>pt-BR</code>, <code>pt-PT</code>, <code>ru</code>, <code>tr</code>, <code>uk</code>, <code>zh-Hans</code>, <code>zh-Hant</code>) catch up at
+each release (below). The
+files are embedded at build time; adding <code>de.ftl</code>, for example, adds a
+language to the Preferences without changing the Rust code. The file name
+must be a language identifier, such as <code>de</code> or <code>pt-BR</code>, and <code>language-name</code>
+holds the name that its speakers recognise.
+The canonical English catalogue (<code>en.ftl</code>) is written in American English.
+British English (<code>en-GB.ftl</code>) contains spelling overrides of the canonical
+catalogue. Australian English (<code>en-AU.ftl</code>) inherits British English and
+contains only Australian-specific overrides.</p>
 <p>The embedded fonts only cover European scripts. Other scripts, Japanese
 included, are drawn by the system fallback fonts (Meiryo UI or Yu Gothic UI
 for Japanese on Windows, see <code>ui/fonts/fallback.rs</code>), found before the first
@@ -88,15 +94,76 @@ in the code. Japanese has no plural: a plural select of the English becomes
 plain text (<code>{ $count }件</code>), while a select on anything else keeps its
 variants. Japanese uses the official Second Life terms of the Legacy
 Viewer&rsquo;s <code>xui/ja</code> interface (インベントリ, 区画, リージョン, 初期設定…).</p>
-<p>The saved choice takes precedence over the OS; &ldquo;System language&rdquo; follows the
-OS. Regional variants use the exact catalogue if it exists, then the one of
-the main language. An unavailable language or a missing message uses
-English. The language and its visibility to scripts are sent to the
-simulator through <code>UpdateAgentLanguage</code>, after login, a region change or a
-change to the preferences, following the Legacy Viewer&rsquo;s <code>LLAgentLanguage::update</code>.</p>
-<p>A new text uses an explicit key and its version in every catalogue in the
-same PR, at the same place as in <code>en.ftl</code>. A key missing from one catalogue
-fails the parity test, in <code>scripts/check.ps1</code> and in the merge queue.</p>
+<p>&ldquo;System language&rdquo; is the default and follows the OS. An explicit saved
+choice takes precedence. Preferences shows the system match first among
+bundled languages, then common choices and the rest by language code. Each
+entry uses its native name and the exact catalogue code, such as <code>日本語 (ja)</code>. The English variants are grouped together and
+displayed as English (US), English (UK) and English (AU), retaining their
+internal catalogue codes <code>en</code>, <code>en-GB</code> and <code>en-AU</code>.</p>
+<p>Regional variants prefer the exact catalogue and then try less specific
+codes (<code>es-MX</code> reads <code>es</code>). <code>zh-CN</code> and <code>zh-SG</code> can use <code>zh-Hans</code>, while <code>zh-TW</code>, <code>zh-HK</code> and
+<code>zh-MO</code> can use <code>zh-Hant</code>. Portuguese regions other than Brazil (<code>pt-AO</code>,
+<code>pt-MZ</code>…) read <code>pt-PT</code>, <code>no</code> and Nynorsk (<code>nn</code>) read Norwegian Bokmål
+(<code>nb</code>). When the language has no catalogue of its own, another region of it
+comes before English (<code>pt-BR</code> would serve <code>pt-PT</code> without its catalogue);
+the two Chinese scripts are never swapped this way. A missing locale or
+message uses English. Australian English first tries British English
+before American English. English locales for New Zealand, Ireland,
+South Africa, India, Singapore, Hong Kong, Malaysia and Malta select
+British English when no exact catalogue exists. Canadian and World English
+select American English. Explicit saved language choices continue to take
+precedence. Imported Australian English catalogues also inherit bundled
+British English before canonical American English.</p>
+<p>The language and its visibility to scripts are sent to the simulator through
+<code>UpdateAgentLanguage</code>, after login, a region change or a change to the
+preferences, following the Legacy Viewer&rsquo;s <code>LLAgentLanguage::update</code>. The
+grid gets the Legacy Viewer&rsquo;s code, the first part of the catalogue&rsquo;s
+(<code>block_i18n::grid_language</code>: <code>zh-Hans</code> and <code>zh-Hant</code> send <code>zh</code>, <code>pt-BR</code>
+sends <code>pt</code>), since scripts compare <code>llGetAgentLanguage</code> with those codes; the
+currency and land XML-RPC calls, the viewer statistics, the abuse categories,
+the People API, the <code>[LANGUAGE]</code> of the search, Destination Guide and
+avatar welcome pages, and the web browser&rsquo;s language (LLUI::getLanguage)
+use the same code.</p>
+<p>A new text uses an explicit key and its English, French and Japanese versions
+in the same PR, at the same place as in <code>en.ftl</code>. The other catalogues (the
+community catalogues) catch up at each release (below): until then a new key
+uses the current English message. The checks require valid Fluent, exact
+variables on translated messages, and no stale keys in bundled catalogues.
+Only English, French and Japanese require complete parity on each feature
+PR. Regional English overrides are maintained in the same PR as changes
+to their canonical messages. Review new English messages for regional
+spelling differences and add overrides where needed. The regional
+consistency test checks existing overrides against the canonical wording
+using approved spelling variations. Preserve Fluent variables, official
+Second Life terminology, inventory folder names, commands and protocol
+identifiers. Do not duplicate British overrides in the Australian
+catalogue.</p>
+<p>So:</p>
+<ul>
+<li>a key removed from <code>en.ftl</code> is removed from every catalogue in the same
+  PR; a key renamed is renamed in every catalogue, its translation kept;</li>
+<li>an English message whose <strong>meaning</strong> changes takes a new key (the old one
+  removed everywhere): the community catalogues then show English until
+  their translator catches up, never a translation that says something else.
+  A rewording that keeps the meaning keeps its key.</li>
+</ul>
+<p>Put each catalogue&rsquo;s native name on a single <code>language-name = …</code> line so the
+menu can display it before the catalogue is loaded. The same <code>.ftl</code> files can
+be copied out of the source tree and imported through the language file
+picker.</p>
+<p>For a release, save the previous and current English catalogues and run
+the delta report for each community language. Do not run this report
+against <code>en-GB.ftl</code> or <code>en-AU.ftl</code>: these are intentionally sparse regional
+override catalogues, and missing entries are inherited rather than
+untranslated. Regional English overrides are maintained in each PR and
+validated by the regional consistency tests.</p>
+<p>For example:</p>
+<pre><code class="language-text">cargo run -q -p block-i18n --example catalog_delta -- previous-en.ftl crates/block-i18n/locales/en.ftl crates/block-i18n/locales/zh-Hans.ftl
+</code></pre>
+<p>Translate missing messages, review changed English against the existing
+translation, and remove obsolete keys. The output contains English source
+for review. Apply the reviewed translations to the original locale file
+and run the catalogue tests before testing it in the viewer.</p>
 <pre><code class="language-rust">ui.label(block_i18n::tr!(&quot;inventory-empty&quot;));
 let message = block_i18n::tr!(&quot;resident-online&quot;, name = name.as_str());
 </code></pre>
@@ -162,6 +229,139 @@ inventory-count = { $count }個のアイテム
   or <code>.</code>: Fluent reads it as a variant. Reword it (Japanese often starts
   with the Markdown bold of the English, <code>**…**</code>).</li>
 </ul>
+<p>Every language addresses the user <strong>formally</strong>: vous in French, Sie in
+German, вы in Russian, 您 in Chinese (各位 for several people, never 您们),
+você in Brazilian Portuguese (the usual polite form of its software), the
+です／ます form in Japanese, usted in Spanish, ви in Ukrainian, siz in Turkish
+(hints in the polite <code>-in</code> imperative). Some languages are formal the way
+their software is, without a pronoun: Italian gives instructions in the
+impersonal infinitive (&ldquo;Fare clic…&rdquo;) and uses Lei when it speaks to the user;
+Polish uses impersonal forms (&ldquo;można&rdquo;, &ldquo;Zapisano&rdquo;), never ty nor Pan/Pani;
+European Portuguese uses the third person and &ldquo;o seu&rdquo;, never você. Norwegian
+Bokmål says du, as all Norwegian software does (the formal De is no longer
+used). Buttons and menu items take the usual short form of the language&rsquo;s
+software: the infinitive in French, German, Russian, Spanish, Portuguese and
+Ukrainian (&ldquo;Speichern&rdquo;, &ldquo;Сохранить&rdquo;, &ldquo;Guardar&rdquo;, &ldquo;Зберегти&rdquo;), the imperative
+in Italian, Polish and Norwegian (&ldquo;Salva&rdquo;, &ldquo;Zapisz&rdquo;, &ldquo;Lagre&rdquo;), the bare stem
+in Turkish (&ldquo;Kaydet&rdquo;). The only informal texts
+are what people and objects say in the offline demo and in the built-in
+gestures (the simulated residents&rsquo; chat, IMs, toasts and chat logs): residents
+talk to each other informally.</p>
+<p>The community catalogues use the Second Life terms of the Legacy Viewer&rsquo;s
+interface in their language (<code>xui/de</code>, <code>xui/es</code>, <code>xui/it</code>, <code>xui/pl</code>,
+<code>xui/pt</code>, <code>xui/ru</code>, <code>xui/tr</code>, <code>xui/zh</code>), as Japanese does; Norwegian and
+Ukrainian have none. The main ones, to look up before choosing another word:</p>
+<ul>
+<li><strong>German</strong> (<code>de</code>): Landmarke, Parzelle, Grundbesitz (estate), Vertrag
+  (covenant), Land-Info, Zuhause, Auswahlen (picks), Unterhaltung, Chat in
+  der Nähe, IM, Voice, Kontakt-Set, Leute, Blockierliste, Bannliste, Foto,
+  Erlebnis (experience), Einwohner (resident), Objekt (item), Eigentümer,
+  Ersteller, Inventar, Einstellungen, Umgebung, Papierkorb, Fundbüro,
+  Visitenkarte, Anziehen / Ausziehen, Anhang, Nehmen / Kopie nehmen, rezzen,
+  Bearbeiten / Kopieren / Transferieren, Grid (the build grid is Raster).</li>
+<li><strong>Brazilian Portuguese</strong> (<code>pt-BR</code>): Inventário, landmark (feminine),
+  parcela, região, propriedade (estate), convênio (covenant), Sobre o
+  terreno, Destaques (picks), Teleportar / teleporte, Casa (home), Buscar,
+  chat / Chat local, IM, visual / Meus visuais (outfits), Vestir / Tirar,
+  Anexar / Desanexar, notecard, prim, face, Impacto no terreno, Pegar / Pegar
+  cópia, rezzar, Lixeira, Achados e perdidos, Cartão de visita, Captura,
+  Lista de bloqueio, Denunciar abuso, Modificar / Copiar / Transferir.</li>
+<li><strong>Russian</strong> (<code>ru</code>): Инвентарь, Закладка (feminine), Участок, Регион,
+  Землевладение (estate), Соглашение (covenant), О земле, Житель (resident),
+  Подборки (picks), Телепорт, Миникарта, Общий чат (nearby chat), ЛС (IM),
+  Разговор (masculine), Внешность, Комплект (outfit), Надеть / Снять,
+  Присоединить / Отсоединить, Фигура (shape), Прим, Взять / Взять копию,
+  Корзина, Найденные вещи, Список заблокированных, Пожаловаться, Приключения
+  (experiences), Окружающая среда, Дальность прорисовки, Изменять /
+  Копировать / Передавать.</li>
+<li><strong>Chinese</strong> (<code>zh-Hans</code> / <code>zh-Hant</code>): 库存 / 庫存, 地标 / 地標, 地块 / 地塊,
+  区域 / 區域, 领地 / 領地 (estate), 瞬间传送 / 瞬間傳送, 元素 (prim), 垃圾桶,
+  违规检举 / 違規檢舉, 取得 / 取得副本, 穿上 / 脫下, 卸下, 装扮 / 裝扮
+  (outfit), 好友, 对话 / 對話, 封锁 / 封鎖, 权限 / 權限, 居民. zh-Hant follows
+  the Legacy Viewer&rsquo;s Traditional (Taiwan) terms and Taiwan software words
+  (重設, 自訂, 工具列, 取得, 帳號, 套用, 清單); zh-Hans uses their Simplified
+  form, with the mainland word where the Taiwan one would read oddly (脚本,
+  搜索, 偏好设置, 联系人, 添加). Product names stay in Latin letters (Second
+  Life, Block Viewer, L$), with a space between Chinese and Latin text.</li>
+<li><strong>Spanish</strong> (<code>es</code>): Inventario, ítem (item), hito (landmark), parcela, finca
+  (estate), contrato (covenant), base (home), Destacados (picks), teleportar /
+  teleporte, chat local, MI (IM), Gente, Lista de bloqueados, Expulsar (eject,
+  kick), Prohibir el acceso / lista de accesos prohibidos (ban, parcels, estates
+  and groups alike), foto (snapshot), vestuario (outfit), Ponerme / Quitarme,
+  Anexar / Quitar, anatomía (shape), rezzear, Ceder (deed), Mercado, nota
+  (notecard), recurso (asset), nombre mostrado, configuración / opción
+  (settings), vista subjetiva, el Flycam (free camera: cámara libre), vista
+  predefinida / ajuste predefinido (preset), placa de nombre (name plate), tema
+  (skin), transcripción, red (grid). Usted; buttons are infinitives (Guardar).</li>
+<li><strong>Italian</strong> (<code>it</code>): Inventario, Biblioteca (the inventory Library; Libreria is any
+  other collection), segnaposto (masculine, invariable), lotto (parcel), regione,
+  proprietà immobiliare (estate), regolamento (covenant), Informazioni sul terreno,
+  casa (home), Luoghi preferiti (picks), Teleport on buttons / teletrasportarsi,
+  chat locale, IM (masculine), avviso di gruppo, set di contatti, Lista bloccati,
+  ban / bannare (espellere is eject), Segnala abuso, foto (snapshot), abito (outfit),
+  Indossa / Togli, Attacca / Stacca, attachment (masculine; allegato is a notice&rsquo;s),
+  corpo (shape), Prendi / Prendi copia, rezzare, annotazione (notecard), gesto,
+  Modifica / Copia / Trasferisci, proprietario successivo, Preferenze, nome
+  visualizzato (display name), tag del nome (classic) and targhetta (Block&rsquo;s
+  nameplate), marcatore (beacon), preset, fotogramma chiave, camera (feminine),
+  grid (the build grid is griglia); the user is &ldquo;Lei&rdquo;, also as the &ldquo;You&rdquo; label.</li>
+<li><strong>Polish</strong> (<code>pl</code>): Szafa (inventory, feminine), przedmiot (item), prim, strona (face), mesz,
+  landmark, działka (parcel), majątek (estate), umowa (covenant), O działce, miejsce startu
+  (home), Miejsca (picks), czat w pobliżu, wiadomość IM, rozmowa, transkrypcja (transcript) /
+  dziennik rozmów (conversation log), znajomi, członek (group member), zdjęcie (snapshot),
+  strój (outfit), Załóż / Zdejmij, dodatek (attachment), rezzować, Przypisz (deed), notka,
+  przygoda (experience), otoczenie, Ustawienia (Preferences), profil (preset), skórka (skin),
+  tag imienia (name tag) / plakietka z imieniem (name plate), emiter / znacznik (debug /
+  destination beacon), wolna kamera (flycam) / swobodna kamera (free camera), Rzeczy na
+  Marketplace (listings), propozycja teleportu, Ogólne / Umiarkowane / Dla dorosłych (ratings),
+  Ja (the user&rsquo;s own label). Impersonal address („można”, „Zapisano”, „Usunąć?”), never ty nor
+  Pan/Pani; buttons in the imperative (Zapisz, Resetuj, Edytuj); quotes „…”.</li>
+<li><strong>Turkish</strong> (<code>tr</code>): sakin (resident), envanter, öğe (item), nesne, yer imi
+  (landmark), parsel, bölge, gayrimenkul (estate), Arazi Hakkında, ana konum (home),
+  Favoriler (picks) / sık kullanılanlar (favorites), Işınla / ışınlanma, yakındaki
+  sohbet, Aİ / anlık ileti (IM), ileti (message), sohbet (conversation), arama
+  (voice call), ekran adı, grup unvanı, anlık görüntü, dış görünüm (outfit),
+  aksesuar, BÜG (HUD), örgü (mesh), oluştur (rez), Değiştir / Kopyala / Aktar,
+  komut dosyası, mimik (gesture), döküm (transcript), parça (track), ön ayar
+  (preset), Mouselook, düşük grafikli (impostor), tema (interface skin) / ten
+  (avatar skin), ad plakası / ad etiketi, Tercihler. Buttons take the bare stem
+  (Kaydet, Yeniden Dene), sentences siz and &ldquo;-in&rdquo;; &ldquo;yalnızca&rdquo;, not &ldquo;sadece&rdquo;; no
+  plural after a number (&ldquo;5 nesne&rdquo;); labels in normal case, the viewer upper-cases
+  with the dotted İ.</li>
+<li><strong>European Portuguese</strong> (<code>pt-PT</code>): the terms of pt-BR in European spelling
+  (AO90) and words: Inventário, landmark (feminine), parcela, propriedade (estate),
+  convénio (covenant), Sobre o terreno, Destaques (picks), Teleportar / teleporte,
+  Casa (home), Pesquisar, Chat local, IM (plural &ldquo;as IM&rdquo;), visual / Os meus visuais
+  (outfits), Vestir / Tirar, Anexar / Desanexar, notecard, Pegar / Pegar cópia, rezzar,
+  Lixo, Cartão de visita, Captura, Modificar / Copiar / Transferir, mouselook, nome de
+  exibição, alcunha (nickname), sinalizador (beacon), predefinição (preset and default),
+  Rodar, Expulsar, Não incomodar, recurso (asset), faixa (track), etiqueta de nome (name
+  tag) / placa de nome (Block&rsquo;s name plate), balão (chat bubble), câmara livre, Realizador
+  (Director), Definições; ficheiro, ecrã, guardar, rato, &ldquo;A carregar…&rdquo;, « », «Eu», no &ldquo;você&rdquo;.</li>
+<li><strong>Norwegian Bokmål</strong> (<code>nb</code>): no Legacy Viewer interface; its Danish one
+  (<code>xui/da</code>) is a hint only. Beholdning, gjenstand (item) / objekt, landemerke,
+  parsell, eiendom (estate), avtale (covenant), Om land, beboer, Utvalgte steder
+  (picks), Teleporter, minikart, Søk, chat i nærheten, IM, gruppekunngjøring,
+  kontaktsett, Rapporter misbruk, foto, antrekk, Ta på / Ta av, Fest / Løsne,
+  vedheng (vedlegg for a notice), På meg (worn), figur (shape), rezze, tillatelser,
+  Papirkurv, Hittegods, notatkort, skript, gest, omgivelser, tale (voice),
+  Innstillinger, navneskilt (name tags and plates), popup-varsel, forhåndsvalg
+  (preset), skall (skin), chatutskrift (transcript) / samtalelogg, fyrlykt
+  (beacon), knokkel (bone), grafikkort, Generelt / Moderat / Voksen. &ldquo;du&rdquo;, never
+  &ldquo;De&rdquo;; imperative buttons (Lagre, Avbryt, Bruk); sentence case, one-word
+  compounds, « » quotes, › in paths, decimal comma, no space before &ldquo;…&rdquo;.</li>
+<li><strong>Ukrainian</strong> (<code>uk</code>), with no Legacy Viewer interface to follow: Ukrainian
+  software words, never calques of the Russian ones (Налаштування, Зберегти,
+  Скасувати, Вхід, Інвентар, Кошик, Знахідки). Мешканець, предмет / об&rsquo;єкт,
+  закладка (f.), ділянка, землеволодіння (estate), Добірки (picks), чат
+  поблизу, особисте повідомлення (IM), набір контактів, комплект (outfit),
+  Вдягнути / Зняти, розмістити (rez), пригода (experience), грід; іменна
+  табличка for name tags and Block&rsquo;s plates, звання (group title), набір
+  (preset), оформлення (skin; the Appearance page is «Вигляд»), стенограма
+  (transcript), фіксація положення (Movelock), стік / тригер (gamepad); the
+  Legacy Viewer is «класичний переглядач». Formal ви in lower case, buttons in
+  the infinitive, plurals one / few / many / other.</li>
+</ul>
 <p><code>tr!</code> borrows labels without variables from the cache; a message with
 variables returns a <code>String</code>. <code>Localized&lt;T&gt;</code> caches an array of labels for
 each language, so that a change also applies to the menus already open.
@@ -172,10 +372,34 @@ controls use the same separator, and <code>parse_number</code> accepts it on inp
 widget identifiers, UUIDs, font names and saved identifiers stay stable.
 Names, descriptions and messages written by residents or received from the
 server stay as they are.</p>
-<p><code>cargo test -p block-i18n</code> checks the syntax, the uniqueness of the keys and
+<p><code>cargo test --workspace</code> (<code>crates/block-i18n/tests/catalogs.rs</code>) checks the syntax, the uniqueness of the keys and
 the parity of the keys and variables with English, as well as selection,
 fallback and plurals. <code>scripts/check.ps1</code> also runs the viewer and network
-tests.</p>
+tests. Every pull request runs the catalogue tests in its CI (the
+<code>fmt, clippy (Windows)</code> check), so a catalogue the change breaks shows on
+the PR itself:</p>
+<pre><code class="language-text">cargo test --workspace --test catalogs --test user_catalog --test user_catalog_regional
+</code></pre>
+<h2 id="trying-a-translation-without-building">Trying a translation without building</h2>
+<p>Preferences › Language and updates › &ldquo;Use a language file (.ftl)&rdquo; loads a
+catalogue file of your own instead of the list&rsquo;s language, without building
+the viewer: start from a copy of <code>en.ftl</code>, name it after its language (<code>de.ftl</code>,
+<code>pt-BR.ftl</code>, which gives the plural rules), translate, choose it with
+Browse… and start the viewer again. The file is read at startup only. The
+texts it lacks are shown in English, and the line under the button counts
+the texts it holds and the entries Fluent could not read. The file must be
+UTF-8 (Notepad&rsquo;s byte order mark is accepted). To add the language to the
+viewer for everyone, put the file in <code>crates/block-i18n/locales/</code> as
+described above.</p>
+<p>For an in-progress language, keep only translated messages in the file.
+After a viewer update, new messages absent from the file use the English
+text shipped with that build. Invalid Fluent entries are skipped. If a
+translated message cannot be formatted (for example, it still uses a
+variable removed from the call), the viewer tries English with the same
+arguments. If English also has no usable message, the key is displayed.
+When updating a catalogue, review existing translations against changes to
+the English text, since an older entry can still render after its meaning
+changes.</p>
 <p>To compare the languages without changing the preferences:</p>
 <pre><code class="language-powershell">$env:BLOCK_DEMO = '1'
 $env:BLOCK_DEMO_OPTIONS = '1'
@@ -184,9 +408,8 @@ cargo run -p block-viewer -- --language fr --title &quot;Test langue-viewer&quot
 cargo run -p block-viewer -- --language ja --title &quot;Test langue-viewer&quot;
 </code></pre>
 <p>Remove <code>--language</code> to check the saved choice and its change while the
-viewer is running. For screenshots in demo mode, set <code>BLOCK_DEMO=1</code> and
-any <code>BLOCK_DEMO_*</code> scenario you need, then capture the window titled with
-<code>--title</code>.</p>
+viewer is running. Screenshots use the variables described in
+<a href="https://github.com/ape-squared/Block-Viewer/blob/main/docs/TESTING.md">TESTING.md</a>.</p>
       </article>
     </div>
   </main>
@@ -196,7 +419,8 @@ any <code>BLOCK_DEMO_*</code> scenario you need, then capture the window titled 
       <nav class="footer-links" aria-label="Footer">
         <a href="../../download/">Download</a>
         <a href="../../docs/">Docs</a>
-        <a href="../../faq/">FAQ</a>
+        <a href="../../roadmap/">Roadmap</a>
+        <a href="../../testers/">Testers</a>
         <a href="../../foundation/">Foundation</a>
         <a href="../../privacy/">Privacy</a>
         <a href="https://github.com/ape-squared/Block-Viewer">GitHub</a>

@@ -56,11 +56,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://blockviewer.org/docs/hand-contacts/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://blockviewer.org/docs/ik-edit/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
